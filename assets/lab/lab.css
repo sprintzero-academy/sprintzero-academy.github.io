@@ -150,7 +150,7 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 .sql-table th, .sql-table td { padding-left: 14px; padding-right: 14px; }
 .sql-tablewrap { width: fit-content; max-width: 100%; }
 /* ілюстрація агрегатів (урок 2.1) */
-.agg-demo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.agg-demo { display: block; }
 @media (max-width: 760px) { .agg-demo { grid-template-columns: minmax(0, 1fr); } }
 .agg-t { width: 100%; border-collapse: collapse; font: 13px var(--font-mono); }
 .agg-t th, .agg-t td { padding: 7px 12px; border-top: 1px solid var(--line); text-align: left; }

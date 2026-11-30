@@ -37,12 +37,8 @@
     <div><span class="eyebrow">COUNT · SUM · AVG · MIN · MAX</span><h2>Багато рядків — одне число</h2></div>
     <div class="main-idea"><p><b>Головне.</b> Агрегатна функція бере всі рядки, що пройшли WHERE, і повертає один результат.</p></div>
   </div>
-  <p>Уяви, що WHERE залишив тільки п'ять записів. Ось що з ними зробить кожна функція:</p>
+  <p>Наприклад, WHERE залишив п'ять записів з цінами 450, 650, 700, 300 і 1800 грн (двічі записувалася Олена, ще по разу — Андрій, Ірина і Марта). Ось що з ними зробить кожна функція:</p>
   <div class="agg-demo">
-    <div class="tbl-mini"><b>bookings · після WHERE</b>
-      <table class="agg-t"><thead><tr><th>booking_id</th><th>client</th><th>price</th></tr></thead>
-      <tbody><tr><td>101</td><td>Олена</td><td>450</td></tr><tr><td>102</td><td>Андрій</td><td>650</td></tr><tr><td>103</td><td>Олена</td><td>700</td></tr><tr><td>104</td><td>Ірина</td><td>300</td></tr><tr><td>105</td><td>Марта</td><td>1800</td></tr></tbody></table>
-    </div>
     <div class="agg-res">
       <div class="agg-r"><code>COUNT(*)</code><b>5</b><span><b>Скільки рядків.</b> Рахує записи, що пройшли WHERE, — не дивиться на значення. Один рядок у bookings — один запис клієнта, тому COUNT(*) тут означає «скільки було записів».</span></div>
       <div class="agg-r"><code>SUM(price)</code><b>3900</b><span><b>Сума.</b> Складає значення стовпця: 450 + 650 + 700 + 300 + 1800. Для цін це виручка.</span></div>
