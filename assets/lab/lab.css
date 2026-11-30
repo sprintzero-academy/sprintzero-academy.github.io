@@ -31,7 +31,7 @@
 .sql-out:empty { display: none; }
 .sql-out { display: flex; flex-direction: column; gap: 10px; }
 .sql-tablewrap { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
-.sql-table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: 14px; }
+.sql-table { border-collapse: collapse; width: max-content; max-width: none; font-size: 14px; }
 .sql-table th { position: sticky; top: 0; background: var(--soft); text-align: left; font: 600 12px var(--font-mono); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .sql-table td { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sql-table td.num { text-align: right; font-family: var(--font-mono); font-size: 13px; }
@@ -146,3 +146,18 @@ body.lab-help-open .lab-help-tab { right: 400px; }
   body.lab-help-open::after { content: ""; position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.45); }
 }
 .sql-verdict .sql-say { margin: 0 0 6px; font-size: 16px; }
+.sql-table th.num { text-align: right; }
+.sql-table th, .sql-table td { padding-left: 14px; padding-right: 14px; }
+.sql-tablewrap { width: fit-content; max-width: 100%; }
+/* ілюстрація агрегатів (урок 2.1) */
+.agg-demo { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .agg-demo { grid-template-columns: minmax(0, 1fr); } }
+.agg-t { width: 100%; border-collapse: collapse; font: 13px var(--font-mono); }
+.agg-t th, .agg-t td { padding: 7px 12px; border-top: 1px solid var(--line); text-align: left; }
+.agg-t th { font-weight: 600; color: var(--muted); border-top: 0; }
+.agg-t td:first-child, .agg-t th:first-child, .agg-t td:last-child, .agg-t th:last-child { text-align: right; }
+.agg-res { display: flex; flex-direction: column; gap: 8px; }
+.agg-r { display: grid; grid-template-columns: 120px 64px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.agg-r > b { font: 600 18px var(--font-mono); text-align: right; color: var(--link); font-variant-numeric: tabular-nums; }
+.agg-r > span { font-size: 15px; line-height: 1.45; }
+@media (max-width: 600px) { .agg-r { grid-template-columns: auto 1fr; } .agg-r > b { text-align: left; } .agg-r > span { grid-column: 1 / -1; } }

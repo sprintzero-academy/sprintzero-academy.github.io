@@ -2,7 +2,7 @@
 """Генерує сторінки курсу BI: index.html, program.html (уроки поки пишуться)."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "9"
+V = "10"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>
@@ -11,13 +11,14 @@ HEAD = '''<!doctype html>
 <title>@TITLE@</title>
 <meta name="description" content="BI-аналітик з нуля: практичний курс Sprint Zero. Від питання бізнесу до дашборду в Looker Studio і основ Power BI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=21">
+<link rel="stylesheet" href="/pm/assets/style.css?v=22">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
 <link rel="stylesheet" href="/assets/lab/lab.css?v=@V@">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
+<script src="/assets/sz/tables.js?v=1" defer></script>
 </head>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">

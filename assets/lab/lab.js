@@ -250,8 +250,10 @@ const LAB = (() => {
     function table(r, max = 100) {
       if (!r.columns.length) return '<p class="sql-meta">Запит виконано, але він нічого не повернув.</p>';
       const rows = r.values.slice(0, max);
-      return `<div class="sql-tablewrap"><table class="sql-table"><thead><tr>${r.columns.map((c) => `<th title="${esc(c)}">${esc(c)}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map((row) => `<tr>${row.map((v) => `<td class="${typeof v === "number" ? "num" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      /* числовий стовпець (усі значення — числа або NULL): і заголовок, і значення праворуч */
+      const numCol = r.columns.map((_, k) => rows.length > 0 && rows.every((row) => row[k] === null || typeof row[k] === "number") && rows.some((row) => row[k] !== null));
+      return `<div class="sql-tablewrap"><table class="sql-table"><thead><tr>${r.columns.map((c, k) => `<th class="${numCol[k] ? "num" : ""}" title="${esc(c)}">${esc(c)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map((row) => `<tr>${row.map((v, k) => `<td class="${numCol[k] ? "num" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <p class="sql-meta">${r.values.length} ${plural(r.values.length, "рядок", "рядки", "рядків")}${r.values.length > max ? ` · показано перші ${max}` : ""} · ${r.ms} мс</p>`;
     }
     function plural(n, a, b, c) { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; }

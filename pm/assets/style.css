@@ -620,3 +620,6 @@ body { position: relative; }
 .sz-here-path { animation: sz-dash 1.2s linear infinite; }
 @keyframes sz-dash { to { stroke-dashoffset: -26; } }
 @media (prefers-reduced-motion: reduce) { .sz-here-path { animation: none; } }
+
+/* числові стовпці таблиць (assets/sz/tables.js) */
+th.sz-num, td.sz-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }

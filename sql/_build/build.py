@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "9"
+VER = "10"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")
@@ -46,13 +46,14 @@ def build(lid):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок {meta['code']} · {html.escape(meta['title'])} · SQL з нуля</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=21">
+<link rel="stylesheet" href="/pm/assets/style.css?v=22">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
 <link rel="stylesheet" href="/assets/lab/lab.css?v={VER}">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
+<script src="/assets/sz/tables.js?v=1" defer></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">

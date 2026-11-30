@@ -37,11 +37,21 @@
     <div><span class="eyebrow">COUNT · SUM · AVG · MIN · MAX</span><h2>Багато рядків — одне число</h2></div>
     <div class="main-idea"><p><b>Головне.</b> Агрегатна функція бере всі рядки, що пройшли WHERE, і повертає один результат.</p></div>
   </div>
-  <div class="grid-3">
-    <div class="ex mini"><b>COUNT(*)</b><span>скільки рядків</span></div>
-    <div class="ex mini"><b>SUM(price) · AVG(price)</b><span>сума і середнє</span></div>
-    <div class="ex mini"><b>MIN(price) · MAX(price)</b><span>найменше і найбільше</span></div>
+  <p>Уяви, що WHERE залишив тільки п'ять записів. Ось що з ними зробить кожна функція:</p>
+  <div class="agg-demo">
+    <div class="tbl-mini"><b>bookings · після WHERE</b>
+      <table class="agg-t"><thead><tr><th>booking_id</th><th>client</th><th>price</th></tr></thead>
+      <tbody><tr><td>101</td><td>Олена</td><td>450</td></tr><tr><td>102</td><td>Андрій</td><td>650</td></tr><tr><td>103</td><td>Олена</td><td>700</td></tr><tr><td>104</td><td>Ірина</td><td>300</td></tr><tr><td>105</td><td>Марта</td><td>1800</td></tr></tbody></table>
+    </div>
+    <div class="agg-res">
+      <div class="agg-r"><code>COUNT(*)</code><b>5</b><span><b>Скільки рядків.</b> Рахує записи, що пройшли WHERE, — не дивиться на значення. Один рядок у bookings — один запис клієнта, тому COUNT(*) тут означає «скільки було записів».</span></div>
+      <div class="agg-r"><code>SUM(price)</code><b>3900</b><span><b>Сума.</b> Складає значення стовпця: 450 + 650 + 700 + 300 + 1800. Для цін це виручка.</span></div>
+      <div class="agg-r"><code>AVG(price)</code><b>780</b><span><b>Середнє.</b> Сума поділена на кількість: 3900 ÷ 5. Для цін це середній чек.</span></div>
+      <div class="agg-r"><code>MIN(price)</code><b>300</b><span><b>Найменше</b> значення.</span></div>
+      <div class="agg-r"><code>MAX(price)</code><b>1800</b><span><b>Найбільше</b> значення.</span></div>
+    </div>
   </div>
+  <div class="fact"><span class="label">Рядки ≠ люди</span><p>У прикладі Олена записувалася двічі, тому записів 5, а клієнтів 4. COUNT(*) рахує рядки. Як порахувати людей, — на наступному екрані.</p></div>
   <sql>SELECT COUNT(*)            AS visits,
        SUM(price)          AS revenue,
        ROUND(AVG(price))   AS avg_check,   -- округлення до гривні
