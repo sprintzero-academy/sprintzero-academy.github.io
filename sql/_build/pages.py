@@ -2,7 +2,7 @@
 """Генерує сторінки курсу SQL: index.html, program.html, sandbox.html."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "3"
+V = "4"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>

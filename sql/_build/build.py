@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "3"
+VER = "4"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")

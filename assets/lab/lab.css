@@ -76,3 +76,4 @@
 .v2 .grid-2 > *, .v2 .grid-3 > *, .v2 .split > * { min-width: 0; }
 .v2 .qz-text code, .v2 .qz-opt code { overflow-wrap: anywhere; }
 .v2 .warn pre.sql-code, .v2 .ex pre.sql-code { font-size: 13px; }
+.sql-table th { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 2.2 · HAVING, CASE і робота з датами · SQL з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=4">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="../" data-lesson="02-2">
+<header class="ls-top"><div class="in">
+  <div class="ls-bar">
+    <div class="l"><a class="ls-close" href="../program.html#week-2" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="ls-title">SQL · Урок 2.2 · <b>HAVING, CASE і робота з датами</b></span></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <span class="ls-count" id="ls-count"></span>
+  </div>
+  <div class="ls-steps" id="ls-steps"></div>
+</div></header>
+<main class="ls-main">
+<article class="lesson-body" data-steps="Розбираємось|Практикуємось|Перевіряємо">
+<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
+  <div class="start-hero">
+    <div>
+      <span class="eyebrow">Тиждень 2 · Агрегати і групування · Урок 2.2</span>
+      <h1>HAVING, CASE і робота з датами</h1>
+      <p class="lead">Три інструменти, без яких не обходиться жоден звіт: фільтр по групах, власні категорії і групування за місяцями. Наприкінці ти одним запитом порахуєш частку неявок по місяцях — ту саму, яку Олена намагалася рахувати вручну.</p>
+      <div class="chips"><span class="chip">Теорія + задачі</span><span class="chip">≈ 50 хвилин</span><span class="chip">3 кроки</span></div>
+      <button type="button" class="btn" data-next style="align-self:flex-start">Почати урок <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <aside class="big-note">
+      <span class="label">Головне за 30 секунд</span>
+      <ol>
+        <li><span><code>WHERE</code> фільтрує рядки до групування, <code>HAVING</code> — групи після нього.</span></li>
+        <li><span><code>CASE WHEN … THEN … END</code> — «якщо… то…» всередині запиту.</span></li>
+        <li><span><code>SUM(CASE WHEN умова THEN 1 ELSE 0 END)</code> рахує рядки, що відповідають умові.</span></li>
+      </ol>
+    </aside>
+  </div>
+  <span class="label">Як пройде урок</span>
+  <div class="steps-plan">
+    <button type="button" data-jump="1"><i>1</i><b>Розбираємось</b><span>HAVING, CASE, умовна агрегація, місяці з дат, повний порядок виконання запиту.</span><small>5 екранів · 25 хв</small></button>
+    <button type="button" data-jump="2"><i>2</i><b>Практикуємось</b><span>П'ять задач з автоперевіркою.</span><small>5 задач · 20 хв</small></button>
+    <button type="button" data-jump="3"><i>3</i><b>Перевіряємо</b><span>Тест з поясненнями і підсумок.</span><small>5 питань · 5 хв</small></button>
+  </div>
+</section>
+
+<section class="screen" id="having" data-step="1" data-name="HAVING">
+  <div class="head-row">
+    <div><span class="eyebrow">HAVING</span><h2>Фільтр по групах</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> HAVING — це WHERE для груп. У ньому можна писати агрегатні функції.</p></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales</span><span class="bubble">У яких містах у нас 20 і більше активних салонів? Там відкриватимемо офлайн-зустрічі.</span></div></div>
+  </div>
+  <pre class="sql-code"><span class="kw">SELECT</span> city, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> salons
+<span class="kw">FROM</span> salons
+<span class="kw">WHERE</span> churn_date <span class="kw">IS</span> <span class="kw">NULL</span>      <span class="cm">-- рядки: тільки активні салони</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> city
+<span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt;= 20         <span class="cm">-- групи: тільки великі міста</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> salons <span class="kw">DESC</span>;</pre>
+  <div class="flow"><span>FROM</span><i>→</i><span class="hl">WHERE</span><i>→</i><span>GROUP BY</span><i>→</i><span class="hl">HAVING</span><i>→</i><span>SELECT</span><i>→</i><span>ORDER BY</span><i>→</i><span>LIMIT</span></div>
+  <p>Це повний логічний порядок виконання запиту, який ти бачив частинами з першого уроку. Запам'ятай його: на співбесідах про нього питають часто, і він пояснює, чому <code>WHERE COUNT(*) &gt;= 20</code> дає помилку — коли працює WHERE, груп ще немає.</p>
+  <div class="sql-box" data-task="h1" data-check="ordered">
+    <span class="label">Задача · порядок важливий</span>
+    <p class="sql-q">Міста, де за всю історію (з тими, що пішли) було більше 30 салонів, крім Києва. Стовпці: <code>city</code> і кількість. Від більшого до меншого.</p>
+    <template class="sql-start">SELECT city, COUNT(*) AS salons
+FROM salons
+</template>
+    <template class="sql-sol">SELECT city, COUNT(*) AS salons FROM salons WHERE city <> 'Київ' GROUP BY city HAVING COUNT(*) > 30 ORDER BY salons DESC;</template>
+    <template class="sql-hint">Умова про Київ стосується рядка — у WHERE. Умова «більше 30» стосується групи — у HAVING.</template>
+  </div>
+  <div class="ex"><span class="label">Чому Київ у WHERE, а не в HAVING</span><p>Технічно <code>HAVING city &lt;&gt; 'Київ'</code> теж спрацює. Але тоді база спершу згрупує і порахує всі київські салони, а потім викине результат. У WHERE зайві рядки відсікаються одразу. На 569 рядках різниці не видно, на мільйонах — помітна.</p></div>
+</section>
+
+<section class="screen" id="case" data-step="1" data-name="CASE">
+  <div class="head-row">
+    <div><span class="eyebrow">CASE WHEN</span><h2>Власні категорії</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> CASE перевіряє умови по черзі і повертає значення першої істинної. Якщо жодна не підійшла — значення з ELSE (без ELSE буде NULL).</p></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-marta">М</span><div><span class="who">Марта · дизайнерка</span><span class="bubble">Хто наші клієнти за віком? Мені не треба кожен рік окремо, достатньо кількох груп.</span></div></div>
+  </div>
+  <pre class="sql-code"><span class="kw">SELECT</span> <span class="kw">CASE</span>
+         <span class="kw">WHEN</span> birth_year <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">THEN</span> <span class="st">&#x27;невідомо&#x27;</span>
+         <span class="kw">WHEN</span> birth_year &gt;= 1997 <span class="kw">THEN</span> <span class="st">&#x27;до 30&#x27;</span>
+         <span class="kw">WHEN</span> birth_year &gt;= 1987 <span class="kw">THEN</span> <span class="st">&#x27;30–39&#x27;</span>
+         <span class="kw">ELSE</span> <span class="st">&#x27;40+&#x27;</span>
+       <span class="kw">END</span> <span class="kw">AS</span> age_group,
+       <span class="kw">COUNT</span>(*) <span class="kw">AS</span> clients
+<span class="kw">FROM</span> clients
+<span class="kw">GROUP</span> <span class="kw">BY</span> age_group;</pre>
+  <div class="sql-box" data-autorun>
+    <span class="label">Запусти</span>
+    <template class="sql-start">SELECT CASE
+         WHEN birth_year IS NULL THEN 'невідомо'
+         WHEN birth_year >= 1997 THEN 'до 30'
+         WHEN birth_year >= 1987 THEN '30–39'
+         ELSE '40+'
+       END AS age_group,
+       COUNT(*) AS clients
+FROM clients
+GROUP BY age_group;</template>
+  </div>
+  <div class="warn"><span class="label">Пастка</span><p>Перша умова — про NULL, і це не випадковість. Якби її не було, клієнти без року пройшли б повз усі WHEN (порівняння з NULL не істинне) і потрапили б в ELSE, тобто в «40+». Група старших клієнтів роздулася б на 1882 людини.</p><span class="fix"><b>Як правильно:</b> NULL обробляй першим окремим WHEN. Вік рахуємо приблизно, станом на 2026 рік: для групування цього досить.</span></div>
+  <div class="sql-box" data-task="c1">
+    <span class="label">Задача</span>
+    <p class="sql-q">Поділи послуги з довідника <code>services</code> на цінові групи за <code>base_price</code>: до 500 включно — «бюджет», від 501 до 1000 — «середній», дорожче — «преміум». Стовпці: <code>name</code> і група.</p>
+    <template class="sql-start">SELECT name,
+       CASE
+         WHEN
+       END AS price_group
+FROM services;</template>
+    <template class="sql-sol">SELECT name, CASE WHEN base_price <= 500 THEN 'бюджет' WHEN base_price <= 1000 THEN 'середній' ELSE 'преміум' END AS price_group FROM services;</template>
+    <template class="sql-hint">Два WHEN і ELSE: <code>WHEN base_price &lt;= 500 THEN 'бюджет'</code>, далі <code>WHEN base_price &lt;= 1000 THEN 'середній'</code>, <code>ELSE 'преміум'</code>. Друга умова не потребує «&gt; 500»: перші вже відсіяні.</template>
+  </div>
+</section>
+
+<section class="screen" id="condagg" data-step="1" data-name="Умовна агрегація">
+  <div class="head-row">
+    <div><span class="eyebrow">SUM(CASE …)</span><h2>Кілька метрик в одному запиті</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> CASE всередині SUM або COUNT рахує тільки ті рядки, що відповідають умові. Так в одному рядку з'являються «всього», «неявки» і «частка».</p></div>
+  </div>
+  <pre class="sql-code"><span class="kw">SELECT</span> <span class="kw">COUNT</span>(*)                                             <span class="kw">AS</span> bookings,
+       <span class="kw">SUM</span>(<span class="kw">CASE</span> <span class="kw">WHEN</span> status = <span class="st">&#x27;no_show&#x27;</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>)  <span class="kw">AS</span> no_shows,
+       <span class="kw">ROUND</span>(100.0 * <span class="kw">SUM</span>(<span class="kw">CASE</span> <span class="kw">WHEN</span> status = <span class="st">&#x27;no_show&#x27;</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>)
+             / <span class="kw">COUNT</span>(*), 1)                                 <span class="kw">AS</span> no_show_pct
+<span class="kw">FROM</span> bookings;</pre>
+  <div class="sql-box" data-autorun>
+    <span class="label">Запусти: відповідь для Олени</span>
+    <template class="sql-start">SELECT COUNT(*) AS bookings,
+       SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) AS no_shows,
+       ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) AS no_show_pct
+FROM bookings;</template>
+  </div>
+  <p>9,4% усіх записів — неявки. Тепер додай <code>GROUP BY</code>, і та сама формула порахує частку для кожного сегмента, міста чи місяця.</p>
+  <div class="grid-2">
+    <div class="card"><b class="t">Коротший запис для SQLite і MySQL</b><p>Там умова сама є числом 1 або 0, тому <code>AVG(status = 'no_show')</code> одразу дає частку. Зручно, але в PostgreSQL так не вийде без перетворення типу.</p></div>
+    <div class="card"><b class="t">Варіант для PostgreSQL</b><p><code>COUNT(*) FILTER (WHERE status = 'no_show')</code> — той самий підрахунок, тільки читається легше. CASE працює всюди, тому в курсі пишемо його.</p></div>
+  </div>
+  <div class="sql-box" data-task="c2">
+    <span class="label">Задача</span>
+    <p class="sql-q">Для кожного сегмента салонів (таблиця <code>salons</code>): <code>segment</code>, усього салонів, скільки з них пішло (<code>churn_date</code> заповнений). Одним запитом.</p>
+    <template class="sql-start">SELECT segment,
+       COUNT(*),
+       SUM(CASE WHEN  THEN 1 ELSE 0 END)
+FROM salons
+GROUP BY segment;</template>
+    <template class="sql-sol">SELECT segment, COUNT(*), SUM(CASE WHEN churn_date IS NOT NULL THEN 1 ELSE 0 END) FROM salons GROUP BY segment;</template>
+    <template class="sql-hint">Умова всередині CASE: <code>churn_date IS NOT NULL</code>. А ще можна <code>COUNT(churn_date)</code> — згадай, що COUNT пропускає NULL.</template>
+  </div>
+</section>
+
+<section class="screen" id="dates" data-step="1" data-name="Дати">
+  <div class="head-row">
+    <div><span class="eyebrow">Дати</span><h2>Звіти по місяцях</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Щоб групувати за місяцями, перетвори дату на місяць і групуй за результатом. У SQLite для цього <code>strftime('%Y-%m', дата)</code>.</p></div>
+  </div>
+  <pre class="sql-code"><span class="kw">SELECT</span> strftime(<span class="st">&#x27;%Y-%m&#x27;</span>, visit_date) <span class="kw">AS</span> month,
+       <span class="kw">COUNT</span>(*)                        <span class="kw">AS</span> bookings
+<span class="kw">FROM</span> bookings
+<span class="kw">GROUP</span> <span class="kw">BY</span> month
+<span class="kw">ORDER</span> <span class="kw">BY</span> month;</pre>
+  <div class="tabs">
+    <div class="tab-btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm on" data-tab="lite">SQLite</button><button type="button" class="btn ghost sm" data-tab="pg">PostgreSQL</button><button type="button" class="btn ghost sm" data-tab="bq">BigQuery</button></div>
+    <div data-panel="lite" class="card"><p><code>strftime('%Y-%m', visit_date)</code> → '2026-10'<br><code>date(visit_date, 'start of month')</code> → '2026-10-01'<br><code>strftime('%w', visit_date)</code> → день тижня, 0 — неділя</p></div>
+    <div data-panel="pg" class="card" hidden><p><code>DATE_TRUNC('month', visit_date)</code> → 2026-10-01 00:00<br><code>TO_CHAR(visit_date, 'YYYY-MM')</code> → '2026-10'<br><code>EXTRACT(DOW FROM visit_date)</code> → день тижня</p></div>
+    <div data-panel="bq" class="card" hidden><p><code>DATE_TRUNC(visit_date, MONTH)</code> → 2026-10-01<br><code>FORMAT_DATE('%Y-%m', visit_date)</code> → '2026-10'<br><code>EXTRACT(DAYOFWEEK FROM visit_date)</code> → день тижня, 1 — неділя</p></div>
+  </div>
+  <p>Синтаксис у кожній базі свій, ідея одна: «обрізати» дату до місяця. Коли перейдеш у компанію з іншою базою, шукай у документації функцію DATE_TRUNC або її аналог.</p>
+  <div class="sql-box" data-task="d1" data-check="ordered">
+    <span class="label">Задача · порядок важливий</span>
+    <p class="sql-q">Скільки салонів реєструвалися щомісяця у 2026 році? Стовпці: місяць у форматі '2026-01' і кількість, за зростанням місяця.</p>
+    <template class="sql-start">SELECT strftime('%Y-%m', signup_date) AS month,
+       COUNT(*)
+FROM salons
+</template>
+    <template class="sql-sol">SELECT strftime('%Y-%m', signup_date) AS month, COUNT(*) FROM salons WHERE signup_date >= '2026-01-01' GROUP BY month ORDER BY month;</template>
+    <template class="sql-hint">WHERE для 2026 року, GROUP BY month, ORDER BY month.</template>
+  </div>
+</section>
+
+<section class="screen" id="p1" data-step="2" data-name="Задачі 1–3">
+  <h2>Практикуємось</h2>
+  <p>Тепер усе разом: WHERE, GROUP BY, HAVING, CASE і дати. Частки рахуй у відсотках з одним знаком після коми.</p>
+  <div class="sql-box" data-task="p1" data-check="ordered">
+    <span class="label">Задача 1 · Олена · порядок важливий</span>
+    <p class="sql-q">«Як змінювалася частка неявок по місяцях?» Стовпці: місяць ('2026-01'), кількість записів, частка неявок у %. За зростанням місяця.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM bookings GROUP BY month ORDER BY month;</template>
+    <template class="sql-hint">Формула частки з екрана «Умовна агрегація» + <code>GROUP BY month</code>.</template>
+  </div>
+  <div class="fact"><span class="label">Подивись на результат</span><p>До червня неявки трималися близько 10–11%, з липня впали до 8–9%. Саме в липні запустили нагадування у Viber. Збіг? Чи ефект? Відповідь — в уроці 2.3.</p></div>
+  <div class="sql-box" data-task="p2" data-check="ordered">
+    <span class="label">Задача 2 · Андрій · порядок важливий</span>
+    <p class="sql-q">«Як часто люди не приходять, залежно від того, яке нагадування отримали?» Стовпці: <code>reminder</code>, кількість записів, частка неявок у %. Від найвищої частки.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT reminder, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct FROM bookings GROUP BY reminder ORDER BY pct DESC;</template>
+    <template class="sql-hint">Та сама формула, групування за <code>reminder</code>, сортування за часткою.</template>
+  </div>
+  <div class="sql-box" data-task="p3" data-check="ordered">
+    <span class="label">Задача 3 · Олег · порядок важливий</span>
+    <p class="sql-q">«Покажи 10 салонів з найвищою часткою неявок, але тільки тих, де було хоча б 100 записів, щоб не ловити випадковості». Стовпці: <code>salon_id</code>, кількість записів, частка неявок у %. Від найвищої частки, при рівній — за <code>salon_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT salon_id, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct FROM bookings GROUP BY salon_id HAVING COUNT(*) >= 100 ORDER BY pct DESC, salon_id LIMIT 10;</template>
+    <template class="sql-hint"><code>HAVING COUNT(*) &gt;= 100</code>, далі <code>ORDER BY pct DESC, salon_id LIMIT 10</code>.</template>
+  </div>
+</section>
+
+<section class="screen" id="p2" data-step="2" data-name="Задачі 4–5">
+  <h2>Ще дві</h2>
+  <div class="sql-box" data-task="p4" data-check="ordered">
+    <span class="label">Задача 4 · Віктор · порядок важливий</span>
+    <p class="sql-q">«З якого джерела приходять салони, які найчастіше йдуть?» Таблиця <code>salons</code>: <code>source</code>, усього салонів, скільки пішло, частка тих, що пішли, у %. Від найвищої частки.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT source, COUNT(*), SUM(CASE WHEN churn_date IS NOT NULL THEN 1 ELSE 0 END), ROUND(100.0 * SUM(CASE WHEN churn_date IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct FROM salons GROUP BY source ORDER BY pct DESC;</template>
+    <template class="sql-hint">Як задача з неявками, тільки умова — <code>churn_date IS NOT NULL</code>.</template>
+  </div>
+  <div class="sql-box" data-task="p5" data-check="ordered">
+    <span class="label">Задача 5 · Сергій · порядок важливий</span>
+    <p class="sql-q">«Скільки грошей «Слот» отримував щомісяця у 2026 році?» Таблиця <code>payments</code>: місяць ('2026-01'), кількість оплат, сума <code>amount</code>. За зростанням місяця.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT strftime('%Y-%m', paid_date) AS month, COUNT(*), SUM(amount) FROM payments WHERE paid_date >= '2026-01-01' GROUP BY month ORDER BY month;</template>
+    <template class="sql-hint">Місяць з <code>paid_date</code>, фільтр за 2026 рік у WHERE.</template>
+  </div>
+  <div class="fact"><span class="label">Що ти щойно порахував</span><p>Виручка «Слота» зросла з 157 тисяч гривень у січні до 342 тисяч у жовтні, більш ніж удвічі. Це той графік, який Сергій покаже на наступному раунді. А задача 4 підказує, що салони, які прийшли за рекомендацією, йдуть частіше за інших. Чому — питання для дослідження, не для SQL.</p></div>
+</section>
+
+<section class="screen" id="check" data-step="3" data-name="Тест">
+  <h2>Самоперевірка</h2>
+  <p>П'ять питань. Після кожної відповіді побачиш пояснення.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="screen" id="finish" data-step="3" data-name="Підсумок" data-nofoot="1">
+  <div class="split">
+    <div>
+      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Урок 2.2 · фініш</span><h2 style="font-size:32px">Звіти, а не просто числа</h2></div></div>
+      <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
+        <li><span>Повний порядок: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.</span></li>
+        <li><span>CASE створює категорії. NULL обробляй першим WHEN.</span></li>
+        <li><span><code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code> + <code>100.0 *</code> — формула будь-якої частки.</span></li></ol></div>
+      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+    </div>
+    <div>
+      <span class="label">Що почитати далі · за бажанням</span>
+      <ul class="reading">
+        <li><b>Документація SQLite: Date and Time Functions</b><small>Усі формати strftime і модифікатори дат. sqlite.org/lang_datefunc.html</small></li>
+        <li><b>Документація PostgreSQL: date_trunc</b><small>Як обрізати дату до тижня, місяця, кварталу в найпоширенішій базі. postgresql.org/docs</small></li>
+      </ul>
+      <div class="pager" id="pager"></div>
+      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад до тесту</button>
+    </div>
+  </div>
+</section>
+</article>
+</main>
+<nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
+<script src="../assets/course.js?v=4"></script>
+<script src="/assets/lab/lab.js?v=4"></script>
+<script>LAB.initLesson({ quiz: [{"q": "Тобі потрібні міста, де 20 і більше активних салонів. Де пишеться умова <code>COUNT(*) &gt;= 20</code>?", "options": ["У WHERE", "У HAVING", "У ORDER BY", "У SELECT"], "correct": 1, "explain": "WHERE працює до групування і бачить окремі рядки, тому агрегатів там ще немає. HAVING працює після GROUP BY і фільтрує вже групи. Умова «активні» (churn_date IS NULL) — про рядок, її місце у WHERE."}, {"q": "Що поверне <code>SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END)</code>?", "options": ["Кількість усіх записів", "Кількість неявок", "Частку неявок", "Помилку: CASE не можна в SUM"], "correct": 1, "explain": "CASE ставить 1 кожній неявці і 0 усьому іншому, SUM складає одиниці. Це умовна агрегація — головний прийом аналітика: кілька метрик з різними умовами в одному запиті."}, {"q": "Чому в CASE важливий порядок WHEN?", "options": ["Не важливий", "Спрацьовує перша умова, що виявилась істинною, решта не перевіряються", "Спрацьовує остання істинна умова", "Усі істинні умови складаються"], "correct": 1, "explain": "Якщо першим написати WHEN birth_year &gt;= 1987 THEN '30–39', а другим WHEN birth_year &gt;= 1997 THEN 'до 30', молоді клієнти потраплять у '30–39': до другої умови справа не дійде."}, {"q": "Як у SQLite отримати з дати '2026-10-05' місяць у форматі '2026-10'?", "options": ["<code>MONTH(visit_date)</code>", "<code>strftime('%Y-%m', visit_date)</code>", "<code>visit_date / 30</code>", "<code>DATE_TRUNC(visit_date)</code>"], "correct": 1, "explain": "У SQLite дати — це текст, і функція strftime форматує їх. У PostgreSQL для того самого є DATE_TRUNC('month', visit_date), у BigQuery — DATE_TRUNC(visit_date, MONTH). Ідея однакова, синтаксис різний."}, {"q": "Яка частка неявок вийде в <code>ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1)</code>, якщо записів 200, а неявок 19?", "options": ["9", "9.5", "0", "19"], "correct": 1, "explain": "100.0 × 19 / 200 = 9,5. Без 100.0 спрацювало б цілочисельне ділення і вийшов би 0."}] });</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>
