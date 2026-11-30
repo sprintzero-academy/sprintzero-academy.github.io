@@ -2,7 +2,7 @@
 """Генерує сторінки курсу SQL: index.html, program.html, sandbox.html."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "5"
+V = "6"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>
@@ -21,7 +21,7 @@ HEAD = '''<!doctype html>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">
   <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>SQL з нуля</a>
-  <nav aria-label="Розділи"><a href="index.html"@A1@>Головна</a><a href="program.html"@A2@>Програма</a><a href="sandbox.html"@A3@>Пісочниця</a></nav>
+  <nav aria-label="Розділи"><a href="index.html"@A1@>Головна</a><a href="program.html"@A2@>Програма</a><a href="sandbox.html"@A3@>Пісочниця</a><a href="notebook.html"@A4@>Блокнот</a></nav>
 </div></header>
 '''
 FOOT = '''<footer class="ft"><div class="in"><span>SQL з нуля · Sprint Zero</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
@@ -37,7 +37,7 @@ CUR = ' aria-current="page"'
 
 def head(title, active, lesson=""):
     h = HEAD.replace("@TITLE@", title).replace("@V@", V).replace("@LESSON@", f' data-lesson="{lesson}"' if lesson else "")
-    for i in (1, 2, 3):
+    for i in (1, 2, 3, 4):
         h = h.replace(f"@A{i}@", CUR if active == i else "")
     return h
 
@@ -146,7 +146,82 @@ GROUP BY segment;</template>
 </div></main>
 '''
 
+NOTEBOOK_MAIN = '''<main><div class="wrap nb">
+<div class="page-head" style="margin-bottom:0">
+  <span class="label">Блокнот</span>
+  <h1>Усе, що ти вже вивчив</h1>
+  <p class="muted">Команди, функції й оператори з відкритих уроків — з прикладами на базі «Слота» і пастками. Блокнот поповнюється з кожним новим уроком. Тримай його відкритим у сусідній вкладці, поки розв'язуєш задачі.</p>
+</div>
+<div class="nb-bar">
+  <input type="search" id="nb-q" placeholder="Пошук: GROUP BY, NULL, частка, дата…" aria-label="Пошук у блокноті" autocomplete="off">
+  <div class="nb-jump" id="nb-jump"></div>
+</div>
+<div id="nb-list"></div>
+<section class="nb-sec" id="nb-schema"><h2>Таблиці і стовпці бази «Слота»</h2><div class="nb-tables" id="nb-tables"></div></section>
+<section class="nb-sec" id="nb-mine"><h2>Мої нотатки</h2>
+  <p class="muted">Записуй сюди своє: що було складно, власні формулювання, запити, які хочеш зберегти. Зберігається автоматично (і в акаунті, якщо ти увійшов).</p>
+  <textarea id="nb-notes" class="nb-notes" spellcheck="false" placeholder="Наприклад: частка = 100.0 * SUM(CASE …) / COUNT(*). Не забути 100.0!"></textarea>
+  <span class="saved-note" id="nb-saved"></span>
+</section>
+</div></main>
+'''
+NOTEBOOK_JS = '''<script src="assets/notebook.js?v=@V@"></script>
+<script>
+(function () {
+  var C = window.LAB_COURSE, NB = window.SQL_NOTEBOOK, L = LAB.lessons;
+  var byId = {}; L.forEach(function (l) { byId[l.id] = l; });
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var KW = /\\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|ILIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|AS|DISTINCT|GROUP|HAVING|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|FILTER|NULLS|LAST|FIRST|DATE_TRUNC|JOIN|ON|WITH)\\b/g;
+  function hl(code) {
+    return code.split("\\n").map(function (line) {
+      var i = line.indexOf("--"), body = i >= 0 ? line.slice(0, i) : line, cm = i >= 0 ? line.slice(i) : "";
+      var out = body.split(/('[^']*')/).map(function (p) { return /^'.*'$/.test(p) ? '<span class="st">' + esc(p) + "</span>" : esc(p).replace(KW, '<span class="kw">$1</span>'); }).join("");
+      return out + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
+    }).join("\\n");
+  }
+  var st = { done: {} }; try { var s = JSON.parse(localStorage.getItem(C.key + "-progress-v1")); if (s && s.done) st = s; } catch (e) {}
+  var groups = NB.map(function (g) { return { g: g.g, items: g.items.filter(function (it) { var l = byId[it.lesson]; return l && l.status === "ready"; }) }; }).filter(function (g) { return g.items.length; });
+  var slug = function (i) { return "nb-g" + i; };
+  document.getElementById("nb-jump").innerHTML = groups.map(function (g, i) { return '<a href="#' + slug(i) + '">' + esc(g.g) + "</a>"; }).join("") + '<a href="#nb-schema">Таблиці</a><a href="#nb-mine">Мої нотатки</a>';
+  document.getElementById("nb-list").innerHTML = groups.map(function (g, i) {
+    return '<section class="nb-sec" id="' + slug(i) + '"><h2>' + esc(g.g) + '</h2><div class="nb-items">' + g.items.map(function (it) {
+      var l = byId[it.lesson], learned = !!st.done[it.lesson];
+      var hay = (it.t + " " + it.s + " " + it.d + " " + it.ex + " " + (it.trap || "")).toLowerCase();
+      return '<article class="nb-item" data-hay="' + esc(hay) + '"><div class="nb-h"><b>' + esc(it.t) + '</b><a class="nb-from' + (learned ? " on" : "") + '" href="lessons/' + l.id + '.html" title="' + esc(l.title) + '">урок ' + l.code + (learned ? " ✓" : "") + '</a></div>' +
+        '<code class="nb-syn">' + esc(it.s) + '</code><p>' + esc(it.d) + '</p>' +
+        '<pre class="sql-code">' + hl(it.ex) + '</pre>' +
+        (it.trap ? '<p class="nb-trap"><b>Пастка.</b> ' + esc(it.trap) + "</p>" : "") +
+        (/^\\s*(SELECT|WITH)\\b/i.test(it.ex) ? '<a class="nb-try" href="sandbox.html?q=' + encodeURIComponent(it.ex) + '">Спробувати в пісочниці →</a>' : "") +
+        "</article>";
+    }).join("") + "</div></section>";
+  }).join("");
+  document.getElementById("nb-tables").innerHTML = Object.keys(C.schema).map(function (t) {
+    var info = C.schema[t];
+    return '<div class="tbl-mini nb-tbl" data-hay="' + esc((t + " " + Object.keys(info).join(" ") + " " + Object.values(info).join(" ")).toLowerCase()) + '"><b>' + t + '</b><p class="muted" style="padding:8px 12px 0;margin:0;font-size:14px">' + esc(info._) + '</p><ul>' + Object.keys(info).filter(function (k) { return k !== "_"; }).map(function (k) { return "<li>" + k + " <small>— " + esc(info[k]) + "</small></li>"; }).join("") + "</ul></div>";
+  }).join("");
+  var q = document.getElementById("nb-q");
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    document.querySelectorAll(".nb-item, .nb-tbl").forEach(function (el) { el.hidden = v && el.dataset.hay.indexOf(v) < 0; });
+    document.querySelectorAll("#nb-list .nb-sec").forEach(function (sec) { sec.hidden = !sec.querySelector(".nb-item:not([hidden])"); });
+  });
+  var KEY = C.key + "-notes-v1", ta = document.getElementById("nb-notes"), saved = document.getElementById("nb-saved"), tm;
+  try { ta.value = JSON.parse(localStorage.getItem(KEY) || '""') || ""; } catch (e) {}
+  var size = function () { ta.style.height = "auto"; ta.style.height = Math.max(160, ta.scrollHeight + 2) + "px"; }; size();
+  ta.addEventListener("input", function () { size(); saved.textContent = "Зберігаю…"; clearTimeout(tm); tm = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(ta.value)); saved.textContent = "Збережено"; } catch (e) { saved.textContent = "Не вдалося зберегти"; } }, 500); });
+})();
+</script>'''
+
 (R / "index.html").write_text(head("SQL з нуля · Sprint Zero", 1) + INDEX_MAIN + foot(INDEX_JS))
 (R / "program.html").write_text(head("Програма · SQL з нуля", 2) + PROGRAM_MAIN + foot("<script>LAB.renderProgram(document.getElementById('program'));LAB.initReset(document.getElementById('reset-btn'),document.getElementById('reset-confirm'));</script>"))
-(R / "sandbox.html").write_text(head("Пісочниця · SQL з нуля", 3, "sandbox") + SANDBOX_MAIN + foot("<script>LAB.SQL.init();</script>"))
+SANDBOX_JS = """<script>
+(function () {
+  /* ?q=… з блокнота: підставляємо запит у пісочницю */
+  var q = new URLSearchParams(location.search).get("q");
+  if (q) { try { var k = LAB_COURSE.key + "-tasks-v1", s = JSON.parse(localStorage.getItem(k) || "{}"); s["sandbox:free"] = Object.assign({}, s["sandbox:free"], { sql: q }); localStorage.setItem(k, JSON.stringify(s)); history.replaceState(null, "", location.pathname); } catch (e) {} }
+  LAB.SQL.init();
+})();
+</script>"""
+(R / "sandbox.html").write_text(head("Пісочниця · SQL з нуля", 3, "sandbox") + SANDBOX_MAIN + foot(SANDBOX_JS))
+(R / "notebook.html").write_text(head("Блокнот · SQL з нуля", 4) + NOTEBOOK_MAIN + foot(NOTEBOOK_JS))
 print("ok")

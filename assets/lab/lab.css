@@ -81,3 +81,24 @@
 .v2 .pick-out code, .v2 .qz-explain code, .v2 .sql-verdict code, .v2 .sql-err code, .v2 .lab-beta code, .v2 .bubble code {
   color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); border-color: color-mix(in srgb, currentColor 22%, transparent);
 }
+/* блокнот */
+.nb { display: flex; flex-direction: column; gap: 28px; }
+.nb-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); }
+.nb-bar input { width: 100%; font: 16px var(--font-body); padding: 12px 16px; border: 1px solid var(--line-2, var(--line)); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.nb-jump { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.nb-sec { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 120px; }
+.nb-sec h2 { font-size: 24px; margin: 0; }
+.nb-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+.nb-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nb-item p { margin: 0; font-size: 15px; line-height: 1.5; }
+.nb-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.nb-h b { font-size: 17px; }
+.nb-from { font-size: 12px; color: var(--muted); white-space: nowrap; text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
+.nb-from.on { color: var(--done); border-color: var(--done); }
+.v2 .nb-syn { font: 13px var(--font-mono); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; overflow-wrap: anywhere; display: block; }
+.nb-item pre.sql-code { font-size: 13px; padding: 12px 14px; }
+.nb-trap { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; font-size: 14px !important; }
+.nb-try { font-size: 14px; align-self: flex-start; }
+.nb-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.nb-tbl li small { font-family: var(--font-body); }
+.nb-notes { width: 100%; min-height: 160px; resize: vertical; font: 15px/1.6 var(--font-mono); padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }

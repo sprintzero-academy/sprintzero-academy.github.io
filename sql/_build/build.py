@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "5"
+VER = "6"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")
@@ -58,7 +58,7 @@ def build(lid):
   <div class="ls-bar">
     <div class="l"><a class="ls-close" href="../program.html#week-{meta['week']}" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     <span class="ls-title">SQL · Урок {meta['code']} · <b>{html.escape(meta['title'])}</b></span></div>
-    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button><a class="btn ghost sm" href="../notebook.html" target="_blank" rel="noopener" title="Відкриється в новій вкладці">Блокнот</a></div>
     <span class="ls-count" id="ls-count"></span>
   </div>
   <div class="ls-steps" id="ls-steps"></div>

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/pm/assets/style.css?v=20">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=5">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=6">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -17,7 +17,7 @@
   <div class="ls-bar">
     <div class="l"><a class="ls-close" href="../program.html#week-1" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     <span class="ls-title">SQL · Урок 1.3 · <b>Практика: перший день аналітиком</b></span></div>
-    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button><a class="btn ghost sm" href="../notebook.html" target="_blank" rel="noopener" title="Відкриється в новій вкладці">Блокнот</a></div>
     <span class="ls-count" id="ls-count"></span>
   </div>
   <div class="ls-steps" id="ls-steps"></div>
@@ -189,8 +189,8 @@
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=5"></script>
-<script src="/assets/lab/lab.js?v=5"></script>
+<script src="../assets/course.js?v=6"></script>
+<script src="/assets/lab/lab.js?v=6"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Віктор просить «салони з Києва або Львова на тарифі Салон». Яка умова правильна?", "options": ["<code>city = 'Київ' OR city = 'Львів' AND plan = 'Салон'</code>", "<code>city IN ('Київ', 'Львів') AND plan = 'Салон'</code>", "<code>city = 'Київ' AND 'Львів' AND plan = 'Салон'</code>", "<code>city LIKE 'Київ, Львів' AND plan = 'Салон'</code>"], "correct": 1, "explain": "IN збирає OR в один список і знімає пастку з пріоритетом AND. Перший варіант поверне всі київські салони будь-якого тарифу."}, {"q": "Олена питає, скільки салонів пішло у вересні. Ти написав <code>WHERE churn_date &gt;= '2026-09-01'</code>. Що не так?", "options": ["Усе правильно", "Не вистачає верхньої межі: потраплять і ті, хто пішов у жовтні", "Треба писати churn_date = '2026-09'", "Дати не можна порівнювати"], "correct": 1, "explain": "Діапазон потребує двох меж: &gt;= '2026-09-01' AND &lt; '2026-10-01'."}, {"q": "Чому в задачі «топ-15 скасованих записів за ціною» ми додаємо до сортування <code>booking_id</code>?", "options": ["Так вимагає синтаксис", "Щоб при однаковій ціні порядок був однаковим щоразу, і в топ потрапляли ті самі записи", "Щоб запит працював швидше", "Щоб прибрати дублікати"], "correct": 1, "explain": "Коли багато записів мають однакову ціну, без другого ключа база може взяти будь-які з них. Звіт, який щоразу дає різний результат, викликає недовіру."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/assets/sz/app.js?v=4"></script>
