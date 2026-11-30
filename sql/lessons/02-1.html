@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/pm/assets/style.css?v=21">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=7">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=8">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -18,7 +18,6 @@
   <div class="ls-bar">
     <div class="l"><a class="ls-close" href="../program.html#week-2" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     <span class="ls-title">SQL · Урок 2.1 · <b>COUNT, SUM, AVG і GROUP BY</b></span></div>
-    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button><a class="btn ghost sm" href="../notebook.html" target="_blank" rel="noopener" title="Відкриється в новій вкладці">Блокнот</a></div>
     <span class="ls-count" id="ls-count"></span>
   </div>
   <div class="ls-steps" id="ls-steps"></div>
@@ -278,8 +277,8 @@ FROM salons
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=7"></script>
-<script src="/assets/lab/lab.js?v=7"></script>
+<script src="../assets/course.js?v=8"></script>
+<script src="/assets/lab/lab.js?v=8"></script>
 <script>LAB.initLesson({ quiz: [{"q": "У таблиці clients 6736 рядків, у 1882 з них birth_year — NULL. Що поверне <code>SELECT COUNT(birth_year) FROM clients</code>?", "options": ["6736", "4854", "1882", "NULL"], "correct": 1, "explain": "COUNT(стовпець) рахує тільки рядки, де значення не NULL. COUNT(*) рахує всі рядки. Різниця між ними — швидкий спосіб дізнатися, скільки пропусків у стовпці."}, {"q": "Що не так із запитом <code>SELECT city, segment, COUNT(*) FROM salons GROUP BY city</code>?", "options": ["Нічого, він правильний", "segment немає ні в GROUP BY, ні в агрегатній функції: незрозуміло, який сегмент показати для міста", "COUNT(*) не можна поєднувати з GROUP BY", "GROUP BY має стояти перед FROM"], "correct": 1, "explain": "Правило групування: кожен стовпець у SELECT або є в GROUP BY, або загорнутий в агрегатну функцію. PostgreSQL на такий запит видасть помилку. SQLite мовчки покаже сегмент якогось одного салону з групи, і це гірше: цифра виглядає правдоподібно, але нічого не означає."}, {"q": "Чому <code>SELECT SUM(price) / COUNT(*) FROM bookings</code> може дати не те саме, що <code>AVG(price)</code>?", "options": ["SUM не працює з цінами", "Ділення цілого на ціле в SQLite і PostgreSQL відкидає дробову частину: наприклад, 695,15 перетворюється на 695", "COUNT(*) рахує тільки унікальні рядки", "Вони завжди однакові"], "correct": 1, "explain": "Якщо обидва числа цілі, результат ділення теж цілий. Щоб отримати дріб, одне з чисел має бути дробовим: множать на 100.0 або 1.0. Ця пастка особливо болить, коли рахуєш частку: 2479 / 26247 дає 0."}, {"q": "Скільки рядків поверне <code>SELECT segment, COUNT(*) FROM salons GROUP BY segment</code>, якщо сегментів три?", "options": ["1", "3", "569", "Залежить від кількості міст"], "correct": 1, "explain": "GROUP BY згортає всі рядки з однаковим значенням в один. Три сегменти — три рядки, у кожному — кількість салонів цього сегмента."}, {"q": "Ти рахуєш, скільки різних клієнтів записувалися в жовтні. Що потрібно?", "options": ["<code>COUNT(*)</code>", "<code>COUNT(client_id)</code>", "<code>COUNT(DISTINCT client_id)</code>", "<code>SUM(client_id)</code>"], "correct": 2, "explain": "COUNT(*) і COUNT(client_id) порахують записи: клієнт, який приходив тричі, дасть три. COUNT(DISTINCT client_id) рахує кожного клієнта один раз."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/assets/sz/app.js?v=5"></script>

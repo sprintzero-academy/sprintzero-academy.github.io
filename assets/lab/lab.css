@@ -102,3 +102,46 @@
 .nb-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .nb-tbl li small { font-family: var(--font-body); }
 .nb-notes { width: 100%; min-height: 160px; resize: vertical; font: 15px/1.6 var(--font-mono); padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+
+/* довідка: язичок справа + бічна панель (варіант A) */
+.lab-help-tab { position: fixed; z-index: 61; right: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 150px; padding: 0; border: 0; border-radius: 12px 0 0 12px; background: #FFD54A; color: #1B1D24; font: 700 13px var(--font-body); cursor: pointer; box-shadow: -6px 0 18px rgba(0,0,0,.18); }
+.lab-help-tab span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.lab-help-tab:hover { background: #FFE07A; }
+.lab-help-tab:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+body.lab-help-open .lab-help-tab { right: 400px; }
+.lab-help { position: fixed; z-index: 60; right: 0; width: 400px; max-width: 100vw; background: var(--surface); border-left: 1px solid var(--line-2, var(--line)); box-shadow: -20px 0 40px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+.lab-help[hidden] { display: none; }
+.lab-help-h { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.lab-help-tabs { display: flex; gap: 6px; }
+.lab-help-tabs button { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line-2, var(--line)); background: none; color: var(--ink); font: 500 14px var(--font-body); cursor: pointer; }
+.lab-help-tabs button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.lab-help-x { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+.lab-help-x:hover { background: var(--soft); color: var(--ink); }
+.lab-help-s { padding: 12px 14px 8px; }
+.lab-help-s input { width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2, var(--line)); background: var(--bg); color: var(--ink); font: 15px var(--font-body); }
+.lab-help-b { flex: 1; overflow: auto; padding: 4px 14px 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.lab-help-b[hidden] { display: none; }
+.lab-help-t, .lab-help-n { border-top: 1px solid var(--line); padding: 10px 0; }
+.lab-help-t:first-child { border-top: 0; }
+.lab-help-t summary, .lab-help-n summary { cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; list-style: none; }
+.lab-help-t summary::-webkit-details-marker, .lab-help-n summary::-webkit-details-marker { display: none; }
+.lab-help-t summary b { font: 600 14px var(--font-mono); }
+.lab-help-t p, .lab-help-n p { margin: 8px 0 0; color: var(--muted); line-height: 1.45; }
+.lab-help-t ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.lab-help-t li { line-height: 1.4; }
+.lab-help-t li span { color: var(--muted); }
+.v2 .lab-help-t code { font-size: 13px; }
+.lab-help-g h4 { margin: 14px 0 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lab-help-n summary b { font-size: 14px; }
+.v2 .lab-help-syn { display: block; margin-top: 8px; font-size: 12px; white-space: normal; }
+.lab-help-n pre.sql-code { margin-top: 8px; font-size: 12px; padding: 10px 12px; white-space: pre-wrap; }
+.lab-help-trap { background: var(--warn-bg); color: var(--warn-ink) !important; border-radius: 8px; padding: 8px 10px; }
+.lab-help-more { margin-top: 14px; font-size: 14px; }
+@media (min-width: 1240px) { body.lab-help-open .ls-main, body.lab-help-open .wrap { margin-right: 424px; margin-left: max(24px, calc((100% - 424px - 1184px) / 2)); width: auto; max-width: 1184px; } }
+/* телефон: панель знизу */
+.lab-help.sheet { left: 0; right: 0; width: auto; top: auto !important; height: 82vh; border-left: 0; border-top: 1px solid var(--line-2, var(--line)); border-radius: 20px 20px 0 0; box-shadow: 0 -20px 40px rgba(0,0,0,.3); }
+@media (max-width: 759px) {
+  .lab-help-tab { width: 30px; height: 120px; font-size: 12px; top: auto; bottom: 96px; transform: none; }
+  body.lab-help-open .lab-help-tab { display: none; }
+  body.lab-help-open::after { content: ""; position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.45); }
+}

@@ -342,30 +342,120 @@ const LAB = (() => {
       if (/ambiguous column name: (.+)/.test(m)) return `стовпець є в кількох таблицях (${m}). Вкажи таблицю: salons.city замість city.`;
       return m;
     }
-    function schemaPanel() {
-      const btn = document.querySelector("[data-schema]");
-      if (!btn) return;
-      btn.addEventListener("click", () => {
-        let p = document.getElementById("sql-schema");
-        if (p) { p.hidden = !p.hidden; return; }
-        p = document.createElement("aside"); p.id = "sql-schema"; p.className = "sql-schema"; p.innerHTML = '<p class="sql-meta">Завантажую…</p>';
-        document.body.appendChild(p);
+    /* Довідка: жовтий язичок справа → бічна панель «Схема бази | Блокнот» з пошуком. На телефоні — знизу. */
+    const Help = (() => {
+      let panel, tab, cur = "schema", built = { schema: false, notes: false };
+      const UIK = "sz-lab-help";
+      function headerH() { const h = document.querySelector(".ls-top, .hd"); return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0; }
+      function footH() { const f = document.querySelector(".ls-foot"); return f && !f.hidden && f.offsetHeight ? f.offsetHeight : 0; }
+      function place() {
+        if (!panel) return;
+        const mobile = window.innerWidth < 760;
+        panel.classList.toggle("sheet", mobile);
+        panel.style.top = mobile ? "" : headerH() + "px";
+        panel.style.bottom = mobile ? "0" : footH() + "px";
+      }
+      function build() {
+        panel = document.createElement("aside");
+        panel.className = "lab-help"; panel.id = "lab-help"; panel.hidden = true; panel.setAttribute("aria-label", "Довідка: схема бази і блокнот");
+        panel.innerHTML = `<div class="lab-help-h"><div class="lab-help-tabs" role="tablist">
+            <button type="button" role="tab" data-ht="schema">Схема бази</button><button type="button" role="tab" data-ht="notes">Блокнот</button></div>
+            <button type="button" class="lab-help-x" aria-label="Закрити">✕</button></div>
+          <div class="lab-help-s"><input type="search" placeholder="Пошук стовпця або команди…" aria-label="Пошук у довідці" autocomplete="off"></div>
+          <div class="lab-help-b" data-hp="schema"><p class="sql-meta">Завантажую базу…</p></div>
+          <div class="lab-help-b" data-hp="notes" hidden><p class="sql-meta">Завантажую блокнот…</p></div>`;
+        document.body.appendChild(panel);
+        tab = document.createElement("button");
+        tab.type = "button"; tab.className = "lab-help-tab"; tab.setAttribute("aria-controls", "lab-help"); tab.setAttribute("aria-expanded", "false");
+        tab.innerHTML = "<span>Схема · Блокнот</span>";
+        document.body.appendChild(tab);
+        tab.addEventListener("click", () => (panel.hidden ? open() : close()));
+        panel.querySelector(".lab-help-x").addEventListener("click", close);
+        panel.querySelectorAll("[data-ht]").forEach((b) => b.addEventListener("click", () => show(b.dataset.ht)));
+        panel.querySelector("input").addEventListener("input", filter);
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+        document.addEventListener("click", (e) => { if (!panel.hidden && panel.classList.contains("sheet") && !panel.contains(e.target) && !tab.contains(e.target)) close(); });
+        window.addEventListener("resize", place);
+        window.addEventListener("scroll", () => { if (!panel.hidden) place(); }, { passive: true });
+      }
+      function open(which) {
+        if (which) cur = which;
+        panel.hidden = false; tab.setAttribute("aria-expanded", "true");
+        document.body.classList.add("lab-help-open");
+        place(); show(cur);
+        try { sessionStorage.setItem(UIK, cur); } catch (e) {}
+      }
+      function close() {
+        panel.hidden = true; tab.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("lab-help-open");
+        try { sessionStorage.removeItem(UIK); } catch (e) {}
+      }
+      function show(which) {
+        cur = which;
+        panel.querySelectorAll("[data-ht]").forEach((b) => { const on = b.dataset.ht === which; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+        panel.querySelectorAll("[data-hp]").forEach((x) => { x.hidden = x.dataset.hp !== which; });
+        if (which === "schema" && !built.schema) { built.schema = true; fillSchema(); }
+        if (which === "notes" && !built.notes) { built.notes = true; fillNotes(); }
+        try { if (!panel.hidden) sessionStorage.setItem(UIK, cur); } catch (e) {}
+        filter();
+      }
+      function fillSchema() {
+        const box = panel.querySelector('[data-hp="schema"]');
         db().then((d) => {
           const tables = run(d, "SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid").values.map((r) => r[0]);
-          p.innerHTML = `<div class="sql-schema-h"><b>Схема бази «Слота»</b><button type="button" class="sql-x" aria-label="Закрити">×</button></div>` + tables.map((t) => {
+          box.innerHTML = tables.map((t) => {
             const cols = run(d, `PRAGMA table_info(${t})`).values;
             const n = run(d, `SELECT COUNT(*) FROM ${t}`).values[0][0];
             const info = (C.schema && C.schema[t]) || {};
-            return `<details ${t === "salons" ? "open" : ""}><summary><code>${t}</code> <span class="sql-meta">${n} рядків</span></summary>${info._ ? `<p>${esc(info._)}</p>` : ""}<ul>${cols.map((c) => `<li><code>${c[1]}</code> <span class="sql-type">${c[2]}</span>${info[c[1]] ? ` — ${esc(info[c[1]])}` : ""}</li>`).join("")}</ul></details>`;
+            return `<details class="lab-help-t" ${t === "salons" || t === "bookings" ? "open" : ""} data-hay="${esc((t + " " + (info._ || "")).toLowerCase())}"><summary><b>${t}</b><span class="sql-meta">${n.toLocaleString("uk-UA")} рядків</span></summary>${info._ ? `<p>${esc(info._)}</p>` : ""}<ul>${cols.map((c) => `<li data-hay="${esc((t + " " + c[1] + " " + (info[c[1]] || "")).toLowerCase())}"><code>${c[1]}</code>${info[c[1]] ? ` <span>— ${esc(info[c[1]])}</span>` : ""}</li>`).join("")}</ul></details>`;
           }).join("");
-          p.querySelector(".sql-x").addEventListener("click", () => { p.hidden = true; });
+          filter();
+        }).catch(() => { box.innerHTML = '<p class="sql-err">Не вдалося завантажити базу.</p>'; });
+      }
+      function fillNotes() {
+        const box = panel.querySelector('[data-hp="notes"]');
+        const render = () => {
+          const ready = {}; lessons.forEach((l) => { if (l.status === "ready") ready[l.id] = l; });
+          const groups = (window.SQL_NOTEBOOK || []).map((g) => ({ g: g.g, items: g.items.filter((it) => ready[it.lesson]) })).filter((g) => g.items.length);
+          box.innerHTML = groups.map((g) => `<section class="lab-help-g"><h4>${esc(g.g)}</h4>${g.items.map((it) => `<details class="lab-help-n" data-hay="${esc((it.t + " " + it.s + " " + it.d + " " + (it.trap || "")).toLowerCase())}"><summary><b>${esc(it.t)}</b><span class="sql-meta">урок ${ready[it.lesson].code}</span></summary><code class="lab-help-syn">${esc(it.s)}</code><p>${esc(it.d)}</p><pre class="sql-code">${esc(it.ex)}</pre>${it.trap ? `<p class="lab-help-trap"><b>Пастка.</b> ${esc(it.trap)}</p>` : ""}</details>`).join("")}</section>`).join("") +
+            `<a class="lab-help-more" href="${root()}notebook.html" target="_blank" rel="noopener">Повний блокнот з нотатками ↗</a>`;
+          filter();
+        };
+        if (window.SQL_NOTEBOOK) return render();
+        const sc = document.createElement("script"); sc.src = C.notebookUrl || (root() + "assets/notebook.js"); sc.onload = render;
+        sc.onerror = () => { box.innerHTML = '<p class="sql-err">Не вдалося завантажити блокнот.</p>'; };
+        document.head.appendChild(sc);
+      }
+      function filter() {
+        if (!panel) return;
+        const v = panel.querySelector("input").value.trim().toLowerCase();
+        const pane = panel.querySelector(`[data-hp="${cur}"]`);
+        pane.querySelectorAll("[data-hay]").forEach((el) => {
+          if (el.tagName === "LI") { el.hidden = v && el.dataset.hay.indexOf(v) < 0; return; }
+          if (el.classList.contains("lab-help-t")) {
+            const anyCol = [...el.querySelectorAll("li")].some((li) => !v || li.dataset.hay.indexOf(v) >= 0);
+            el.hidden = v && !anyCol && el.dataset.hay.indexOf(v) < 0;
+            if (v && !el.hidden) el.open = true;
+            if (v && el.dataset.hay.indexOf(v) >= 0) el.querySelectorAll("li").forEach((li) => { li.hidden = false; });
+            return;
+          }
+          el.hidden = v && el.dataset.hay.indexOf(v) < 0;
         });
-      });
-    }
+        pane.querySelectorAll(".lab-help-g").forEach((g) => { g.hidden = !g.querySelector(".lab-help-n:not([hidden])"); });
+      }
+      function init() {
+        if (!C.schema) return;
+        build();
+        document.querySelectorAll("[data-schema]").forEach((b) => b.addEventListener("click", () => open("schema")));
+        let was = null; try { was = sessionStorage.getItem(UIK); } catch (e) {}
+        if (was && window.innerWidth >= 760) open(was);
+      }
+      return { init, open, close };
+    })();
     function init() {
       const boxes = document.querySelectorAll(".sql-box");
       boxes.forEach(mount);
-      schemaPanel();
+      Help.init();
       if (boxes.length) setTimeout(() => db().catch(() => {}), 400);
     }
     return { init, db, run };
