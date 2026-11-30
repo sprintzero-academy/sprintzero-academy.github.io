@@ -2,7 +2,7 @@
 """Генерує сторінки курсу BI: index.html, program.html (уроки поки пишуться)."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "10"
+V = "11"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>

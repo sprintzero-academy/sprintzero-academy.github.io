@@ -161,3 +161,5 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 .agg-r > b { font: 600 18px var(--font-mono); text-align: right; color: var(--link); font-variant-numeric: tabular-nums; }
 .agg-r > span { font-size: 15px; line-height: 1.45; }
 @media (max-width: 600px) { .agg-r { grid-template-columns: auto 1fr; } .agg-r > b { text-align: left; } .agg-r > span { grid-column: 1 / -1; } }
+/* без лігатур: >= показуємо як два символи, як їх треба набирати */
+.sql-ed textarea, .sql-code, .v2 code, .sql-table td.num { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
