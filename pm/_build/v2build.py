@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 S = pathlib.Path(__file__).parent
 REPO = pathlib.Path("/home/claude/sprintzero-academy.github.io/pm")
-VER = "20"
+VER = "21"
 
 def build(lid):
     orig_html = (S / "orig" / f"{lid}.html").read_text()
@@ -52,6 +52,7 @@ def build(lid):
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
@@ -75,7 +76,7 @@ def build(lid):
 <script>{script}
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>
 """

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root="">
 <header class="hd"><div class="in">
@@ -65,7 +66,7 @@
 </main>
 
 <footer class="ft"><div class="in"><span>Продакт з нуля · курс продакт-менеджменту</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
-<script src="assets/course.js?v=20"></script>
+<script src="assets/course.js?v=21"></script>
 <script>
 (function () {
   var st = { done: {} };
@@ -74,10 +75,18 @@
   var n = L.filter(done).length, nx = L.find(function (l) { return !done(l); });
   var arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var cont = document.getElementById("cont");
-  cont.innerHTML = (nx ? '<a class="next-card" href="lessons/' + nx.id + '.html"><span class="label">' + (n ? "Продовжити" : "Перший урок") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (nx.type === "practice" ? "Практика" : "Теорія") + ' · ≈ ' + nx.minutes + ' хв · тиждень ' + nx.week.n + '</span><span class="go">' + (n ? "Продовжити" : "Почати") + arrow + '</span></a>'
+  /* «Ти тут»: якщо учень уже щось проходив — ведемо на точне місце */
+  var R = window.SZResume ? SZResume.state("pmz", L, function (id) { return !!st.done[id]; }) : null;
+  if (R && R.here && R.anyProgress) {
+    nx = R.here;
+    var rh = SZResume.hrefOf(R, "lessons/");
+    cont.innerHTML = '<a class="next-card" href="' + rh + '"><span class="label">' + (R.stoppedIn ? "Ти зупинився тут" : "Далі за планом") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (R.stoppedIn && R.name ? "Екран «" + SZResume.esc(R.name) + "» · " : "") + 'тиждень ' + nx.week.n + '</span><span class="go">Продовжити' + arrow + '</span></a>' +
+      '<div class="prog"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Твій прогрес</span><b>' + n + ' з ' + L.length + ' уроків</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '"><span style="width:' + (n / L.length * 100) + '%"></span></div></div>';
+    var hg = document.getElementById("hero-go"); if (hg) { hg.href = rh; hg.textContent = "Продовжити: урок " + nx.code; }
+  } else cont.innerHTML = (nx ? '<a class="next-card" href="lessons/' + nx.id + '.html"><span class="label">' + (n ? "Продовжити" : "Перший урок") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (nx.type === "practice" ? "Практика" : "Теорія") + ' · ≈ ' + nx.minutes + ' хв · тиждень ' + nx.week.n + '</span><span class="go">' + (n ? "Продовжити" : "Почати") + arrow + '</span></a>'
     : '<div class="next-card"><span class="label">Курс пройдено</span><b>Усі 36 уроків позаду</b></div>') +
     '<div class="prog"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Твій прогрес</span><b>' + n + ' з ' + L.length + ' уроків</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '"><span style="width:' + (n / L.length * 100) + '%"></span></div></div>';
-  if (nx && n) { var g = document.getElementById("hero-go"); g.href = "lessons/" + nx.id + ".html"; g.textContent = "Продовжити: урок " + nx.code; }
+  if (nx && n && !(R && R.here && R.anyProgress)) { var g = document.getElementById("hero-go"); g.href = "lessons/" + nx.id + ".html"; g.textContent = "Продовжити: урок " + nx.code; }
   var curW = nx ? nx.week.n : 0;
   document.getElementById("weeks").innerHTML = COURSE.weeks.map(function (w) {
     var ls = L.filter(function (l) { return l.week === w; }), d = ls.filter(done).length, all = d === ls.length;
@@ -86,6 +95,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>

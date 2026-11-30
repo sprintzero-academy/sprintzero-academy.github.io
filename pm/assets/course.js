@@ -111,6 +111,7 @@ const PMZ = (() => {
           <p class="artifact-line">Артефакт тижня: <b>${w.artifact}</b></p>
         </div></article>`;
     }).join("");
+    if (window.SZResume) SZResume.decorateProgram(el, "pmz", lessons, isDone, null, "lessons/");
   }
 
   function renderPortfolio(el) {

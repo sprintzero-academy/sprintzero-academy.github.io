@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="/assets/sz/site.css?v=2">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 <style>
 .h-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 40px 0 16px; }
 .h-hero > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; }
@@ -61,7 +62,7 @@
       <span class="s-kicker">SPRINT ZERO ACADEMY</span>
       <h1>Перший спринт у <em>IT</em> починається тут</h1>
       <p>Практичні курси для тих, хто хоче увійти в IT-професію. Без води: ти одразу працюєш на живому продукті, виконуєш реальні задачі і збираєш портфоліо.</p>
-      <div class="h-cta"><a class="s-btn y" href="/pm/">Почати курс «Продакт з нуля»</a><a class="s-btn" href="#courses">Дивитися курси</a></div>
+      <div class="h-cta"><a class="s-btn y" id="h-go" href="/pm/">Почати курс «Продакт з нуля»</a><a class="s-btn" href="#courses">Дивитися курси</a></div>
     </div>
     <div class="h-ring" aria-hidden="true"><span><i></i></span></div>
   </section>
@@ -82,7 +83,7 @@
         <span class="h-tag">Доступний · безкоштовно</span>
         <h3>Продакт з нуля</h3>
         <p>Від «що це за професія» до продуктової стратегії. Ти — перший продакт сервісу онлайн-запису «Слот»: досліджуєш користувачів, рахуєш юніт-економіку, пишеш PRD і будуєш roadmap.</p>
-        <div class="h-cta"><a class="s-btn y" href="/pm/">Почати безкоштовно</a><a class="s-btn" href="/pm/program.html">Програма курсу</a></div>
+        <div class="h-cta"><a class="s-btn y" id="pm-go" href="/pm/">Почати безкоштовно</a><a class="s-btn" href="/pm/program.html">Програма курсу</a></div>
       </div>
       <div class="h-facts">
         <div><b>12</b><span>тижнів</span></div>
@@ -98,7 +99,7 @@
           <h3>SQL з нуля</h3>
           <p>Пишеш запити прямо в браузері до бази «Слота»: від першого SELECT до когорт і віконних функцій. Кожна задача перевіряється автоматично.</p>
           <p class="h-facts-line">4 тижні · 12 уроків · 60+ задач</p>
-          <div class="h-cta" data-admin hidden><a class="s-btn y" href="/sql/">Відкрити (доступ автора)</a></div>
+          <div class="h-cta" data-admin hidden><a class="s-btn y" id="sql-go" href="/sql/">Відкрити (доступ автора)</a></div>
         </div>
       </div>
       <div class="h-course h-next" data-soon="bi">
@@ -130,7 +131,36 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/pm/assets/course.js?v=21"></script>
+<script src="/sql/assets/course.js?v=7"></script>
+<script>
+/* «Ти тут» на головній: кнопки курсів ведуть на місце, де учень зупинився */
+(function () {
+  if (!window.SZResume) return;
+  var R = SZResume;
+  function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function course(prefix, lessons, open, base) {
+    var done = (jget(prefix + "-progress-v1") || {}).done || {};
+    var st = R.state(prefix, lessons, function (id) { return !!done[id]; }, open);
+    if (!st.here || !st.anyProgress) return null;
+    var last = jget(prefix + "-last-v1");
+    return { href: base + R.hrefOf(st, "lessons/"), code: st.here.code, t: last && last.t || 0 };
+  }
+  var pm = typeof PMZ !== "undefined" ? course("pmz", PMZ.lessons, null, "/pm/") : null;
+  var sql = null;
+  if (window.LAB_COURSE) {
+    var L = [];
+    LAB_COURSE.weeks.forEach(function (w) { w.lessons.forEach(function (l, i) { L.push({ id: (w.n < 10 ? "0" : "") + w.n + "-" + (i + 1), code: w.n + "." + (i + 1), status: l.status }); }); });
+    sql = course("sqlz", L, function (l) { return l.status === "ready"; }, "/sql/");
+  }
+  var set = function (id, href, text) { var a = document.getElementById(id); if (a) { a.href = href; a.textContent = text; } };
+  if (pm) set("pm-go", pm.href, "Продовжити: урок " + pm.code);
+  if (sql) set("sql-go", sql.href, "Продовжити: урок " + sql.code);
+  var top = [pm && { c: pm, n: "«Продакт з нуля»" }, sql && { c: sql, n: "SQL" }].filter(Boolean).sort(function (a, b) { return b.c.t - a.c.t; })[0];
+  if (top) set("h-go", top.c.href, "Продовжити " + top.n + ": урок " + top.c.code);
+})();
+</script>
+<script src="/assets/sz/app.js?v=5"></script>
 <script>
 /* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
 (function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();

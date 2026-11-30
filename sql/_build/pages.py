@@ -2,7 +2,7 @@
 """Генерує сторінки курсу SQL: index.html, program.html, sandbox.html."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "6"
+V = "7"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>
@@ -17,6 +17,7 @@ HEAD = '''<!doctype html>
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">
@@ -29,7 +30,7 @@ FOOT = '''<footer class="ft"><div class="in"><span>SQL з нуля · Sprint Zer
 <script src="/assets/lab/lab.js?v=@V@"></script>
 @SCRIPT@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>
 '''
@@ -55,7 +56,7 @@ INDEX_MAIN = '''
         <a class="btn" id="hero-go" href="lessons/01-1.html">Почати з першого уроку</a>
         <a class="btn ghost" href="program.html">Уся програма</a>
       </div>
-      <p class="lab-beta" id="beta" hidden>Курс у розробці: відкриті уроки першого тижня, нові додаються поступово.</p>
+      <p class="lab-beta" id="beta" hidden>Курс у розробці: уроки відкриваються поступово, по тижню.</p>
     </div>
     <div class="cont" id="cont"></div>
   </section>
@@ -95,14 +96,21 @@ INDEX_JS = '''<script>
 (function () {
   var C = window.LAB_COURSE, L = LAB.lessons, st = { done: {} };
   try { var s = JSON.parse(localStorage.getItem(C.key + "-progress-v1")); if (s && s.done) st = s; } catch (e) {}
-  var done = function (l) { return !!st.done[l.id]; }, ready = function (l) { return l.status === "ready"; };
+  var done = function (l) { return !!st.done[l.id]; }, ready = function (l) { return l.status === "ready"; }, done2 = function (id) { return !!st.done[id]; };
   var n = L.filter(done).length, nx = L.filter(ready).find(function (l) { return !done(l); });
   if (L.some(function (l) { return !ready(l); })) document.getElementById("beta").hidden = false;
   var arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  document.getElementById("cont").innerHTML = (nx ? '<a class="next-card" href="lessons/' + nx.id + '.html"><span class="label">' + (n ? "Продовжити" : "Перший урок") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (nx.type === "practice" ? "Практика" : "Теорія + задачі") + ' · ≈ ' + nx.minutes + ' хв · тиждень ' + nx.week.n + '</span><span class="go">' + (n ? "Продовжити" : "Почати") + arrow + '</span></a>'
+  var R = window.SZResume ? SZResume.state(C.key, L, done2, ready) : null;
+  if (R && R.here && R.anyProgress) {
+    nx = R.here;
+    var rh = SZResume.hrefOf(R, "lessons/");
+    document.getElementById("cont").innerHTML = '<a class="next-card" href="' + rh + '"><span class="label">' + (R.stoppedIn ? "Ти зупинився тут" : "Далі за планом") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (R.stoppedIn && R.name ? "Екран «" + SZResume.esc(R.name) + "» · " : "") + 'тиждень ' + nx.week.n + '</span><span class="go">Продовжити' + arrow + '</span></a>' +
+      '<div class="prog"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Твій прогрес</span><b>' + n + ' з ' + L.length + ' уроків</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '"><span style="width:' + (n / L.length * 100) + '%"></span></div></div>';
+    var hg = document.getElementById("hero-go"); hg.href = rh; hg.textContent = "Продовжити: урок " + nx.code;
+  } else document.getElementById("cont").innerHTML = (nx ? '<a class="next-card" href="lessons/' + nx.id + '.html"><span class="label">' + (n ? "Продовжити" : "Перший урок") + ' · урок ' + nx.code + '</span><b>' + nx.title + '</b><span style="font-size:14px;opacity:.75">' + (nx.type === "practice" ? "Практика" : "Теорія + задачі") + ' · ≈ ' + nx.minutes + ' хв · тиждень ' + nx.week.n + '</span><span class="go">' + (n ? "Продовжити" : "Почати") + arrow + '</span></a>'
     : '<div class="next-card"><span class="label">Відкриті уроки пройдено</span><b>Нові уроки — незабаром</b></div>') +
     '<div class="prog"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Твій прогрес</span><b>' + n + ' з ' + L.length + ' уроків</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + L.length + '" aria-valuenow="' + n + '"><span style="width:' + (n / L.length * 100) + '%"></span></div></div>';
-  if (nx && n) { var g = document.getElementById("hero-go"); g.href = "lessons/" + nx.id + ".html"; g.textContent = "Продовжити: урок " + nx.code; }
+  if (nx && n && !(R && R.here && R.anyProgress)) { var g = document.getElementById("hero-go"); g.href = "lessons/" + nx.id + ".html"; g.textContent = "Продовжити: урок " + nx.code; }
   var curW = nx ? nx.week.n : 0;
   document.getElementById("weeks").innerHTML = C.weeks.map(function (w) {
     var ls = L.filter(function (l) { return l.week === w; }), d = ls.filter(done).length, soon = !ls.some(ready);

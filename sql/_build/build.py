@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "6"
+VER = "7"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")
@@ -52,6 +52,7 @@ def build(lid):
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
@@ -73,7 +74,7 @@ def build(lid):
 <script src="/assets/lab/lab.js?v={VER}"></script>
 <script>LAB.initLesson({{ quiz: {quiz} }});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>
 """

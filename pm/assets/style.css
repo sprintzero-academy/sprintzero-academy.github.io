@@ -614,3 +614,13 @@ svg .off { opacity: 0.18; }
 .nnl .col ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.95rem; }
 @media (max-width: 760px) { .nnl { grid-template-columns: 1fr; } }
 .lesson-body section > *, .rice, .calc, .cohort, .num-check, .matrix-tool { min-width: 0; }
+
+/* «Ти тут»: де учень зупинився (assets/sz/resume.js) */
+.lesson-row.is-here a { border-color: var(--link, #2F5BEA); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link, #2F5BEA) 35%, transparent); }
+.here-tag { display: inline-block; justify-self: start; font-size: 12px; font-weight: 600; color: var(--link, #2F5BEA); letter-spacing: .02em; }
+.tag.started { color: var(--link, #2F5BEA); border-color: color-mix(in srgb, var(--link, #2F5BEA) 45%, transparent); }
+.resume-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 20px; margin: 0 0 24px; border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--surface); border: 2px solid var(--link, #2F5BEA); }
+.resume-bar .label { color: var(--link, #2F5BEA); width: 100%; }
+.resume-bar b { font-size: 18px; }
+.resume-bar .go { margin-left: auto; font-weight: 600; color: var(--link, #2F5BEA); }
+.resume-bar:hover { background: var(--soft, var(--surface)); }

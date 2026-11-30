@@ -49,6 +49,7 @@ const Stepper = (() => {
     screens.forEach((s, j) => { s.hidden = j !== idx; });
     renderTop(); renderFoot();
     store.set(KEY(lessonId), screens[idx].id);
+    if (window.SZResume) SZResume.mark("pmz", lessonId, screens[idx]);
     try { history.replaceState(null, "", "#" + screens[idx].id); } catch (e) {}
     if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: opts.smooth ? "smooth" : "auto" });
     window.dispatchEvent(new Event("resize"));

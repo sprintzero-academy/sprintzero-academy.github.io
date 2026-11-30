@@ -54,6 +54,7 @@ const LAB = (() => {
           <p class="artifact-line">Результат тижня: <b>${esc(w.artifact)}</b></p>
         </div></article>`;
     }).join("");
+    if (window.SZResume) SZResume.decorateProgram(el, C.key, lessons, isDone, ready, "lessons/");
   }
 
   function initReset(btn, box) {
@@ -117,6 +118,7 @@ const LAB = (() => {
       screens.forEach((s, j) => { s.hidden = j !== idx; });
       renderTop(); renderFoot();
       try { localStorage.setItem(K.pos(lessonId), screens[idx].id); } catch (e) {}
+      if (window.SZResume) SZResume.mark(C.key, lessonId, screens[idx]);
       try { history.replaceState(null, "", "#" + screens[idx].id); } catch (e) {}
       if (!opts.keepScroll) window.scrollTo({ top: 0 });
       screens[idx].dispatchEvent(new Event("lab:show"));

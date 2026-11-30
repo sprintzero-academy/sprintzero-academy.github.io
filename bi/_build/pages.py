@@ -2,7 +2,7 @@
 """Генерує сторінки курсу BI: index.html, program.html (уроки поки пишуться)."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "6"
+V = "7"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>
@@ -17,6 +17,7 @@ HEAD = '''<!doctype html>
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">
@@ -29,7 +30,7 @@ FOOT = '''<footer class="ft"><div class="in"><span>BI-аналітик з нул
 <script src="/assets/lab/lab.js?v=@V@"></script>
 @SCRIPT@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>
 '''

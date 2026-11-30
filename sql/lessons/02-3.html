@@ -7,10 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/pm/assets/style.css?v=20">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=6">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=7">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=1"></script>
 </head>
 <body class="v2" data-root="../" data-lesson="02-3">
 <header class="ls-top"><div class="in">
@@ -195,10 +196,10 @@ WHERE </template>
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=6"></script>
-<script src="/assets/lab/lab.js?v=6"></script>
+<script src="../assets/course.js?v=7"></script>
+<script src="/assets/lab/lab.js?v=7"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Частка неявок у малих салонах з Viber після липня — 5,4%, без нагадувань — 10,7%. Чому цього порівняння замало, щоб сказати «Viber працює»?", "options": ["Різниця надто мала", "Салони з Viber і без могли відрізнятися ще до запуску, а в липні могло змінитися щось інше. Потрібне порівняння з контрольною групою в ті самі місяці", "Треба було рахувати в штуках, а не у відсотках", "Записів замало"], "correct": 1, "explain": "Порівняння «з фічею проти без» показує зв'язок, а не причину. Контрольна група — схожі салони без Viber у тому самому періоді — відсікає сезонність, зміни в продукті й різницю між самими салонами."}, {"q": "Тестова група: 10,3% неявок до липня, 5,4% після. Контрольна: 10,1% до і 10,4% після. Яка оцінка ефекту найчесніша?", "options": ["−4,9 п.п.: 10,3 − 5,4", "−5,2 п.п.: зміна в тесті мінус зміна в контролі", "−5 п.п.: різниця між групами після липня", "Ефекту немає"], "correct": 1, "explain": "Тест змінився на −4,9 п.п., контроль за той самий час — на +0,3 п.п. Різниця змін: −4,9 − 0,3 = −5,2 п.п. Цей метод називається «різниця різниць» (difference-in-differences). Він враховує, що в контролі неявки трохи зросли самі по собі."}, {"q": "Чому в задачі про салони з найвищою часткою неявок ми ставили поріг «хоча б 40 записів»?", "options": ["Так швидше працює запит", "У салоні з 5 записами одна неявка — це вже 20%. Маленькі вибірки дають випадкові крайнощі, і такі салони заповнили б увесь топ", "Щоб прибрати приватних майстрів", "Так вимагає HAVING"], "correct": 1, "explain": "Що менша вибірка, то сильніше частка скаче через випадковість. Поріг через HAVING — простий спосіб не робити висновків з шуму."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=4"></script>
+<script src="/assets/sz/app.js?v=5"></script>
 </body>
 </html>

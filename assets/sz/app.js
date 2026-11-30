@@ -87,6 +87,7 @@
       if (key === "pmz-progress-v1") return JSON.stringify(mergeProgress(JSON.parse(serverVal), JSON.parse(localVal)));
       if (key === "pmz-workbook-v1") return JSON.stringify(mergeWorkbook(JSON.parse(serverVal), JSON.parse(localVal)));
       if (key === "pmz-picks-v1") return JSON.stringify(Object.assign({}, JSON.parse(localVal), JSON.parse(serverVal)));
+      if (/^(pmz|sqlz|biz)-last-v1$/.test(key)) { var a = JSON.parse(localVal), b = JSON.parse(serverVal); return JSON.stringify((a && a.t || 0) >= (b && b.t || 0) ? a : b); }
       if (/^(sqlz|biz)-progress-v1$/.test(key)) return JSON.stringify(mergeProgress(JSON.parse(serverVal), JSON.parse(localVal)));
       if (/^(sqlz|biz)-(picks|tasks|quiz)-v1$/.test(key)) return JSON.stringify(Object.assign({}, JSON.parse(localVal), JSON.parse(serverVal)));
     } catch (e) {}
