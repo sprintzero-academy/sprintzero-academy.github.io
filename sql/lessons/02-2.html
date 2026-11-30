@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/pm/assets/style.css?v=20">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=4">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=5">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -261,8 +261,8 @@ FROM salons
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=4"></script>
-<script src="/assets/lab/lab.js?v=4"></script>
+<script src="../assets/course.js?v=5"></script>
+<script src="/assets/lab/lab.js?v=5"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Тобі потрібні міста, де 20 і більше активних салонів. Де пишеться умова <code>COUNT(*) &gt;= 20</code>?", "options": ["У WHERE", "У HAVING", "У ORDER BY", "У SELECT"], "correct": 1, "explain": "WHERE працює до групування і бачить окремі рядки, тому агрегатів там ще немає. HAVING працює після GROUP BY і фільтрує вже групи. Умова «активні» (churn_date IS NULL) — про рядок, її місце у WHERE."}, {"q": "Що поверне <code>SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END)</code>?", "options": ["Кількість усіх записів", "Кількість неявок", "Частку неявок", "Помилку: CASE не можна в SUM"], "correct": 1, "explain": "CASE ставить 1 кожній неявці і 0 усьому іншому, SUM складає одиниці. Це умовна агрегація — головний прийом аналітика: кілька метрик з різними умовами в одному запиті."}, {"q": "Чому в CASE важливий порядок WHEN?", "options": ["Не важливий", "Спрацьовує перша умова, що виявилась істинною, решта не перевіряються", "Спрацьовує остання істинна умова", "Усі істинні умови складаються"], "correct": 1, "explain": "Якщо першим написати WHEN birth_year &gt;= 1987 THEN '30–39', а другим WHEN birth_year &gt;= 1997 THEN 'до 30', молоді клієнти потраплять у '30–39': до другої умови справа не дійде."}, {"q": "Як у SQLite отримати з дати '2026-10-05' місяць у форматі '2026-10'?", "options": ["<code>MONTH(visit_date)</code>", "<code>strftime('%Y-%m', visit_date)</code>", "<code>visit_date / 30</code>", "<code>DATE_TRUNC(visit_date)</code>"], "correct": 1, "explain": "У SQLite дати — це текст, і функція strftime форматує їх. У PostgreSQL для того самого є DATE_TRUNC('month', visit_date), у BigQuery — DATE_TRUNC(visit_date, MONTH). Ідея однакова, синтаксис різний."}, {"q": "Яка частка неявок вийде в <code>ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1)</code>, якщо записів 200, а неявок 19?", "options": ["9", "9.5", "0", "19"], "correct": 1, "explain": "100.0 × 19 / 200 = 9,5. Без 100.0 спрацювало б цілочисельне ділення і вийшов би 0."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/assets/sz/app.js?v=4"></script>

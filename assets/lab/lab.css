@@ -43,7 +43,6 @@
 .sql-verdict.ok { background: var(--done-bg); color: var(--done); }
 .sql-verdict.no { background: var(--warn-bg); color: var(--warn-ink); }
 .sql-hint-box { background: var(--note); color: var(--note-ink); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
-.sql-hint-box code { background: rgba(255,255,255,.5); border-color: transparent; }
 .sql-solbox { display: flex; flex-direction: column; gap: 8px; }
 
 /* схема бази */
@@ -77,3 +76,8 @@
 .v2 .qz-text code, .v2 .qz-opt code { overflow-wrap: anywhere; }
 .v2 .warn pre.sql-code, .v2 .ex pre.sql-code { font-size: 13px; }
 .sql-table th { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+/* код на кольорових плашках (стікери, підказки, пастки): фон від кольору тексту, щоб читалось і у світлій, і в темній темі */
+.v2 .big-note code, .v2 .main-idea code, .v2 .sql-hint-box code, .v2 .warn code, .v2 .ex code, .v2 .fact code,
+.v2 .pick-out code, .v2 .qz-explain code, .v2 .sql-verdict code, .v2 .sql-err code, .v2 .lab-beta code, .v2 .bubble code {
+  color: inherit; background: color-mix(in srgb, currentColor 10%, transparent); border-color: color-mix(in srgb, currentColor 22%, transparent);
+}
