@@ -52,7 +52,7 @@ def build(lid):
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
-<script src="/assets/sz/resume.js?v=1"></script>
+<script src="/assets/sz/resume.js?v=4"></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
