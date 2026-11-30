@@ -9,7 +9,7 @@
   var readyResolve; 
   var SZ = window.SZ = { client: SB, user: null, profile: null, session: null, ready: new Promise(function (r) { readyResolve = r; }) };
   var lessonId = document.body.dataset.lesson || null;
-  var course = location.pathname.indexOf("/pm/") === 0 ? "pm" : null;
+  var course = (/^\/(pm|sql|bi)\//.exec(location.pathname) || [])[1] || null;
   var REST = C.supabaseUrl + "/rest/v1/";
 
   /* ---------- дрібниці ---------- */
@@ -57,7 +57,7 @@
   var pushTimer = null, statusEl = null;
   function pmzKeys() {
     var out = [];
-    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pmz-") === 0) out.push(k); }
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && (B.isCourseKey ? B.isCourseKey(k) : k.indexOf("pmz-") === 0)) out.push(k); }
     return out;
   }
   function setStatus(t) { if (statusEl) statusEl.textContent = t; }
@@ -87,6 +87,8 @@
       if (key === "pmz-progress-v1") return JSON.stringify(mergeProgress(JSON.parse(serverVal), JSON.parse(localVal)));
       if (key === "pmz-workbook-v1") return JSON.stringify(mergeWorkbook(JSON.parse(serverVal), JSON.parse(localVal)));
       if (key === "pmz-picks-v1") return JSON.stringify(Object.assign({}, JSON.parse(localVal), JSON.parse(serverVal)));
+      if (/^(sqlz|biz)-progress-v1$/.test(key)) return JSON.stringify(mergeProgress(JSON.parse(serverVal), JSON.parse(localVal)));
+      if (/^(sqlz|biz)-(picks|tasks|quiz)-v1$/.test(key)) return JSON.stringify(Object.assign({}, JSON.parse(localVal), JSON.parse(serverVal)));
     } catch (e) {}
     return serverVal;
   }
@@ -383,7 +385,7 @@
 
   /* ---------- самоперевірка: еталон після власної відповіді ---------- */
   function weekOf(lid) { return lid ? String(+lid.split("-")[0]) : null; }
-  function discussUrl() { var w = weekOf(lessonId); return (C.telegramTopics && C.telegramTopics[w]) || C.telegramGroup || null; }
+  function discussUrl() { var w = weekOf(lessonId); return (course === "pm" && C.telegramTopics && C.telegramTopics[w]) || C.telegramGroup || null; }
   function initSelfCheck() {
     if (!lessonId) return;
     $$("details.more").forEach(function (d) {
@@ -408,7 +410,7 @@
   /* розбір автора в практичному уроці відкривається після власної роботи */
   var REVIEW_MIN = { "01-3": 11, "02-3": 10, "03-3": 10, "04-3": 11, "05-3": 9, "06-3": 7, "07-3": 6, "08-3": 25, "09-3": 6, "10-3": 3, "11-3": 6, "12-3": 6 };
   function initReviewGate() {
-    if (!lessonId || !REVIEW_MIN[lessonId] || B.viewAs) return;
+    if (course !== "pm" || !lessonId || !REVIEW_MIN[lessonId] || B.viewAs) return;
     var screens = $$('.screen[data-name="Розбір"], .screen[data-name^="Приклад"]');
     if (!screens.length) return;
     var all = $$(".screen"), first = all.indexOf(screens[0]);
@@ -446,9 +448,9 @@
     var host = done.parentElement;
     var isPractice = /-3$/.test(lessonId), week = weekOf(lessonId);
     var blocks = [isPractice ? { scope: "week", ref: week, title: "Як тобі тиждень " + week + "?", scale: 5 } : { scope: "lesson", ref: lessonId, title: "Як тобі цей урок?", scale: 5 }];
-    if (lessonId === "12-3") blocks.push({ scope: "final", ref: "pm", title: "Наскільки ймовірно, що ти порекомендуєш курс другу?", scale: 10 });
+    if (course === "pm" && lessonId === "12-3") blocks.push({ scope: "final", ref: "pm", title: "Наскільки ймовірно, що ти порекомендуєш курс другу?", scale: 10 });
     blocks.forEach(function (b) {
-      var sentKey = "sz-fb-" + b.scope + "-" + b.ref;
+      var sentKey = "sz-fb-" + (course && course !== "pm" ? course + "-" : "") + b.scope + "-" + b.ref;
       var nums = []; for (var i = b.scale === 10 ? 0 : 1; i <= b.scale; i++) nums.push(i);
       var box = el('<div class="sz-fb" data-scope="' + b.scope + '"><span class="label">Твій відгук</span><b class="sz-fb-t">' + b.title + "</b>" +
         '<div class="sz-rate" role="radiogroup" aria-label="Оцінка">' + nums.map(function (n) { return '<button type="button" role="radio" aria-checked="false" data-r="' + n + '">' + n + "</button>"; }).join("") + "</div>" +
@@ -472,7 +474,7 @@
           return;
         }
         send.disabled = true; msg.textContent = "Надсилаю…";
-        fetch(REST + "feedback", { method: "POST", headers: headers({ Prefer: "return=minimal" }), body: JSON.stringify({ user_id: SZ.user.id, course: "pm", scope: b.scope, ref: b.ref, rating: rating, comment: ta.value.trim() || null }) })
+        fetch(REST + "feedback", { method: "POST", headers: headers({ Prefer: "return=minimal" }), body: JSON.stringify({ user_id: SZ.user.id, course: course || "pm", scope: b.scope, ref: b.ref, rating: rating, comment: ta.value.trim() || null }) })
           .then(function (r) {
             if (!r.ok) throw 0;
             B.rawSet(sentKey, "1"); track("feedback_sent", { props: { scope: b.scope, rating: rating } });
@@ -485,7 +487,7 @@
         if (dr && dr.scope === b.scope) { ta.value = dr.comment || ""; var rb = $('[data-r="' + dr.rating + '"]', box); if (rb) rb.click(); sessionStorage.removeItem("sz-fb-draft"); }
       } catch (e) {}
     });
-    if (lessonId === "12-3") host.appendChild(el('<a class="btn" href="/pm/certificate.html">Отримати сертифікат</a>'));
+    if (course === "pm" && lessonId === "12-3") host.appendChild(el('<a class="btn" href="/pm/certificate.html">Отримати сертифікат</a>'));
   }
 
   /* ---------- режим перегляду адміном ---------- */

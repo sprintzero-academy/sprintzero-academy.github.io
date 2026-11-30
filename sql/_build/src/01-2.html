@@ -1,0 +1,282 @@
+<!--{"code":"1.2","title":"Фільтри і сортування","week":1,
+"quiz":[
+{"q":"Скільки рядків поверне <code>WHERE segment = 'small' AND city = 'Київ' OR city = 'Львів'</code>?","options":["Малі салони з Києва і Львова","Малі салони з Києва плюс усі салони зі Львова, будь-якого сегмента","Тільки салони зі Львова","Помилку: не можна змішувати AND і OR"],"correct":1,"explain":"AND виконується раніше за OR, тому умова читається як (small І Київ) АБО Львів. Щоб отримати малі салони з обох міст, потрібні дужки: segment = 'small' AND (city = 'Київ' OR city = 'Львів')."},
+{"q":"Як знайти салони, які досі з «Слотом» (у них не заповнена дата відтоку)?","options":["<code>WHERE churn_date = NULL</code>","<code>WHERE churn_date IS NULL</code>","<code>WHERE churn_date = ''</code>","<code>WHERE churn_date = 0</code>"],"correct":1,"explain":"NULL — це «невідомо», і будь-яке порівняння з ним через = дає не TRUE, а NULL. Тому рядок не проходить фільтр. Для NULL є окремі оператори IS NULL та IS NOT NULL."},
+{"q":"Чи потрапить запис від 31 жовтня 2026 у результат <code>WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31'</code>?","options":["Так, BETWEEN включає обидві межі","Ні, права межа не включається","Тільки якщо додати ORDER BY","Залежить від LIMIT"],"correct":0,"explain":"BETWEEN a AND b — це те саме, що &gt;= a AND &lt;= b. Обидві межі входять. Обережно з датами, де є ще й час: '2026-10-31 15:00' більше за '2026-10-31', і такий запис не потрапить. Тому для дат з часом безпечніше писати &gt;= '2026-10-01' AND &lt; '2026-11-01'."},
+{"q":"Що знайде <code>WHERE name LIKE 'Barber%'</code>?","options":["Тільки назву, яка дорівнює «Barber»","Назви, що починаються з «Barber»","Назви, що закінчуються на «Barber»","Назви, де «Barber» є будь-де"],"correct":1,"explain":"% — будь-яка кількість будь-яких символів (зокрема нуль). 'Barber%' — починається з Barber, '%Barber' — закінчується, '%Barber%' — містить будь-де."},
+{"q":"Ти хочеш 5 найдорожчих записів. Який запит правильний?","options":["<code>… ORDER BY price LIMIT 5</code>","<code>… ORDER BY price DESC LIMIT 5</code>","<code>… LIMIT 5 ORDER BY price DESC</code>","<code>… WHERE price = MAX LIMIT 5</code>"],"correct":1,"explain":"ORDER BY за замовчуванням сортує за зростанням (ASC), тому для найдорожчих потрібен DESC. LIMIT пишеться після ORDER BY і обрізає вже відсортований результат."}
+]}-->
+<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
+  <div class="start-hero">
+    <div>
+      <span class="eyebrow">Тиждень 1 · Перші запити · Урок 1.2</span>
+      <h1>Фільтри і сортування</h1>
+      <p class="lead">Майже кожне питання бізнесу звучить як «покажи ті, які…»: салони з Києва, записи за жовтень, клієнти без телефону. Сьогодні вчимося залишати потрібні рядки і ставити їх у потрібному порядку.</p>
+      <div class="chips"><span class="chip">Теорія + задачі</span><span class="chip">≈ 60 хвилин</span><span class="chip">3 кроки</span></div>
+      <button type="button" class="btn" data-next style="align-self:flex-start">Почати урок <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <aside class="big-note">
+      <span class="label">Головне за 30 секунд</span>
+      <ol>
+        <li><span><code>WHERE</code> залишає рядки, для яких умова істинна.</span></li>
+        <li><span>AND виконується раніше за OR. Сумніваєшся — став дужки.</span></li>
+        <li><span>NULL не дорівнює нічому, навіть іншому NULL. Перевіряй його через <code>IS NULL</code>.</span></li>
+      </ol>
+    </aside>
+  </div>
+  <span class="label">Як пройде урок</span>
+  <div class="steps-plan">
+    <button type="button" data-jump="1"><i>1</i><b>Розбираємось</b><span>WHERE, логіка умов, списки і діапазони, пошук за шаблоном, NULL, сортування.</span><small>7 екранів · 30 хв</small></button>
+    <button type="button" data-jump="2"><i>2</i><b>Практикуємось</b><span>Шість задач з автоперевіркою.</span><small>6 задач · 25 хв</small></button>
+    <button type="button" data-jump="3"><i>3</i><b>Перевіряємо</b><span>Тест з поясненнями і підсумок.</span><small>5 питань · 5 хв</small></button>
+  </div>
+</section>
+
+<section class="screen" id="where" data-step="1" data-name="WHERE">
+  <div class="head-row">
+    <div><span class="eyebrow">WHERE</span><h2>Залишити тільки потрібні рядки</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> WHERE стоїть після FROM. База перевіряє умову для кожного рядка і залишає ті, де вона істинна.</p></div>
+  </div>
+  <div class="grid-2">
+    <sql>SELECT name, segment
+FROM salons
+WHERE city = 'Київ';</sql>
+    <sql>SELECT booking_id, price
+FROM bookings
+WHERE price >= 2000;</sql>
+  </div>
+  <div class="grid-3">
+    <div class="card"><b class="t">Текст — в одинарних лапках</b><p><code>'Київ'</code>, <code>'small'</code>. Подвійні лапки в SQL означають назву стовпця, а не текст.</p></div>
+    <div class="card"><b class="t">Числа — без лапок</b><p><code>price &gt;= 2000</code>. Оператори: <code>=</code>, <code>&lt;&gt;</code> або <code>!=</code> (не дорівнює), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</p></div>
+    <div class="card"><b class="t">Дати — як текст</b><p><code>visit_date &gt;= '2026-10-01'</code>. Формат «рік-місяць-день» порівнюється правильно навіть як текст.</p></div>
+  </div>
+  <div class="sql-box" data-task="w1">
+    <span class="label">Задача</span>
+    <p class="sql-q">Виведи назви (<code>name</code>) і тарифи (<code>plan</code>) усіх салонів з Одеси.</p>
+    <template class="sql-start">SELECT name, plan
+FROM salons
+WHERE </template>
+    <template class="sql-sol">SELECT name, plan FROM salons WHERE city = 'Одеса';</template>
+    <template class="sql-hint">Умова: <code>city = 'Одеса'</code>. Перевір лапки: одинарні.</template>
+  </div>
+  <div class="warn"><span class="label">Пастка</span><p>Текст порівнюється точно: <code>'київ'</code> з малої літери, <code>'Київ '</code> з пробілом у кінці і <code>'Kyiv'</code> — це три різні значення, і жодне не дорівнює <code>'Київ'</code>.</p><span class="fix"><b>Як правильно:</b> спершу подивись, як значення записані в базі, через <code>SELECT DISTINCT city FROM salons</code>.</span></div>
+</section>
+
+<section class="screen" id="logic" data-step="1" data-name="AND, OR, NOT">
+  <div class="head-row">
+    <div><span class="eyebrow">AND · OR · NOT</span><h2>Кілька умов одразу</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> AND — мають виконуватися обидві умови. OR — хоча б одна. NOT — заперечення. AND сильніший за OR, як множення сильніше за додавання.</p></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales</span><span class="bubble">Дай мені малі салони з Києва і Львова. Хочу запропонувати їм Салон Плюс.</span></div></div>
+  </div>
+  <div class="grid-2">
+    <div class="warn"><span class="label">Так виходить 148 рядків</span><pre class="sql-code"><span class="kw">WHERE</span> segment = <span class="st">'small'</span>
+  <span class="kw">AND</span> city = <span class="st">'Київ'</span>
+   <span class="kw">OR</span> city = <span class="st">'Львів'</span></pre><p>База читає це як «(малий І Київ) АБО Львів». У список потрапили всі салони Львова: і приватні майстри, і мережі.</p></div>
+    <div class="ex"><span class="label">А так 105 — те, що просив Віктор</span><pre class="sql-code"><span class="kw">WHERE</span> segment = <span class="st">'small'</span>
+  <span class="kw">AND</span> (city = <span class="st">'Київ'</span>
+       <span class="kw">OR</span> city = <span class="st">'Львів'</span>)</pre><p>Дужки змушують спочатку перевірити місто, а потім сегмент.</p></div>
+  </div>
+  <div class="self-check pick" id="pick-andor" data-yes="Так." data-nope="Не зовсім.">
+    <span class="label">Перевір себе</span>
+    <p class="pick-q">Що поверне <code>WHERE NOT segment = 'master'</code>?</p>
+    <div class="pick-opts">
+      <button type="button" class="pick-opt" data-say="NOT перевертає умову: залишаються ті, для кого «segment = 'master'» хибне.">Тільки приватних майстрів</button>
+      <button type="button" class="pick-opt" data-ok="1" data-say="Те саме, що segment &lt;&gt; 'master'.">Малі й великі салони</button>
+      <button type="button" class="pick-opt" data-say="Синтаксис правильний: NOT ставиться перед умовою.">Помилку</button>
+    </div>
+    <div class="pick-out" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="in" data-step="1" data-name="IN і BETWEEN">
+  <div class="head-row">
+    <div><span class="eyebrow">IN · BETWEEN</span><h2>Списки і діапазони</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> <code>IN (…)</code> — значення є в списку. <code>BETWEEN a AND b</code> — від a до b включно з обома межами.</p></div>
+  </div>
+  <div class="grid-2">
+    <div><sql>-- замість city = 'Київ' OR city = 'Львів' OR …
+SELECT name, city
+FROM salons
+WHERE city IN ('Київ', 'Львів', 'Одеса');</sql></div>
+    <div><sql>-- записи за жовтень 2026
+SELECT booking_id, visit_date, price
+FROM bookings
+WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31';</sql></div>
+  </div>
+  <p><code>NOT IN</code> і <code>NOT BETWEEN</code> працюють навпаки. З IN Віктор отримав би свій список без пастки з дужками: <code>segment = 'small' AND city IN ('Київ', 'Львів')</code>.</p>
+  <div class="sql-box" data-task="w2">
+    <span class="label">Задача</span>
+    <p class="sql-q">Покажи записи (<code>booking_id</code>, <code>visit_date</code>, <code>price</code>) з ціною від 1000 до 1500 грн включно, які прийшли через <code>instagram</code> або <code>app</code>.</p>
+    <template class="sql-start">SELECT booking_id, visit_date, price
+FROM bookings
+WHERE </template>
+    <template class="sql-sol">SELECT booking_id, visit_date, price FROM bookings WHERE price BETWEEN 1000 AND 1500 AND channel IN ('instagram', 'app');</template>
+    <template class="sql-hint">Дві умови через AND: <code>price BETWEEN 1000 AND 1500</code> і <code>channel IN ('instagram', 'app')</code>.</template>
+  </div>
+  <div class="fact"><span class="label">Дати з часом</span><p>У нашій базі дати без часу. У справжніх базах часто зберігається момент: <code>2026-10-31 18:40:00</code>. Тоді <code>BETWEEN … AND '2026-10-31'</code> загубить увесь останній день, крім півночі. Звичка аналітиків — писати <code>visit_date &gt;= '2026-10-01' AND visit_date &lt; '2026-11-01'</code>. Працює однаково для дат з часом і без.</p></div>
+</section>
+
+<section class="screen" id="like" data-step="1" data-name="LIKE">
+  <div class="head-row">
+    <div><span class="eyebrow">LIKE</span><h2>Пошук за шаблоном</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> У шаблоні LIKE <code>%</code> — будь-які символи в будь-якій кількості, <code>_</code> — рівно один символ.</p></div>
+  </div>
+  <div class="grid-3">
+    <div class="ex mini"><b>'Barber%'</b><span>починається з Barber</span></div>
+    <div class="ex mini"><b>'%Network'</b><span>закінчується на Network</span></div>
+    <div class="ex mini"><b>'%стриж%'</b><span>містить «стриж» будь-де</span></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-marta">М</span><div><span class="who">Марта · дизайнерка</span><span class="bubble">Знайди мені всі послуги зі стрижкою, хочу перевірити, як вони виглядають у каталозі.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="like">
+    <span class="label">Задача з підступом</span>
+    <p class="sql-q">Спершу запусти запит як є. У довіднику 12 послуг, і стрижок там чотири: «Чоловіча стрижка», «Жіноча стрижка», «Стрижка бороди», «Стрижка + борода». Скільки знайшлося? Виправ запит, щоб знайшлися всі чотири (стовпці <code>service_id</code>, <code>name</code>).</p>
+    <template class="sql-start">SELECT service_id, name
+FROM services
+WHERE name LIKE '%стрижка%';</template>
+    <template class="sql-sol">SELECT service_id, name FROM services WHERE name LIKE '%трижк%';</template>
+    <template class="sql-hint">Дві з чотирьох назв починаються з великої «С». У SQLite LIKE не розрізняє регістр тільки для латиниці, а для кирилиці розрізняє. Варіанти: шукати частину слова без першої літери (<code>'%трижк%'</code>) або дві умови через OR.</template>
+  </div>
+  <div class="warn"><span class="label">Пастка</span><p>Чи важливий регістр у LIKE, залежить від бази. У SQLite <code>'Kyiv' LIKE 'kyiv'</code> — істина, а <code>'Київ' LIKE 'київ'</code> — хиба: без розширень регістр ігнорується лише для латинських літер. У PostgreSQL LIKE завжди чутливий до регістру, а для пошуку без регістру є <code>ILIKE</code>.</p><span class="fix"><b>Як правильно:</b> не покладайся на регістр. Шукай частину слова або приводь обидві сторони до одного регістру функцією <code>LOWER()</code> там, де вона підтримує кирилицю (у PostgreSQL — так).</span></div>
+</section>
+
+<section class="screen" id="null" data-step="1" data-name="NULL">
+  <div class="head-row">
+    <div><span class="eyebrow">IS NULL</span><h2>NULL: значення, якого немає</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> NULL означає «невідомо». Будь-яке порівняння з NULL дає не «так» і не «ні», а знову NULL, і рядок не проходить WHERE.</p></div>
+  </div>
+  <p>У <code>salons.churn_date</code> NULL означає «салон не пішов». У <code>clients.birth_year</code> — «клієнт не вказав рік». Спробуй два запити нижче: перший дасть нуль рядків, хоча активних салонів 400.</p>
+  <div class="grid-2">
+    <div class="sql-box">
+      <span class="label">Неправильно</span>
+      <template class="sql-start">SELECT name FROM salons
+WHERE churn_date = NULL;</template>
+    </div>
+    <div class="sql-box">
+      <span class="label">Правильно</span>
+      <template class="sql-start">SELECT name FROM salons
+WHERE churn_date IS NULL;</template>
+    </div>
+  </div>
+  <div class="ex"><span class="label">Де NULL кусає в роботі</span><p>У таблиці клієнтів 6736 рядків. Запит <code>WHERE birth_year &lt; 1980 OR birth_year &gt;= 1980</code> здається таким, що поверне всіх, але поверне 4854. Ще 1882 клієнти без року народження «зникли»: для них обидві умови дають NULL. Якщо аналітик порахує частку молодих клієнтів без урахування NULL, у звіті для Андрія буде неправильне число.</p></div>
+  <div class="self-check pick" id="pick-null" data-yes="Так." data-nope="Не зовсім.">
+    <span class="label">Перевір себе</span>
+    <p class="pick-q">Як знайти салони, які вже пішли від «Слота»?</p>
+    <div class="pick-opts">
+      <button type="button" class="pick-opt" data-say="Порівняння з NULL через знаки не працює: результат NULL, рядків не буде.">WHERE churn_date &lt;&gt; NULL</button>
+      <button type="button" class="pick-opt" data-ok="1" data-say="Пішли ті, в кого дата відтоку заповнена. Таких 169.">WHERE churn_date IS NOT NULL</button>
+      <button type="button" class="pick-opt" data-say="Так знайдуться ті, хто досі з нами.">WHERE churn_date IS NULL</button>
+    </div>
+    <div class="pick-out" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="orderby" data-step="1" data-name="ORDER BY і LIMIT">
+  <div class="head-row">
+    <div><span class="eyebrow">ORDER BY · LIMIT</span><h2>Сортування і топ-N</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Без ORDER BY база може повертати рядки в будь-якому порядку. <code>DESC</code> — від більшого до меншого. ORDER BY + LIMIT = «топ-N».</p></div>
+  </div>
+  <sql>SELECT booking_id, visit_date, price
+FROM bookings
+WHERE status = 'visited'
+ORDER BY price DESC, booking_id   -- спершу ціна, при рівній ціні — номер
+LIMIT 10;</sql>
+  <div class="grid-3">
+    <div class="card"><b class="t">ASC і DESC</b><p>ASC — за зростанням, діє за замовчуванням. DESC пишуть після кожного стовпця окремо.</p></div>
+    <div class="card"><b class="t">Кілька стовпців</b><p>Другий стовпець вирішує, коли перший однаковий. Без нього порядок рядків з однаковою ціною випадковий.</p></div>
+    <div class="card"><b class="t">Де NULL</b><p>У SQLite і MySQL NULL при ASC іде першим, у PostgreSQL і Oracle — останнім. У PostgreSQL це можна задати явно: <code>NULLS LAST</code>.</p></div>
+  </div>
+  <div class="sql-box" data-task="w3" data-check="ordered">
+    <span class="label">Задача · порядок важливий</span>
+    <p class="sql-q">Андрій хоче бачити 5 великих салонів (<code>segment = 'large'</code>), які зареєструвалися останніми: назва і дата реєстрації, найновіші зверху.</p>
+    <template class="sql-start">SELECT name, signup_date
+FROM salons
+</template>
+    <template class="sql-sol">SELECT name, signup_date FROM salons WHERE segment = 'large' ORDER BY signup_date DESC LIMIT 5;</template>
+    <template class="sql-hint">Порядок частин: WHERE → ORDER BY … DESC → LIMIT 5.</template>
+  </div>
+  <div class="flow"><span>FROM</span><i>→</i><span class="hl">WHERE</span><i>→</i><span>SELECT</span><i>→</i><span class="hl">ORDER BY</span><i>→</i><span class="hl">LIMIT</span></div>
+  <p class="muted">ORDER BY працює після SELECT, тому в ньому можна використати назву з AS: <code>ORDER BY year_price DESC</code>.</p>
+</section>
+
+<section class="screen" id="p1" data-step="2" data-name="Задачі 1–3">
+  <h2>Практикуємось</h2>
+  <p>Шість задач. Де в умові сказано «порядок важливий», перевірка порівнює ще й порядок рядків.</p>
+  <div class="sql-box" data-task="p1">
+    <span class="label">Задача 1</span>
+    <p class="sql-q">Виведи назву і місто всіх активних салонів (тих, що досі з «Слотом») з Києва.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, city FROM salons WHERE city = 'Київ' AND churn_date IS NULL;</template>
+    <template class="sql-hint">Дві умови через AND. Друга — про NULL.</template>
+  </div>
+  <div class="sql-box" data-task="p2">
+    <span class="label">Задача 2</span>
+    <p class="sql-q">Приватні майстри (<code>segment = 'master'</code>), які прийшли з реклами або за рекомендацією (<code>source</code>: <code>ads</code>, <code>referral</code>) і досі з нами. Стовпці: <code>name</code>, <code>source</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, source FROM salons WHERE segment = 'master' AND source IN ('ads', 'referral') AND churn_date IS NULL;</template>
+    <template class="sql-hint">Три умови через AND, у другій — IN зі списком.</template>
+  </div>
+  <div class="sql-box" data-task="p3">
+    <span class="label">Задача 3</span>
+    <p class="sql-q">Неявки (<code>status = 'no_show'</code>) за жовтень 2026, коли клієнт записався через Instagram. Стовпці: <code>booking_id</code>, <code>visit_date</code>, <code>price</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT booking_id, visit_date, price FROM bookings WHERE status = 'no_show' AND channel = 'instagram' AND visit_date BETWEEN '2026-10-01' AND '2026-10-31';</template>
+    <template class="sql-hint">Діапазон дат: <code>visit_date BETWEEN '2026-10-01' AND '2026-10-31'</code> або <code>&gt;= '2026-10-01' AND &lt; '2026-11-01'</code>.</template>
+  </div>
+</section>
+
+<section class="screen" id="p2" data-step="2" data-name="Задачі 4–6">
+  <h2>Ще три</h2>
+  <div class="sql-box" data-task="p4" data-check="ordered">
+    <span class="label">Задача 4 · порядок важливий</span>
+    <p class="sql-q">10 найдорожчих неявок за весь час: <code>booking_id</code>, <code>visit_date</code>, <code>price</code>. Найдорожчі зверху, при однаковій ціні — за зростанням <code>booking_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT booking_id, visit_date, price FROM bookings WHERE status = 'no_show' ORDER BY price DESC, booking_id LIMIT 10;</template>
+    <template class="sql-hint"><code>ORDER BY price DESC, booking_id</code>, потім <code>LIMIT 10</code>.</template>
+  </div>
+  <div class="sql-box" data-task="p5">
+    <span class="label">Задача 5</span>
+    <p class="sql-q">Мережі, чия назва закінчується на «Network». Стовпці: <code>name</code>, <code>city</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, city FROM salons WHERE name LIKE '%Network';</template>
+    <template class="sql-hint">Шаблон <code>'%Network'</code>: будь-що на початку, Network у кінці.</template>
+  </div>
+  <div class="sql-box" data-task="p6" data-check="ordered">
+    <span class="label">Задача 6 · порядок важливий</span>
+    <p class="sql-q">Перші 20 клієнтів з Києва, які не вказали рік народження: <code>client_id</code>, <code>name</code>. Сортуй за <code>client_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT client_id, name FROM clients WHERE city = 'Київ' AND birth_year IS NULL ORDER BY client_id LIMIT 20;</template>
+    <template class="sql-hint">Умова про рік — <code>birth_year IS NULL</code>. Сортування до LIMIT.</template>
+  </div>
+</section>
+
+<section class="screen" id="check" data-step="3" data-name="Тест">
+  <h2>Самоперевірка</h2>
+  <p>П'ять питань. Після кожної відповіді побачиш пояснення.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="screen" id="finish" data-step="3" data-name="Підсумок" data-nofoot="1">
+  <div class="split">
+    <div>
+      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Урок 1.2 · фініш</span><h2 style="font-size:32px">Тепер ти вмієш відбирати</h2></div></div>
+      <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
+        <li><span>WHERE + AND/OR/NOT, IN, BETWEEN, LIKE. AND сильніший за OR, тому дужки.</span></li>
+        <li><span>NULL перевіряють тільки через IS NULL / IS NOT NULL. Пам'ятай про нього, коли рахуєш частки.</span></li>
+        <li><span>ORDER BY … DESC + LIMIT = топ-N. Додавай другий стовпець сортування, щоб порядок був стабільним.</span></li></ol></div>
+      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+    </div>
+    <div>
+      <span class="label">Що почитати далі · за бажанням</span>
+      <ul class="reading">
+        <li><b>Julia Evans, «SQL queries don't start with SELECT»</b><small>Коротка стаття з картинкою про порядок виконання запиту. jvns.ca</small></li>
+        <li><b>Документація PostgreSQL: Pattern Matching</b><small>Як працюють LIKE, ILIKE і регулярні вирази в найпопулярнішій базі. postgresql.org/docs</small></li>
+      </ul>
+      <div class="pager" id="pager"></div>
+      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад до тесту</button>
+    </div>
+  </div>
+</section>

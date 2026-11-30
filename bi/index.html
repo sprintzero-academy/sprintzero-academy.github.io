@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BI-аналітик з нуля · Sprint Zero</title>
+<meta name="description" content="BI-аналітик з нуля: практичний курс Sprint Zero. Від питання бізнесу до дашборду в Looker Studio і основ Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=3">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="">
+<header class="hd"><div class="in">
+  <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>BI-аналітик з нуля</a>
+  <nav aria-label="Розділи"><a href="index.html" aria-current="page">Головна</a><a href="program.html">Програма</a><a href="/sql/">Курс SQL</a></nav>
+</div></header>
+
+<main class="home">
+  <section class="home-hero">
+    <div>
+      <span class="eyebrow">Курс BI-аналітики · 4 тижні · 12 уроків</span>
+      <h1>BI-аналітик з&nbsp;нуля</h1>
+      <p class="lead">Від питання бізнесу до дашборду, якому вірять. Метрики, модель даних, візуалізація і сторітелінг на даних сервісу «Слот». Основний інструмент — Looker Studio (безкоштовний, працює в браузері на будь-якому комп'ютері), плюс основи Power BI для вакансій, де просять саме його.</p>
+      <div class="actions"><a class="btn" href="program.html">Програма курсу</a><a class="btn ghost" href="/sql/">Спершу пройти SQL</a></div>
+      <p class="lab-beta">Курс у розробці. Перед ним варто пройти «SQL з нуля»: дані для дашбордів готуються саме запитами.</p>
+    </div>
+    <div class="cont" id="cont"></div>
+  </section>
+  <section class="sec">
+    <header><span class="eyebrow">Програма</span><h2>4 тижні, один дашборд у портфоліо</h2>
+    <p class="muted">Кожен тиждень додає частину до одного проєкту: ТЗ, вітрина даних, дашборд, презентація висновків.</p></header>
+    <div class="weeks" id="weeks"></div>
+  </section>
+</main>
+<footer class="ft"><div class="in"><span>BI-аналітик з нуля · Sprint Zero</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
+<script src="assets/course.js?v=3"></script>
+<script src="/assets/lab/lab.js?v=3"></script>
+<script>
+(function () {
+  var C = window.LAB_COURSE, L = LAB.lessons;
+  document.getElementById("cont").innerHTML = '<div class="next-card"><span class="label">Статус</span><b>Уроки пишуться</b><span style="font-size:14px;opacity:.75">Перший тиждень з\'явиться після курсу SQL</span></div>';
+  document.getElementById("weeks").innerHTML = C.weeks.map(function (w) {
+    var ls = L.filter(function (l) { return l.week === w; });
+    return '<a class="wk" href="program.html#week-' + w.n + '"><span class="n">Тиждень ' + w.n + '<em>Скоро</em></span><b>' + w.title + '</b><span class="ds">' + ls.map(function () { return '<span></span>'; }).join("") + '</span><small>Результат: ' + w.artifact + '</small></a>';
+  }).join("");
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>

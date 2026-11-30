@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 1.3 · Практика: перший день аналітиком · SQL з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=3">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="../" data-lesson="01-3">
+<header class="ls-top"><div class="in">
+  <div class="ls-bar">
+    <div class="l"><a class="ls-close" href="../program.html#week-1" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="ls-title">SQL · Урок 1.3 · <b>Практика: перший день аналітиком</b></span></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <span class="ls-count" id="ls-count"></span>
+  </div>
+  <div class="ls-steps" id="ls-steps"></div>
+</div></header>
+<main class="ls-main">
+<article class="lesson-body" data-steps="Знайомство|Запити команди|Підсумок">
+<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
+  <div class="start-hero">
+    <div>
+      <span class="eyebrow">Тиждень 1 · Практика · Урок 1.3</span>
+      <h1>Перший день аналітиком</h1>
+      <p class="lead">Понеділок, 2 листопада 2026. Олег дав тобі доступ до бази «Слота» на читання, і за годину в робочий чат прилетіло вісім питань від команди. Відповідай запитами: кожен перевіряється автоматично.</p>
+      <div class="chips"><span class="chip">Практика</span><span class="chip">≈ 50 хвилин</span><span class="chip">8 запитів</span></div>
+      <button type="button" class="btn" data-next style="align-self:flex-start">Відкрити чат <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <aside class="big-note">
+      <span class="label">Перед стартом</span>
+      <ol>
+        <li><span>Спершу переклади питання людини на мову даних: яка таблиця, які стовпці, які умови.</span></li>
+        <li><span>Не знаєш, як записане значення, — подивись через DISTINCT.</span></li>
+        <li><span>Рішення відкривається після першої спроби. Підглядай тільки після своєї версії.</span></li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<section class="screen" id="method" data-step="1" data-name="Як перекладати питання">
+  <div class="head-row">
+    <div><span class="eyebrow">Метод</span><h2>Як перекласти питання людини на SQL</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Люди питають словами бізнесу: «нові», «активні», «дорогі». Твоя задача — перетворити кожне слово на конкретну умову і перепитати, якщо це неоднозначно.</p></div>
+  </div>
+  <div class="grid-4">
+    <div class="card edge-blue"><span class="label">1 · Про що питання</span><p>Салони, записи, клієнти? Це твоя таблиця для FROM.</p></div>
+    <div class="card edge-blue"><span class="label">2 · Що показати</span><p>Які стовпці потрібні людині, щоб діяти. Це SELECT.</p></div>
+    <div class="card edge-blue"><span class="label">3 · Хто потрапляє</span><p>Кожне уточнення — окрема умова у WHERE.</p></div>
+    <div class="card edge-blue"><span class="label">4 · У якому порядку</span><p>«Найновіші», «найдорожчі», «топ» — це ORDER BY і LIMIT.</p></div>
+  </div>
+  <div class="ex"><span class="label">Приклад</span><p>«Покажи активні мережі, які давно з нами» → таблиця <code>salons</code>; стовпці: назва, місто, дата реєстрації; умови: <code>segment = 'large'</code>, <code>churn_date IS NULL</code>; порядок: <code>ORDER BY signup_date</code> (найстаріші зверху).</p></div>
+  <div class="warn"><span class="label">Пастка</span><p>«Активний» у різних командах означає різне: «досі платить», «був запис за 30 днів», «заходив у кабінет». Якщо написати запит без уточнення, ти відповіси на інше питання.</p><span class="fix"><b>Як правильно:</b> у цьому уроці «активний» = <code>churn_date IS NULL</code>. У роботі прописуй визначення метрики в описі звіту.</span></div>
+</section>
+
+<section class="screen" id="q1" data-step="2" data-name="Андрій і Віктор">
+  <div class="chat">
+    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO · 09:12</span><span class="bubble">Привіт! Для інвестора потрібен список наших мереж, які досі з нами: назва, місто, дата реєстрації. Від найстаріших клієнтів до найновіших.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q1" data-check="ordered">
+    <span class="label">Запит 1 · порядок важливий</span>
+    <p class="sql-q">Активні салони сегмента <code>large</code>: <code>name</code>, <code>city</code>, <code>signup_date</code>. Сортування за датою реєстрації, при однаковій даті — за <code>salon_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, city, signup_date FROM salons WHERE segment = 'large' AND churn_date IS NULL ORDER BY signup_date, salon_id;</template>
+    <template class="sql-hint">Дві умови в WHERE, потім <code>ORDER BY signup_date, salon_id</code>. Сортувати можна за стовпцем, якого немає в SELECT.</template>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales · 09:20</span><span class="bubble">Мені малі салони з Одеси і Дніпра, які прийшли з реклами. Подзвоню їм, запропоную Салон Плюс. Назва, місто, тариф.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q2">
+    <span class="label">Запит 2</span>
+    <p class="sql-q">Салони сегмента <code>small</code> з Одеси або Дніпра, <code>source = 'ads'</code>. Стовпці: <code>name</code>, <code>city</code>, <code>plan</code>. Віктор не уточнив, чи потрібні салони, що вже пішли, — бери всі.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, city, plan FROM salons WHERE segment = 'small' AND city IN ('Одеса', 'Дніпро') AND source = 'ads';</template>
+    <template class="sql-hint">Пам'ятай про пастку AND/OR. IN тут найзручніший.</template>
+  </div>
+  <div class="self-check pick" id="pick-viktor" data-yes="Так." data-nope="Подумай ще.">
+    <span class="label">Твій хід</span>
+    <p class="pick-q">У списку для Віктора є салони, які вже пішли від «Слота». Що зробиш?</p>
+    <div class="pick-opts">
+      <button type="button" class="pick-opt" data-say="Віктор буде пропонувати апгрейд тим, хто вже не платить. Це зайві дзвінки або, гірше, незручна розмова.">Надішлю як є, він просив саме так</button>
+      <button type="button" class="pick-opt" data-ok="1" data-say="Добра звичка аналітика: побачив неоднозначність — уточнив, і в повідомленні пояснив, що саме в списку. Для дзвінків про апгрейд потрібні тільки активні.">Напишу Віктору, що в списку є ті, хто пішов, і запропоную залишити тільки активних</button>
+      <button type="button" class="pick-opt" data-say="Мовчки змінювати умову ризиковано: можливо, Віктор якраз хотів повернути тих, хто пішов. Краще уточнити.">Мовчки приберу тих, хто пішов</button>
+    </div>
+    <div class="pick-out" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="q2" data-step="2" data-name="Олена і Марта">
+  <div class="chat">
+    <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена · підтримка · 09:41</span><span class="bubble">Хто пішов від нас у вересні та жовтні? Хочу всіх обдзвонити і дізнатися чому. Назва, сегмент, дата відтоку, свіжіші зверху.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q3" data-check="ordered">
+    <span class="label">Запит 3 · порядок важливий</span>
+    <p class="sql-q">Салони з датою відтоку з 1 вересня до 31 жовтня 2026 включно: <code>name</code>, <code>segment</code>, <code>churn_date</code>. Свіжіші зверху, при однаковій даті — за <code>salon_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, segment, churn_date FROM salons WHERE churn_date BETWEEN '2026-09-01' AND '2026-10-31' ORDER BY churn_date DESC, salon_id;</template>
+    <template class="sql-hint">BETWEEN з датами. Сортування: <code>churn_date DESC, salon_id</code>.</template>
+  </div>
+  <div class="fact"><span class="label">Зверни увагу</span><p>Скільки рядків вийшло? Порівняй з кількістю всіх салонів, що пішли за історію «Слота» (169). Таке число варто показати Андрію окремо: схоже, восени відтік прискорився. Чому — розберемося в тижні 2, коли навчимося рахувати.</p></div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-marta">М</span><div><span class="who">Марта · дизайнерка · 10:02</span><span class="bubble">Які канали запису взагалі є в базі? Роблю нову сторінку статистики для салонів.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q4">
+    <span class="label">Запит 4</span>
+    <p class="sql-q">Кожен канал запису (<code>channel</code>) з таблиці <code>bookings</code> один раз.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT DISTINCT channel FROM bookings;</template>
+    <template class="sql-hint">DISTINCT.</template>
+  </div>
+</section>
+
+<section class="screen" id="q3" data-step="2" data-name="Олег і Сергій">
+  <div class="chat">
+    <div class="msg"><span class="ava p-oleh">О</span><div><span class="who">Олег · техлід · 10:15</span><span class="bubble">Підозрюю баг у скасуваннях. Скинь 15 найдорожчих скасованих записів за жовтень: номер, дата, ціна.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q5" data-check="ordered">
+    <span class="label">Запит 5 · порядок важливий</span>
+    <p class="sql-q">Записи зі статусом <code>cancelled</code> за жовтень 2026: <code>booking_id</code>, <code>visit_date</code>, <code>price</code>. 15 найдорожчих, при однаковій ціні — за <code>booking_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT booking_id, visit_date, price FROM bookings WHERE status = 'cancelled' AND visit_date BETWEEN '2026-10-01' AND '2026-10-31' ORDER BY price DESC, booking_id LIMIT 15;</template>
+    <template class="sql-hint">WHERE з двома умовами → ORDER BY price DESC, booking_id → LIMIT 15.</template>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-serhii">С</span><div><span class="who">Сергій · інвестор · 10:40</span><span class="bubble">Які салони платять більше 900 грн на місяць, але не на тарифі «Мережа»? Хочу зрозуміти, хто купує проміжний тариф.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q6">
+    <span class="label">Запит 6</span>
+    <p class="sql-q">Салони з <code>monthly_price &gt; 900</code> і тарифом не «Мережа»: <code>name</code>, <code>plan</code>, <code>monthly_price</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, plan, monthly_price FROM salons WHERE monthly_price > 900 AND plan <> 'Мережа';</template>
+    <template class="sql-hint">«Не дорівнює» — <code>&lt;&gt;</code> або <code>!=</code>.</template>
+  </div>
+</section>
+
+<section class="screen" id="q4" data-step="2" data-name="Андрій і Олена">
+  <div class="chat">
+    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO · 11:05</span><span class="bubble">Партнер з Харкова — бренд косметики — хоче акцію для жінок 1990–1999 років народження. Скільки таких клієнток у салонах Харкова? Дай список: ім'я і рік.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q7">
+    <span class="label">Запит 7</span>
+    <p class="sql-q">Клієнти: <code>gender = 'f'</code>, місто Харків, рік народження від 1990 до 1999 включно. Стовпці: <code>name</code>, <code>birth_year</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, birth_year FROM clients WHERE gender = 'f' AND city = 'Харків' AND birth_year BETWEEN 1990 AND 1999;</template>
+    <template class="sql-hint">Три умови через AND. Роки — числа, тому без лапок.</template>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена · підтримка · 11:30</span><span class="bubble">Останнє на сьогодні: косметологи, які почали працювати через «Слот» у 2026 році. Хочу запросити їх на вебінар. Ім'я, дата, номер салону, від ранніх до пізніх.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q8" data-check="ordered">
+    <span class="label">Запит 8 · порядок важливий</span>
+    <p class="sql-q">Майстри зі <code>specialty = 'косметолог'</code> і <code>hired_date</code> з 1 січня 2026: <code>name</code>, <code>hired_date</code>, <code>salon_id</code>. Сортування за датою, далі за <code>master_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, hired_date, salon_id FROM masters WHERE specialty = 'косметолог' AND hired_date >= '2026-01-01' ORDER BY hired_date, master_id;</template>
+    <template class="sql-hint"><code>hired_date &gt;= '2026-01-01'</code>; сортування <code>ORDER BY hired_date, master_id</code>.</template>
+  </div>
+</section>
+
+<section class="screen" id="check" data-step="3" data-name="Розбір">
+  <h2>Три питання на розуміння</h2>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="screen" id="finish" data-step="3" data-name="Підсумок" data-nofoot="1">
+  <div class="split">
+    <div>
+      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Тиждень 1 · фініш</span><h2 style="font-size:32px">Вісім відповідей до обіду</h2></div></div>
+      <div class="big-note"><span class="label">Що ти вже вмієш</span><ol>
+        <li><span>Діставати потрібні стовпці з будь-якої таблиці і давати їм назви.</span></li>
+        <li><span>Фільтрувати за текстом, числами, датами, списками, шаблонами і NULL.</span></li>
+        <li><span>Сортувати і будувати топ-N стабільно, з другим ключем сортування.</span></li></ol></div>
+      <p>Твої запити збережені в цьому уроці (і в акаунті, якщо ти увійшов). Повертайся до них як до шпаргалки.</p>
+      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+    </div>
+    <div>
+      <span class="label">Далі в тижні 2</span>
+      <div class="card"><b class="t">Агрегати і групування</b><p>Андрій не хоче списків — він хоче числа. Скільки салонів у кожному місті? Яка частка неявок? Чи справді Viber зменшив неявки? Для цього потрібні COUNT, SUM, AVG і GROUP BY.</p></div>
+      <div class="pager" id="pager"></div>
+      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад</button>
+    </div>
+  </div>
+</section>
+</article>
+</main>
+<nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
+<script src="../assets/course.js?v=3"></script>
+<script src="/assets/lab/lab.js?v=3"></script>
+<script>LAB.initLesson({ quiz: [{"q": "Віктор просить «салони з Києва або Львова на тарифі Салон». Яка умова правильна?", "options": ["<code>city = 'Київ' OR city = 'Львів' AND plan = 'Салон'</code>", "<code>city IN ('Київ', 'Львів') AND plan = 'Салон'</code>", "<code>city = 'Київ' AND 'Львів' AND plan = 'Салон'</code>", "<code>city LIKE 'Київ, Львів' AND plan = 'Салон'</code>"], "correct": 1, "explain": "IN збирає OR в один список і знімає пастку з пріоритетом AND. Перший варіант поверне всі київські салони будь-якого тарифу."}, {"q": "Олена питає, скільки салонів пішло у вересні. Ти написав <code>WHERE churn_date &gt;= '2026-09-01'</code>. Що не так?", "options": ["Усе правильно", "Не вистачає верхньої межі: потраплять і ті, хто пішов у жовтні", "Треба писати churn_date = '2026-09'", "Дати не можна порівнювати"], "correct": 1, "explain": "Діапазон потребує двох меж: &gt;= '2026-09-01' AND &lt; '2026-10-01'."}, {"q": "Чому в задачі «топ-15 скасованих записів за ціною» ми додаємо до сортування <code>booking_id</code>?", "options": ["Так вимагає синтаксис", "Щоб при однаковій ціні порядок був однаковим щоразу, і в топ потрапляли ті самі записи", "Щоб запит працював швидше", "Щоб прибрати дублікати"], "correct": 1, "explain": "Коли багато записів мають однакову ціну, без другого ключа база може взяти будь-які з них. Звіт, який щоразу дає різний результат, викликає недовіру."}] });</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>

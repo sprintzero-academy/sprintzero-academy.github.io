@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Програма · SQL з нуля</title>
+<meta name="description" content="SQL з нуля: практичний курс Sprint Zero. Пишеш запити прямо в браузері до бази сервісу «Слот», кожна задача перевіряється автоматично.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=3">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="">
+<header class="hd"><div class="in">
+  <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>SQL з нуля</a>
+  <nav aria-label="Розділи"><a href="index.html">Головна</a><a href="program.html" aria-current="page">Програма</a><a href="sandbox.html">Пісочниця</a></nav>
+</div></header>
+<main><div class="wrap">
+<div class="page-head">
+  <span class="label">Програма</span>
+  <h1>4 тижні, 12 уроків</h1>
+  <p class="muted">Іди по порядку: кожен урок спирається на попередній. Уроки з позначкою «скоро» ще пишуться.</p>
+</div>
+<div id="program"></div>
+<div class="reset-zone">
+  <button class="btn ghost" id="reset-btn" type="button">Скинути прогрес</button>
+  <span id="reset-confirm" hidden>Видалити всі позначки про пройдені уроки? <button class="btn" data-yes type="button">Так, скинути</button> <button class="btn ghost" data-no type="button">Скасувати</button></span>
+</div>
+</div></main>
+<footer class="ft"><div class="in"><span>SQL з нуля · Sprint Zero</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
+<script src="assets/course.js?v=3"></script>
+<script src="/assets/lab/lab.js?v=3"></script>
+<script>LAB.renderProgram(document.getElementById('program'));LAB.initReset(document.getElementById('reset-btn'),document.getElementById('reset-confirm'));</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>

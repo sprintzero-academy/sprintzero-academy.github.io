@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пісочниця · SQL з нуля</title>
+<meta name="description" content="SQL з нуля: практичний курс Sprint Zero. Пишеш запити прямо в браузері до бази сервісу «Слот», кожна задача перевіряється автоматично.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=3">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="" data-lesson="sandbox">
+<header class="hd"><div class="in">
+  <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>SQL з нуля</a>
+  <nav aria-label="Розділи"><a href="index.html">Головна</a><a href="program.html">Програма</a><a href="sandbox.html" aria-current="page">Пісочниця</a></nav>
+</div></header>
+<main><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
+<div class="page-head" style="margin-bottom:0">
+  <span class="label">Пісочниця</span>
+  <h1>Вільні запити до бази «Слота»</h1>
+  <p class="muted">Пиши будь-які запити на читання. Текст зберігається автоматично. Назви таблиць і стовпців — у схемі.</p>
+  <div><button type="button" class="btn ghost sm" data-schema>Схема бази</button></div>
+</div>
+<div class="sql-box" data-task="free">
+  <span class="label">Твій запит</span>
+  <template class="sql-start">-- Скільки салонів у кожному сегменті?
+SELECT segment, COUNT(*) AS salons
+FROM salons
+GROUP BY segment;</template>
+</div>
+<div class="grid-3">
+  <div class="tbl-mini"><b>salons</b><ul><li>salon_id, name, city</li><li>segment, plan, monthly_price</li><li>source, signup_date, churn_date</li></ul></div>
+  <div class="tbl-mini"><b>bookings</b><ul><li>booking_id, salon_id, master_id</li><li>client_id, service_id, price</li><li>visit_date, status, channel, reminder</li></ul></div>
+  <div class="tbl-mini"><b>інші таблиці</b><ul><li>payments: salon_id, paid_date, amount, plan</li><li>masters: master_id, salon_id, specialty</li><li>clients: client_id, gender, city, birth_year</li><li>services: service_id, name, category</li></ul></div>
+</div>
+</div></main>
+<footer class="ft"><div class="in"><span>SQL з нуля · Sprint Zero</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
+<script src="assets/course.js?v=3"></script>
+<script src="/assets/lab/lab.js?v=3"></script>
+<script>LAB.SQL.init();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>

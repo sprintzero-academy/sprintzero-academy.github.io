@@ -5,5 +5,5 @@ window.SZ_CONFIG = {
   telegramChannel: "https://t.me/+XnNypcNHm3JlOWRi",
   telegramGroup: null,          // посилання на групу учасників
   telegramTopics: {},           // { "1": "https://t.me/c/…/…", …, "12": "…" } — тема кожного тижня
-  courses: { pm: { title: "Продакт з нуля", path: "/pm/" } }
+  courses: { pm: { title: "Продакт з нуля", path: "/pm/" }, sql: { title: "SQL з нуля", path: "/sql/", soon: true }, bi: { title: "BI-аналітик з нуля", path: "/bi/", soon: true } }
 };

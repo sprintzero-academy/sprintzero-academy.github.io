@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок 1.1 · Бази даних і перший SELECT · SQL з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=3">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="../" data-lesson="01-1">
+<header class="ls-top"><div class="in">
+  <div class="ls-bar">
+    <div class="l"><a class="ls-close" href="../program.html#week-1" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="ls-title">SQL · Урок 1.1 · <b>Бази даних і перший SELECT</b></span></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <span class="ls-count" id="ls-count"></span>
+  </div>
+  <div class="ls-steps" id="ls-steps"></div>
+</div></header>
+<main class="ls-main">
+<article class="lesson-body" data-steps="Розбираємось|Практикуємось|Перевіряємо">
+<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
+  <div class="start-hero">
+    <div>
+      <span class="eyebrow">Тиждень 1 · Перші запити · Урок 1.1</span>
+      <h1>Бази даних і перший SELECT</h1>
+      <p class="lead">Ти приходиш у «Слот» — сервіс онлайн-запису для барбершопів і салонів. Усі дані компанії лежать у базі. Сьогодні ти вперше поставиш їй питання мовою SQL.</p>
+      <div class="chips"><span class="chip">Теорія + задачі</span><span class="chip">≈ 45 хвилин</span><span class="chip">3 кроки</span></div>
+      <button type="button" class="btn" data-next style="align-self:flex-start">Почати урок <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <aside class="big-note">
+      <span class="label">Головне за 30 секунд</span>
+      <ol>
+        <li><span>Дані компанії живуть у <b>таблицях</b>. Кілька пов'язаних таблиць — це база даних.</span></li>
+        <li><span><b>SQL</b> — мова, якою ти ставиш базі питання. Вона не змінює дані, коли ти їх читаєш.</span></li>
+        <li><span>Найпростіший запит: <code>SELECT</code> які стовпці <code>FROM</code> яка таблиця.</span></li>
+      </ol>
+    </aside>
+  </div>
+  <span class="label">Як пройде урок</span>
+  <div class="steps-plan">
+    <button type="button" data-jump="1"><i>1</i><b>Розбираємось</b><span>Навіщо SQL, як влаштована база «Слота», перші запити просто тут, у браузері.</span><small>7 екранів · 20 хв</small></button>
+    <button type="button" data-jump="2"><i>2</i><b>Практикуємось</b><span>П'ять задач з автоматичною перевіркою.</span><small>5 задач · 20 хв</small></button>
+    <button type="button" data-jump="3"><i>3</i><b>Перевіряємо</b><span>Тест з поясненнями і підсумок.</span><small>5 питань · 5 хв</small></button>
+  </div>
+  <div class="fact"><span class="label">Як тут вчитися</span><p>Лекцій не буде. На кожному екрані — коротке пояснення і поле, де ти сам пишеш запит і одразу бачиш результат. База справжня за структурою: 569 салонів, понад 26 тисяч записів клієнтів. Ламати не страшно: ти тільки читаєш дані.</p></div>
+</section>
+
+<section class="screen" id="why" data-step="1" data-name="Навіщо SQL">
+  <div class="head-row">
+    <div><span class="eyebrow">Навіщо це все</span><h2>Навіщо SQL, якщо є Google Sheets</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Таблиці добрі, поки даних мало і вони в одному місці. Справжні дані продукту лежать у базі, і SQL — найкоротший шлях до них.</p></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO</span><span class="bubble">Скільки в нас зараз салонів з Києва? Мені для інвестора, до обіду.</span></div></div>
+    <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена · підтримка</span><span class="bubble">Я зазвичай прошу Олега вивантажити CSV, а потім рахую в таблиці. Але він зараз на релізі, раніше вечора не зможе.</span></div></div>
+    <div class="msg"><span class="ava p-oleh">О</span><div><span class="who">Олег · техлід</span><span class="bubble">Дам доступ до бази на читання. Один запит — і не треба нікого чекати.</span></div></div>
+  </div>
+  <div class="grid-3">
+    <div class="card edge-blue"><b class="t">Обсяг</b><p>У Google Sheets межа — 20 мільйонів клітинок на файл. У базі продукту бувають мільярди рядків, і запит до них працює за секунди.</p></div>
+    <div class="card edge-green"><b class="t">Свіжість</b><p>Вивантаження застаріває в момент, коли його зробили. Запит до бази щоразу бачить дані на зараз.</p></div>
+    <div class="card edge-orange"><b class="t">Повторюваність</b><p>Запит — це текст. Його можна зберегти, переслати колезі і запустити завтра знову, отримавши той самий розрахунок.</p></div>
+  </div>
+  <div class="ex"><span class="label">Що кажуть вакансії</span><p>У вакансіях аналітиків даних на DOU SQL стоїть у вимогах майже завжди, поруч з BI-інструментом (Looker Studio, Power BI, Tableau) і Google Sheets або Excel. В опитуванні Stack Overflow 2025 року SQL використовували 58,6% розробників — це третє місце серед усіх мов.</p></div>
+</section>
+
+<section class="screen" id="history" data-step="1" data-name="Звідки взявся SQL">
+  <h2>Звідки взявся SQL</h2>
+  <p>Мові понад 50 років, і вона майже не змінилася в основі. Те, що ти вивчиш на цьому курсі, працюватиме і через десять років.</p>
+  <div class="grid-3">
+    <div class="card"><span class="label">1970</span><b class="t">Ідея таблиць</b><p>Математик IBM Едгар Кодд публікує статтю «A Relational Model of Data for Large Shared Data Banks». Пропонує зберігати дані в таблицях, пов'язаних між собою, — реляційна модель.</p></div>
+    <div class="card"><span class="label">1974</span><b class="t">Мова для запитів</b><p>Дональд Чемберлін і Реймонд Бойс з IBM описують мову SEQUEL — Structured English Query Language. Задум: щоб запит читався майже як речення англійською.</p></div>
+    <div class="card"><span class="label">1979</span><b class="t">Перший продукт</b><p>Назву SEQUEL довелося скоротити до SQL: її вже зареєструвала як торговельну марку авіабудівна компанія Hawker Siddeley. У 1979 році компанія, яка згодом стала Oracle, випускає першу комерційну базу з SQL.</p></div>
+  </div>
+  <div class="fact"><span class="label">Як вимовляти</span><p>Обидва варіанти правильні: «ес-к'ю-ел» і «сіквел». Другий — спадок назви SEQUEL. У командах почуєш обидва.</p></div>
+</section>
+
+<section class="screen" id="tables" data-step="1" data-name="Як влаштована база">
+  <div class="head-row">
+    <div><span class="eyebrow">Таблиці</span><h2>Як влаштована база «Слота»</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Таблиця = аркуш у Google Sheets. Рядок — один об'єкт (салон, запис). Стовпець — одна його властивість (місто, ціна).</p></div>
+  </div>
+  <p>У базі «Слота» шість таблиць. Кожна відповідає за свою сутність, а зв'язуються вони через номери: у записі клієнта стоїть <code>salon_id</code>, і за ним видно, в якому салоні був візит.</p>
+  <div class="grid-3">
+    <div class="tbl-mini"><b>salons · 569</b><ul><li>salon_id <small>номер</small></li><li>name, city</li><li>segment, plan, monthly_price</li><li>signup_date, churn_date</li></ul></div>
+    <div class="tbl-mini"><b>bookings · 26 тис.</b><ul><li>booking_id <small>номер</small></li><li>salon_id, master_id, client_id, service_id</li><li>price, visit_date</li><li>status, channel, reminder</li></ul></div>
+    <div class="tbl-mini"><b>payments · 4 тис.</b><ul><li>payment_id</li><li>salon_id</li><li>paid_date, amount, plan</li></ul></div>
+    <div class="tbl-mini"><b>masters · 1,5 тис.</b><ul><li>master_id</li><li>salon_id</li><li>name, specialty, hired_date</li></ul></div>
+    <div class="tbl-mini"><b>clients · 6,7 тис.</b><ul><li>client_id</li><li>name, gender, city</li><li>birth_year, first_seen</li></ul></div>
+    <div class="tbl-mini"><b>services · 12</b><ul><li>service_id</li><li>name, category</li><li>base_price</li></ul></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><b class="t">Первинний ключ</b><p>Стовпець, який однозначно визначає рядок: <code>salon_id</code>, <code>booking_id</code>. Двох салонів з однаковим номером не буває.</p></div>
+    <div class="card"><b class="t">Зовнішній ключ</b><p>Номер з іншої таблиці: <code>bookings.salon_id</code> вказує на рядок у <code>salons</code>. Так база знає, чий це запис, і не повторює назву салону в кожному з 26 тисяч рядків.</p></div>
+  </div>
+  <p class="muted">Повна схема з поясненням кожного стовпця — кнопка «Схема бази» вгорі. Відкривай її щоразу, коли забув назву.</p>
+</section>
+
+<section class="screen" id="first" data-step="1" data-name="Перший запит">
+  <div class="head-row">
+    <div><span class="eyebrow">SELECT * … LIMIT</span><h2>Перший запит</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> <code>SELECT *</code> — «усі стовпці», <code>FROM</code> — з якої таблиці, <code>LIMIT</code> — скільки рядків показати.</p></div>
+  </div>
+  <pre class="sql-code"><span class="kw">SELECT</span> *        <span class="cm">-- які стовпці: * означає «усі»</span>
+<span class="kw">FROM</span> salons     <span class="cm">-- з якої таблиці</span>
+<span class="kw">LIMIT</span> 10;       <span class="cm">-- тільки перші 10 рядків</span></pre>
+  <p>Натисни «Запустити». Запит уже написаний: подивись, що лежить у таблиці салонів. Перший запуск трохи довший — браузер завантажує базу.</p>
+  <div class="sql-box">
+    <span class="label">Спробуй</span>
+    <template class="sql-start">SELECT *
+FROM salons
+LIMIT 10;</template>
+  </div>
+  <div class="grid-3">
+    <div class="ex mini"><b>NULL у churn_date</b><span>Порожня клітинка. Означає «немає значення»: салон ще не пішов. З NULL ще буде пригода в уроці 1.2.</span></div>
+    <div class="ex mini"><b>Дати як текст</b><span>Формат «рік-місяць-день»: 2025-05-03. Так дати порівнюються і сортуються правильно.</span></div>
+    <div class="ex mini"><b>Регістр і крапка з комою</b><span><code>select</code> і <code>SELECT</code> — одне й те саме. Великі літери — домовленість, щоб запит читався легше. <code>;</code> у кінці — теж добра звичка.</span></div>
+  </div>
+  <div class="warn"><span class="label">Пастка</span><p>У справжній базі таблиця може мати сотні мільйонів рядків. <code>SELECT *</code> без LIMIT змусить базу віддати їх усі.</p><span class="fix"><b>Як правильно:</b> щоб подивитися на таблицю, завжди додавай LIMIT. У роботі перелічуй потрібні стовпці замість <code>*</code>.</span></div>
+</section>
+
+<section class="screen" id="columns" data-step="1" data-name="Стовпці і обчислення">
+  <div class="head-row">
+    <div><span class="eyebrow">Стовпці, AS, вирази</span><h2>Тільки потрібні стовпці</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Після SELECT перелічуєш стовпці через кому. Можна рахувати вирази і давати їм назву через <code>AS</code>.</p></div>
+  </div>
+  <div class="grid-2">
+    <pre class="sql-code"><span class="kw">SELECT</span> name, city, plan
+<span class="kw">FROM</span> salons
+<span class="kw">LIMIT</span> 5;</pre>
+    <pre class="sql-code"><span class="kw">SELECT</span> name,
+       monthly_price,
+       monthly_price * 12 <span class="kw">AS</span> year_price
+<span class="kw">FROM</span> salons
+<span class="kw">LIMIT</span> 5;</pre>
+  </div>
+  <p>Другий запит рахує новий стовпець «скільки салон платить за рік». У базі такого стовпця немає: він з'являється тільки в результаті. Працюють <code>+ - * /</code> і дужки.</p>
+  <div class="sql-box" data-task="cols">
+    <span class="label">Задача</span>
+    <p class="sql-q">Виведи з таблиці <code>services</code> назву послуги (<code>name</code>) і її ціну (<code>base_price</code>). Додай третій стовпець <code>price_x2</code> — ціну двох візитів.</p>
+    <template class="sql-start">SELECT
+FROM services;</template>
+    <template class="sql-sol">SELECT name, base_price, base_price * 2 AS price_x2 FROM services;</template>
+    <template class="sql-hint">Три стовпці через кому: <code>name</code>, <code>base_price</code> і вираз <code>base_price * 2 AS price_x2</code>.</template>
+  </div>
+  <div class="warn"><span class="label">Пастка</span><p>Найчастіша помилка новачка — зайва кома перед FROM: <code>SELECT name, city, FROM salons</code>. База скаже «syntax error».</p><span class="fix"><b>Як правильно:</b> кома стоїть між стовпцями, але не після останнього.</span></div>
+</section>
+
+<section class="screen" id="distinct" data-step="1" data-name="Унікальні значення">
+  <div class="head-row">
+    <div><span class="eyebrow">DISTINCT</span><h2>Які значення взагалі бувають</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> <code>SELECT DISTINCT</code> прибирає повтори. Перше, що роблять аналітики з новою таблицею, — дивляться, які значення є в стовпцях.</p></div>
+  </div>
+  <div class="chat">
+    <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales</span><span class="bubble">А в яких містах у нас узагалі є салони? Хочу спланувати поїздки.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="cities">
+    <span class="label">Задача</span>
+    <p class="sql-q">Виведи список міст з таблиці <code>salons</code>, кожне місто — один раз.</p>
+    <template class="sql-start">SELECT DISTINCT
+FROM salons;</template>
+    <template class="sql-sol">SELECT DISTINCT city FROM salons;</template>
+    <template class="sql-hint">Після <code>DISTINCT</code> напиши назву стовпця з містом: <code>city</code>.</template>
+  </div>
+  <p>Якщо після DISTINCT кілька стовпців, унікальною стає <b>комбінація</b>: <code>SELECT DISTINCT segment, plan</code> покаже, які тарифи бувають у кожному сегменті.</p>
+  <div class="self-check pick" id="pick-distinct" data-yes="Так." data-nope="Не зовсім.">
+    <span class="label">Перевір себе</span>
+    <p class="pick-q">У таблиці <code>bookings</code> 26 тисяч записів і 4 канали запису. Скільки рядків поверне <code>SELECT DISTINCT channel FROM bookings</code>?</p>
+    <div class="pick-opts">
+      <button type="button" class="pick-opt" data-say="Без DISTINCT так і було б. DISTINCT залишає кожне значення один раз.">26 тисяч</button>
+      <button type="button" class="pick-opt" data-ok="1" data-say="Кожен канал з'явиться рівно один раз: widget, instagram, phone, app.">4</button>
+      <button type="button" class="pick-opt" data-say="DISTINCT повертає самі значення, а не їх кількість. Кількість рахує COUNT — у тижні 2.">1 рядок з числом 4</button>
+    </div>
+    <div class="pick-out" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="order" data-step="1" data-name="Як база читає запит">
+  <div class="head-row">
+    <div><span class="eyebrow">Як це працює</span><h2>Як база читає запит</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Пишемо SELECT першим, але база спочатку бере таблицю з FROM, а вже потім вибирає стовпці.</p></div>
+  </div>
+  <div class="flow"><span class="hl">FROM</span><i>→</i><span>WHERE</span><i>→</i><span>GROUP BY</span><i>→</i><span>HAVING</span><i>→</i><span class="hl">SELECT</span><i>→</i><span>ORDER BY</span><i>→</i><span class="hl">LIMIT</span></div>
+  <p>Це логічний порядок, у якому база обробляє частини запиту. Сьогодні ти знаєш три з них, решту додамо за два тижні. Цей ланцюжок пояснює багато дивних помилок. Наприклад, у PostgreSQL чи MySQL у WHERE не можна використати назву, яку ти дав стовпцю через AS: коли працює WHERE, SELECT ще не виконався. SQLite тут поблажливий і таке пропускає, але краще не звикати.</p>
+  <div class="fact"><span class="label">SQL — декларативна мова</span><p>Ти описуєш, <b>що</b> хочеш отримати, а не <b>як</b> це знайти. Як саме читати диск і які індекси використати, база вирішує сама. Тому той самий запит працює і на 569 рядках, і на мільярді.</p></div>
+  <div class="ex"><span class="label">Твоя база в цьому курсі</span><p>Тут працює SQLite. За оцінкою її розробників, це найпоширеніший рушій баз даних у світі: він є в кожному смартфоні на Android та iOS і в кожному популярному браузері. У компаніях частіше трапляються PostgreSQL, MySQL, BigQuery або ClickHouse. Основа SQL у них спільна, відрізняються деталі: функції дат, робота з текстом. Де різниця важлива, ми її позначимо.</p></div>
+</section>
+
+<section class="screen" id="p1" data-step="2" data-name="Задачі 1–2">
+  <h2>Практикуємось</h2>
+  <p>Кожна задача перевіряється автоматично: твій результат порівнюється з еталонним. Порядок рядків тут не важливий, якщо в умові не сказано інакше. Після першої спроби з'явиться кнопка з рішенням — але спершу спробуй сам.</p>
+  <div class="sql-box" data-task="p1">
+    <span class="label">Задача 1</span>
+    <p class="sql-q">Виведи назви всіх салонів і дату їхньої реєстрації (стовпці <code>name</code> і <code>signup_date</code>).</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, signup_date FROM salons;</template>
+    <template class="sql-hint">Таблиця — <code>salons</code>. Два стовпці через кому.</template>
+  </div>
+  <div class="sql-box" data-task="p2">
+    <span class="label">Задача 2</span>
+    <p class="sql-q">Подивися на довідник послуг повністю: усі стовпці таблиці <code>services</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT * FROM services;</template>
+    <template class="sql-hint">Усі стовпці — це <code>*</code>.</template>
+  </div>
+</section>
+
+<section class="screen" id="p2" data-step="2" data-name="Задачі 3–5">
+  <h2>Ще три задачі</h2>
+  <div class="sql-box" data-task="p3">
+    <span class="label">Задача 3 · Віктор, sales</span>
+    <p class="sql-q">«Мені потрібна таблиця: назва салону, тариф і скільки салон платить нам за рік». Стовпці: <code>name</code>, <code>plan</code>, <code>year_price</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT name, plan, monthly_price * 12 AS year_price FROM salons;</template>
+    <template class="sql-hint">Річна сума — це <code>monthly_price * 12</code>. Назву стовпцю дай через <code>AS year_price</code>.</template>
+  </div>
+  <div class="sql-box" data-task="p4">
+    <span class="label">Задача 4 · Марта, дизайнерка</span>
+    <p class="sql-q">«Які спеціалізації майстрів у нас є? Хочу намалювати іконки для кожної». Виведи кожну спеціалізацію з таблиці <code>masters</code> один раз.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT DISTINCT specialty FROM masters;</template>
+    <template class="sql-hint"><code>SELECT DISTINCT specialty FROM …</code></template>
+  </div>
+  <div class="sql-box" data-task="p5">
+    <span class="label">Задача 5 · Андрій, CEO</span>
+    <p class="sql-q">«Які тарифи бувають у кожному сегменті?» Виведи унікальні пари <code>segment</code> і <code>plan</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT DISTINCT segment, plan FROM salons;</template>
+    <template class="sql-hint">Один DISTINCT на початку, далі обидва стовпці через кому.</template>
+  </div>
+  <div class="fact"><span class="label">Що ти щойно побачив</span><p>Тарифи: Майстер для приватних майстрів, Салон і Салон Плюс для малих салонів, Мережа для великих. Це та сама тарифна сітка, з якою працює продакт у курсі «Продакт з нуля».</p></div>
+</section>
+
+<section class="screen" id="check" data-step="3" data-name="Тест">
+  <h2>Самоперевірка</h2>
+  <p>П'ять питань. Після кожної відповіді побачиш пояснення.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="screen" id="finish" data-step="3" data-name="Підсумок" data-nofoot="1">
+  <div class="split">
+    <div>
+      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Урок 1.1 · фініш</span><h2 style="font-size:32px">Перші запити написано</h2></div></div>
+      <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
+        <li><span>База даних — пов'язані таблиці. Зв'язок тримається на ключах: <code>salon_id</code>, <code>client_id</code>.</span></li>
+        <li><span><code>SELECT стовпці FROM таблиця LIMIT n</code> — скелет кожного запиту. AS дає стовпцю назву, DISTINCT прибирає повтори.</span></li>
+        <li><span>База читає запит не в тому порядку, як ми пишемо: спершу FROM, потім SELECT.</span></li></ol></div>
+      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+    </div>
+    <div>
+      <span class="label">Що почитати далі · за бажанням</span>
+      <ul class="reading">
+        <li><b>SQLBolt</b><small>Короткі інтерактивні вправи англійською. Добре закріплює SELECT і фільтри. sqlbolt.com</small></li>
+        <li><b>Документація SQLite: SELECT</b><small>Офіційний опис усього, що вміє SELECT у SQLite. Довідник, а не підручник. sqlite.org/lang_select.html</small></li>
+      </ul>
+      <div class="pager" id="pager"></div>
+      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад до тесту</button>
+    </div>
+  </div>
+</section>
+</article>
+</main>
+<nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
+<script src="../assets/course.js?v=3"></script>
+<script src="/assets/lab/lab.js?v=3"></script>
+<script>LAB.initLesson({ quiz: [{"q": "Що поверне запит <code>SELECT name, city FROM salons</code>?", "options": ["Усі стовпці таблиці salons", "Стовпці name і city для кожного рядка таблиці salons", "Тільки перший рядок таблиці", "Список таблиць бази"], "correct": 1, "explain": "SELECT перелічує стовпці, FROM вказує таблицю. Без WHERE і LIMIT ти отримаєш ці два стовпці для всіх рядків."}, {"q": "Навіщо в запиті <code>LIMIT 10</code>?", "options": ["Щоб база видала тільки перші 10 рядків результату", "Щоб показати 10 стовпців", "Щоб запит виконувався 10 секунд", "Щоб відсортувати за 10-м стовпцем"], "correct": 0, "explain": "LIMIT обрізає результат до вказаної кількості рядків. Корисно, коли просто дивишся, що лежить у таблиці."}, {"q": "У таблиці salons 569 рядків. Що поверне <code>SELECT DISTINCT city FROM salons</code>?", "options": ["569 рядків з назвою міста", "Кожне місто по одному разу", "Кількість різних міст", "Перше місто в таблиці"], "correct": 1, "explain": "DISTINCT прибирає повтори: кожне значення (або кожна комбінація значень, якщо стовпців кілька) з'являється один раз. Кількість DISTINCT не рахує, це робить COUNT — про нього в тижні 2."}, {"q": "Що таке первинний ключ (primary key)?", "options": ["Пароль до бази даних", "Стовпець, значення якого унікальне для кожного рядка і за яким рядок можна однозначно знайти", "Найважливіший стовпець для бізнесу", "Перший стовпець будь-якої таблиці"], "correct": 1, "explain": "Наприклад, salon_id у таблиці salons. Двох салонів з однаковим salon_id не буває, тому за ним інші таблиці (bookings, payments) посилаються на салон."}, {"q": "Що робить <code>monthly_price * 12 AS year_price</code> у SELECT?", "options": ["Змінює ціну в базі на річну", "Додає в результат новий стовпець year_price з обчисленим значенням, база при цьому не змінюється", "Фільтрує салони з ціною 12", "Видає помилку: множити в SQL не можна"], "correct": 1, "explain": "SELECT може рахувати вирази. AS дає стовпцю результату зручну назву. Дані в таблиці від SELECT ніколи не змінюються."}] });</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>

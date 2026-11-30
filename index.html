@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/sz/site.css?v=2">
-<script src="/assets/sz/config.js?v=1"></script>
-<script src="/assets/sz/boot.js?v=1"></script>
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
 <style>
 .h-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 40px 0 16px; }
 .h-hero > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; }
@@ -43,6 +43,11 @@
 .h-author > div { flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px; }
 .h-author ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #D9D5CC; }
 .h-res li b { color: var(--s-y); }
+.h-next { padding: 24px; }
+.h-next > div { gap: 12px !important; }
+.h-next h3 { font-size: 24px !important; }
+.h-tag.soon { background: #2A2410; color: var(--s-y); border-color: #5A4A12; }
+.h-facts-line { font-size: 14px !important; color: var(--s-muted) !important; }
 </style>
 </head>
 <body class="site">
@@ -86,7 +91,27 @@
         <div><b>3–4</b><span>години на тиждень</span></div>
       </div>
     </div>
-    <p class="h-soon">Незабаром: курси з проджект-менеджменту, аналітики і маркетингу. Слідкуй за анонсами в <a id="ch1" href="#">Telegram-каналі</a>.</p>
+    <div class="h-grid">
+      <div class="h-course h-next" data-soon="sql">
+        <div>
+          <span class="h-tag soon">Скоро</span>
+          <h3>SQL з нуля</h3>
+          <p>Пишеш запити прямо в браузері до бази «Слота»: від першого SELECT до когорт і віконних функцій. Кожна задача перевіряється автоматично.</p>
+          <p class="h-facts-line">4 тижні · 12 уроків · 60+ задач</p>
+          <div class="h-cta" data-admin hidden><a class="s-btn y" href="/sql/">Відкрити (доступ автора)</a></div>
+        </div>
+      </div>
+      <div class="h-course h-next" data-soon="bi">
+        <div>
+          <span class="h-tag soon">Скоро</span>
+          <h3>BI-аналітик з нуля</h3>
+          <p>Від питання бізнесу до дашборду: метрики, модель даних, візуалізація і сторітелінг у Looker Studio, плюс основи Power BI для вакансій, де він потрібен.</p>
+          <p class="h-facts-line">4 тижні · 12 уроків · дашборд у портфоліо</p>
+          <div class="h-cta" data-admin hidden><a class="s-btn y" href="/bi/">Відкрити (доступ автора)</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="h-soon">Далі: курси з проджект-менеджменту і маркетингу. Слідкуй за анонсами в <a id="ch1" href="#">Telegram-каналі</a>.</p>
   </section>
 
 
@@ -105,6 +130,10 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=3"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+<script>
+/* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
+(function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();
+</script>
 </body>
 </html>

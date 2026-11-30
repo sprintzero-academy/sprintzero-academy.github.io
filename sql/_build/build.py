@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Збирає уроки курсу SQL: _build/src/<id>.html -> lessons/<id>.html.
+Перший рядок джерела — JSON-мета в коментарі: {"code","title","week","steps"?,"quiz":[...]}.
+<sql>…</sql> — блок коду з підсвіткою ключових слів.
+Задача: <div class="sql-box" data-task="a" [data-check="ordered"]> …
+  <template class="sql-start">початковий текст</template>
+  <template class="sql-sol">еталонне рішення</template>
+  <template class="sql-hint">підказка (HTML)</template></div>
+"""
+import sys, re, json, html, pathlib
+
+S = pathlib.Path(__file__).parent
+OUT = S.parent / "lessons"
+VER = "3"
+KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
+      "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
+KW_RE = re.compile(r"\b(" + KW + r")\b")
+
+def hl(code):
+    code = code.strip("\n")
+    out = []
+    for line in code.split("\n"):
+        m = line.find("--")
+        body, cm = (line[:m], line[m:]) if m >= 0 else (line, "")
+        parts = re.split(r"('[^']*')", body)
+        seg = []
+        for p in parts:
+            if p.startswith("'") and p.endswith("'") and len(p) >= 2:
+                seg.append(f'<span class="st">{html.escape(p)}</span>')
+            else:
+                seg.append(KW_RE.sub(r'<span class="kw">\1</span>', html.escape(p, quote=False)))
+        out.append("".join(seg) + (f'<span class="cm">{html.escape(cm)}</span>' if cm else ""))
+    return '<pre class="sql-code">' + "\n".join(out) + "</pre>"
+
+def build(lid):
+    src = (S / "src" / f"{lid}.html").read_text()
+    meta = json.loads(re.match(r"<!--(.*?)-->", src, re.S).group(1))
+    body = src[src.index("-->") + 3:]
+    body = re.sub(r"<sql>(.*?)</sql>", lambda m: hl(m.group(1)), body, flags=re.S)
+    quiz = json.dumps(meta.get("quiz", []), ensure_ascii=False)
+    steps = meta.get("steps", "Розбираємось|Практикуємось|Перевіряємо")
+    page = f"""<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Урок {meta['code']} · {html.escape(meta['title'])} · SQL з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=20">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="stylesheet" href="/assets/lab/lab.css?v={VER}">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+</head>
+<body class="v2" data-root="../" data-lesson="{lid}">
+<header class="ls-top"><div class="in">
+  <div class="ls-bar">
+    <div class="l"><a class="ls-close" href="../program.html#week-{meta['week']}" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="ls-title">SQL · Урок {meta['code']} · <b>{html.escape(meta['title'])}</b></span></div>
+    <div class="lab-tools"><button type="button" class="btn ghost sm" data-schema>Схема<span class="lab-hide-sm"> бази</span></button></div>
+    <span class="ls-count" id="ls-count"></span>
+  </div>
+  <div class="ls-steps" id="ls-steps"></div>
+</div></header>
+<main class="ls-main">
+<article class="lesson-body" data-steps="{steps}">
+{body.strip()}
+</article>
+</main>
+<nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
+<script src="../assets/course.js?v={VER}"></script>
+<script src="/assets/lab/lab.js?v={VER}"></script>
+<script>LAB.initLesson({{ quiz: {quiz} }});</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=4"></script>
+</body>
+</html>
+"""
+    OUT.mkdir(exist_ok=True)
+    (OUT / f"{lid}.html").write_text(page)
+    print(lid, "screens:", page.count('class="screen"'), "tasks:", page.count('class="sql-box"'))
+
+if __name__ == "__main__":
+    ids = sys.argv[1:] or sorted(p.stem for p in (S / "src").glob("*.html"))
+    for lid in ids:
+        build(lid)

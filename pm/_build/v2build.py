@@ -50,8 +50,8 @@ def build(lid):
 <link rel="stylesheet" href="../assets/style.css?v={VER}">
 <link rel="stylesheet" href="../assets/v2.css?v={VER}">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
-<script src="/assets/sz/config.js?v=1"></script>
-<script src="/assets/sz/boot.js?v=1"></script>
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
@@ -75,7 +75,7 @@ def build(lid):
 <script>{script}
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=3"></script>
+<script src="/assets/sz/app.js?v=4"></script>
 </body>
 </html>
 """
