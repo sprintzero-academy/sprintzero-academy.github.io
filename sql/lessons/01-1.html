@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/pm/assets/style.css?v=21">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=8">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=9">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -266,8 +266,8 @@ FROM salons;</template>
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=8"></script>
-<script src="/assets/lab/lab.js?v=8"></script>
+<script src="../assets/course.js?v=9"></script>
+<script src="/assets/lab/lab.js?v=9"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Що поверне запит <code>SELECT name, city FROM salons</code>?", "options": ["Усі стовпці таблиці salons", "Стовпці name і city для кожного рядка таблиці salons", "Тільки перший рядок таблиці", "Список таблиць бази"], "correct": 1, "explain": "SELECT перелічує стовпці, FROM вказує таблицю. Без WHERE і LIMIT ти отримаєш ці два стовпці для всіх рядків."}, {"q": "Навіщо в запиті <code>LIMIT 10</code>?", "options": ["Щоб база видала тільки перші 10 рядків результату", "Щоб показати 10 стовпців", "Щоб запит виконувався 10 секунд", "Щоб відсортувати за 10-м стовпцем"], "correct": 0, "explain": "LIMIT обрізає результат до вказаної кількості рядків. Корисно, коли просто дивишся, що лежить у таблиці."}, {"q": "У таблиці salons 569 рядків. Що поверне <code>SELECT DISTINCT city FROM salons</code>?", "options": ["569 рядків з назвою міста", "Кожне місто по одному разу", "Кількість різних міст", "Перше місто в таблиці"], "correct": 1, "explain": "DISTINCT прибирає повтори: кожне значення (або кожна комбінація значень, якщо стовпців кілька) з'являється один раз. Кількість DISTINCT не рахує, це робить COUNT — про нього в тижні 2."}, {"q": "Що таке первинний ключ (primary key)?", "options": ["Пароль до бази даних", "Стовпець, значення якого унікальне для кожного рядка і за яким рядок можна однозначно знайти", "Найважливіший стовпець для бізнесу", "Перший стовпець будь-якої таблиці"], "correct": 1, "explain": "Наприклад, salon_id у таблиці salons. Двох салонів з однаковим salon_id не буває, тому за ним інші таблиці (bookings, payments) посилаються на салон."}, {"q": "Що робить <code>monthly_price * 12 AS year_price</code> у SELECT?", "options": ["Змінює ціну в базі на річну", "Додає в результат новий стовпець year_price з обчисленим значенням, база при цьому не змінюється", "Фільтрує салони з ціною 12", "Видає помилку: множити в SQL не можна"], "correct": 1, "explain": "SELECT може рахувати вирази. AS дає стовпцю результату зручну назву. Дані в таблиці від SELECT ніколи не змінюються."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/assets/sz/app.js?v=5"></script>

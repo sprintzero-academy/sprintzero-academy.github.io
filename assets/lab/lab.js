@@ -235,9 +235,12 @@ const LAB = (() => {
     const READ_ONLY = /^\s*(--[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*(select|with|explain|pragma\s+table_info)\b/i;
     function run(d, sql) {
       const t0 = performance.now();
-      const res = d.exec(sql);
-      const last = res[res.length - 1] || { columns: [], values: [] };
-      return { columns: last.columns, values: last.values, ms: Math.round(performance.now() - t0), statements: res.length };
+      /* по одному оператору: так маємо назви стовпців навіть для порожнього результату */
+      let columns = [], values = [], n = 0;
+      for (const st of d.iterateStatements(sql)) {
+        try { columns = st.getColumnNames(); values = []; while (st.step()) values.push(st.get()); n++; } finally { st.free(); }
+      }
+      return { columns, values, ms: Math.round(performance.now() - t0), statements: n };
     }
     function fmt(v) {
       if (v === null) return '<span class="sql-null">NULL</span>';
@@ -253,20 +256,108 @@ const LAB = (() => {
     }
     function plural(n, a, b, c) { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; }
     const norm = (v) => v === null ? "∅" : typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v);
-    function compare(got, exp, ordered) {
-      if (!got.columns.length) return { ok: false, msg: "Запит нічого не повернув. Перевір, що це SELECT." };
-      if (got.columns.length !== exp.columns.length) return { ok: false, msg: `У відповіді ${got.columns.length} ${plural(got.columns.length, "стовпець", "стовпці", "стовпців")}, а має бути ${exp.columns.length}${exp.columns.length <= 4 ? ": " + exp.columns.join(", ") : ""}.` };
-      if (got.values.length !== exp.values.length) return { ok: false, msg: `Рядків: ${got.values.length}, а очікувалось ${exp.values.length}. Перевір умови фільтра${exp.values.length < got.values.length ? " і LIMIT" : ""}.` };
-      const a = got.values.map((r) => r.map(norm).join("\u0001")), b = exp.values.map((r) => r.map(norm).join("\u0001"));
-      if (ordered) {
-        if (a.every((x, i) => x === b[i])) return { ok: true };
-        const sa = a.slice().sort(), sb = b.slice().sort();
-        if (sa.every((x, i) => x === sb[i])) return { ok: false, msg: "Дані правильні, але порядок рядків інший. Перевір ORDER BY." };
-      } else {
-        const sa = a.slice().sort(), sb = b.slice().sort();
-        if (sa.every((x, i) => x === sb[i])) return { ok: true };
+    /* ---------- перевірка і людське пояснення помилки ---------- */
+    const MONTHS = ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"];
+    const PEOPLE = { "Андрій": "m", "Олена": "f", "Віктор": "m", "Олег": "m", "Сергій": "m", "Марта": "f", "Ірина": "f" };
+    const humanDate = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : null; };
+    const strip = (sql) => sql.replace(/--[^\n]*/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ");
+    /* літерали в умовах: рядки в лапках (крім форматів дат) і числа після операторів, BETWEEN, AND, LIMIT */
+    function literals(sql) {
+      const q = strip(sql), out = [];
+      q.replace(/(>=|<=|<>|!=|=|>|<|\bBETWEEN\b|\bAND\b|\bIN\s*\(|,|\bLIKE\b)?\s*'([^']*)'/gi, (all, op, v) => { if (!/%[YmdwHMS]/.test(v)) out.push({ kind: /^\d{4}-\d{2}-\d{2}$/.test(v) ? "date" : /%|_/.test(v) && /like/i.test(op || "") ? "like" : "str", v, op: (op || "").trim().toUpperCase() }); return all; });
+      q.replace(/'[^']*'/g, "''").replace(/(>=|<=|<>|!=|=|>|<|\bBETWEEN\b|\bAND\b|\bLIMIT\b)\s*(-?\d+(?:\.\d+)?)\b/gi, (all, op, v) => { out.push({ kind: /limit/i.test(op) ? "limit" : "num", v, op: op.toUpperCase() }); return all; });
+      return out;
+    }
+    function dateWord(l) { return /^(>=|>)$/.test(l.op) || l.op === "BETWEEN" ? "з " : /^(<=|<)$/.test(l.op) ? "до " : l.op === "AND" ? "по " : ""; }
+    function who(box) {
+      const t = (box.querySelector(".label") || {}).textContent || "";
+      const n = Object.keys(PEOPLE).find((x) => t.indexOf(x) >= 0);
+      let name = n;
+      if (!name) {
+        /* хто питав: остання репліка в чаті над задачею */
+        let el = box.previousElementSibling;
+        while (el && !name) {
+          const whos = el.querySelectorAll ? el.querySelectorAll(".who") : [];
+          for (let k = whos.length - 1; k >= 0 && !name; k--) name = Object.keys(PEOPLE).find((x) => whos[k].textContent.indexOf(x) === 0);
+          if (el.classList && el.classList.contains("sql-box")) break;
+          el = el.previousElementSibling;
+        }
       }
-      return { ok: false, msg: "Кількість рядків і стовпців збігається, але значення відрізняються. Порівняй з умовою: які стовпці, який фільтр, який порядок стовпців." };
+      return name ? { name, asked: PEOPLE[name] === "f" ? "просила" : "просив" } : null;
+    }
+    function words(sql) { return new Set((strip(sql).replace(/'[^']*'/g, " ").match(/[A-Za-z_][A-Za-z0-9_]*/g) || []).map((w) => w.toLowerCase())); }
+    function diagnose(got, exp, ordered, stuSql, solSql, box) {
+      const p = who(box), ask = p ? p.asked : "просили";
+      const say = (person, tech) => ({ ok: false, person: p ? person : null, tech });
+      if (!got.columns.length) return say("Тут порожньо.", "Запит не повернув таблицю. Перевір, що це SELECT.");
+      /* 1. стовпці */
+      if (got.columns.length !== exp.columns.length) {
+        const g = got.columns.map((c) => c.toLowerCase()), e = exp.columns.map((c) => c.toLowerCase());
+        const simple = (c) => /^[a-z_][a-z0-9_]*$/i.test(c);
+        const miss = exp.columns.filter((c, k) => simple(c) && g.indexOf(e[k]) < 0), extra = got.columns.filter((c, k) => simple(c) && e.indexOf(g[k]) < 0);
+        if (miss.length && got.columns.length < exp.columns.length) return say(`Дякую! Але мені ще потрібн${miss.length > 1 ? "і" : "о"} ${miss.join(", ")}.`, `Не вистачає ${plural(miss.length, "стовпця", "стовпців", "стовпців")}: ${miss.join(", ")}.`);
+        if (extra.length && got.columns.length > exp.columns.length) return say(`Дякую! Але ${extra.join(", ")} тут зайве, це мене плутає.`, `Зайв${extra.length > 1 ? "і стовпці" : "ий стовпець"}: ${extra.join(", ")}. Залиш тільки те, що в умові.`);
+        return say("Тут не ті стовпці, що я чекаю.", `У відповіді ${got.columns.length} ${plural(got.columns.length, "стовпець", "стовпці", "стовпців")}, а має бути ${exp.columns.length}.`);
+      }
+      const a = got.values.map((r) => r.map(norm).join("\u0001")), b = exp.values.map((r) => r.map(norm).join("\u0001"));
+      const sameSet = a.length === b.length && a.slice().sort().every((x, k) => x === b.slice().sort()[k]);
+      /* 2. порядок */
+      if (sameSet && ordered) {
+        const sd = /\bDESC\b/i.test(solSql), gd = /\bDESC\b/i.test(stuSql);
+        if (sd && !gd) return say(`Дякую! Але я ${ask} від найбільшого до меншого, а тут навпаки.`, "Дані правильні, але сортування в інший бік. Додай DESC після стовпця в ORDER BY.");
+        if (!sd && gd) return say(`Дякую! Але я ${ask} за зростанням, а тут навпаки.`, "Дані правильні, але сортування в інший бік: тут DESC не потрібен.");
+        if (!/\bORDER\s+BY\b/i.test(stuSql)) return say("Дані ті, але в довільному порядку.", "Додай ORDER BY, як в умові.");
+        return say("Дані ті, але порядок трохи інший.", "Перевір ORDER BY: чи всі ключі сортування з умови на місці, включно з другим (при однакових значеннях).");
+      }
+      /* 2б. напрям сортування для топ-N */
+      if ((ordered || /\bLIMIT\b/i.test(solSql)) && /\bORDER\s+BY\b/i.test(stuSql)) {
+        const sd = /\bDESC\b/i.test(solSql), gd = /\bDESC\b/i.test(stuSql);
+        if (sd && !gd) return say(`Дякую! Але я ${ask} від найбільшого до меншого, а тут навпаки.`, "Сортування в інший бік: додай DESC після стовпця в ORDER BY.");
+        if (!sd && gd) return say(`Дякую! Але я ${ask} за зростанням, а тут навпаки.`, "Сортування в інший бік: тут DESC не потрібен.");
+      }
+      /* 2в. AND і OR без дужок */
+      if (/\bOR\b/i.test(stuSql) && /\bAND\b/i.test(stuSql) && !/\(\s*[a-z_]+\s*(=|<>|!=|>|<)[^()]*\bOR\b/i.test(stuSql) && got.values.length !== exp.values.length)
+        return say(`Дякую! Але тут є зайві рядки, яких я не ${ask}.`, "AND виконується раніше за OR, тому умова читається не так, як ти задумав. Візьми частину з OR у дужки або заміни її на IN (…).");
+      /* 3. значення в умовах: дата, текст, число, LIMIT */
+      const L1 = literals(stuSql), L2 = literals(solSql);
+      const has = (L, l) => L.some((x) => x.kind === l.kind && x.v === l.v);
+      const missL = L2.filter((l) => !has(L1, l)), extraL = L1.filter((l) => !has(L2, l));
+      for (const kind of ["date", "str", "like", "num", "limit"]) {
+        const m = missL.find((l) => l.kind === kind), x = extraL.find((l) => l.kind === kind);
+        if (kind === "date" && m && x) return say(`Дякую! Але тут дані ${dateWord(x)}${humanDate(x.v)}, а я ${ask} ${dateWord(m)}${humanDate(m.v)}.`, `У запиті дата '${x.v}', а потрібна '${m.v}'. Формат «рік-місяць-день»: перевір, чи не переплутані місяць і день.`);
+        if (kind === "str" && m && x) return say(`Дякую! Але я ${ask} «${m.v}», а тут «${x.v}».`, `Значення в лапках має збігатися з тим, як воно записане в базі, буква в букву: '${m.v}' замість '${x.v}'.`);
+        if (kind === "like" && (m || x)) return say("Тут знайшлося не все, що я шукаю.", "Перевір шаблон LIKE: регістр першої літери (для кирилиці він важливий) і знаки %.");
+        if (kind === "num" && m && x) return say(`Дякую! Але в мене в умові ${m.v}, а тут ${x.v}.`, `Перевір число в умові: у запиті ${x.v}, а в задачі ${m.v}. І чи правильний оператор (>, >=, <, <=).`);
+        if (kind === "limit" && m && !x) return say(`Дякую, але мені потрібен тільки топ-${m.v}.`, `Додай LIMIT ${m.v} в кінці запиту.`);
+        if (kind === "limit" && m && x) return say(`Дякую, але я ${ask} ${m.v}, а тут ${x.v}.`, `LIMIT має бути ${m.v}.`);
+        if (kind === "limit" && !m && x) return say("Тут обрізано список, а мені потрібні всі.", `LIMIT ${x.v} тут не потрібен.`);
+        if ((kind === "date" || kind === "str") && m && !x) return say(`Дякую! Але тут не враховано «${humanDate(m.v) || m.v}».`, `У задачі є умова зі значенням '${m.v}', а в запиті її немає.`);
+        if ((kind === "date" || kind === "str") && !m && x) return say(`Дякую! Але звідки тут «${humanDate(x.v) || x.v}»? Я такого не ${ask}.`, `У запиті є умова зі значенням '${x.v}', якої немає в задачі.`);
+      }
+      /* 4. забута умова: стовпець з еталону, якого немає в запиті */
+      const W1 = words(stuSql), W2 = words(solSql);
+      const cols = []; Object.keys(C.schema || {}).forEach((t) => Object.keys(C.schema[t]).forEach((c) => { if (c !== "_" && cols.indexOf(c) < 0) cols.push(c); }));
+      const lost = cols.filter((c) => W2.has(c) && !W1.has(c));
+      if (/\bIS\s+NULL\b/i.test(solSql) !== /\bIS\s+NULL\b/i.test(stuSql) || /\bIS\s+NOT\s+NULL\b/i.test(solSql) !== /\bIS\s+NOT\s+NULL\b/i.test(stuSql)) {
+        if (/churn_date/i.test(solSql)) return say(`Дякую! Але тут ${/IS\s+NOT\s+NULL/i.test(solSql) ? "і ті, хто досі з нами, а я " + ask + " тих, хто пішов" : "і салони, що вже пішли, а я " + ask + " тільки тих, хто з нами"}.`, `Перевір умову на churn_date: ${/IS\s+NOT\s+NULL/i.test(solSql) ? "churn_date IS NOT NULL" : "churn_date IS NULL"}.`);
+        return say("Тут не враховано пропущені значення.", "Перевір умову з IS NULL / IS NOT NULL.");
+      }
+      if (lost.length && got.values.length !== exp.values.length) return say(`Дякую! Але тут ${got.values.length > exp.values.length ? "забагато" : "не всі"} рядки: здається, не враховано ${lost[0]}.`, `В умові задачі є вимога до стовпця ${lost[0]}${C.schema ? "" : ""}, а в запиті цього стовпця немає.`);
+      /* 5. частки й округлення */
+      if (/100\.0|1\.0/.test(solSql) && !/\d\.\d/.test(stuSql) && got.values.some((r) => r.some((v) => v === 0)) ) return say("Дякую, але тут якісь нулі, так не буває.", "Схоже на цілочисельне ділення: ціле / ціле = ціле. Помнож на 100.0 (або 1.0).");
+      if (/\bROUND\s*\(/i.test(solSql) && !/\bROUND\s*\(/i.test(stuSql)) return say("Дякую! Округли, будь ласка, так читати легше.", "Додай ROUND(…, n) — скільки знаків після коми, сказано в умові.");
+      if (got.values.length === 0) return say("Тут порожньо, а я точно знаю, що такі є.", "Запит нічого не знайшов. Перевір значення в умовах WHERE: як вони записані в базі (DISTINCT допоможе).");
+      if (got.values.length !== exp.values.length) return say(got.values.length > exp.values.length ? "Дякую, але тут забагато рядків." : "Дякую, але тут не всі.", `Рядків: ${got.values.length}, а очікувалось ${exp.values.length}. Перевір умови WHERE${exp.values.length < got.values.length ? " і LIMIT" : ""}.`);
+      return say("Дякую, але цифри не сходяться з тим, що я бачу.", "Кількість рядків і стовпців збігається, а значення ні. Перевір, які стовпці в SELECT, порядок стовпців і формули.");
+    }
+    function compare(got, exp, ordered, stuSql, solSql, box) {
+      if (got.columns.length && got.columns.length === exp.columns.length) {
+        const a = got.values.map((r) => r.map(norm).join("\u0001")), b = exp.values.map((r) => r.map(norm).join("\u0001"));
+        if (a.length === b.length) {
+          if (ordered ? a.every((x, k) => x === b[k]) : a.slice().sort().every((x, k) => x === b.slice().sort()[k])) return { ok: true };
+        }
+      }
+      return diagnose(got, exp, ordered, stuSql || "", solSql || "", box || document.body);
     }
     function autosize(ta) { ta.style.height = "auto"; ta.style.height = Math.max(ta.scrollHeight + 2, 72) + "px"; }
 
@@ -315,9 +406,10 @@ const LAB = (() => {
           let verdict = "";
           if (sol) {
             attempts++;
-            const c = compare(r, run(d, sol), box.dataset.check === "ordered");
-            if (c.ok) { state.ok = true; verdict = '<div class="sql-verdict ok"><b>Правильно!</b> Результат збігається з еталонним.</div>'; }
-            else verdict = `<div class="sql-verdict no"><b>Ще не те.</b> ${esc(c.msg)}</div>`;
+            const c = compare(r, run(d, sol), box.dataset.check === "ordered", sql, sol, box);
+            const p = who(box);
+            if (c.ok) { state.ok = true; verdict = `<div class="sql-verdict ok"><b>Правильно!</b> ${p ? `${p.name}: «Дякую, те, що треба!»` : "Результат збігається з еталонним."}</div>`; }
+            else verdict = `<div class="sql-verdict no">${c.person ? `<p class="sql-say"><b>${esc(p.name)}:</b> «${esc(c.person)}»</p>` : "<b>Ще не те.</b> "}<span>${esc(c.tech)}</span></div>`;
             save({ sql: ta.value, ok: !!state.ok, n: attempts });
             paintState(state.ok);
           }

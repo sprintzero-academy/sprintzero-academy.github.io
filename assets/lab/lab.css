@@ -145,3 +145,4 @@ body.lab-help-open .lab-help-tab { right: 400px; }
   body.lab-help-open .lab-help-tab { display: none; }
   body.lab-help-open::after { content: ""; position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.45); }
 }
+.sql-verdict .sql-say { margin: 0 0 6px; font-size: 16px; }
