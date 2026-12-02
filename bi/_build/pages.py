@@ -11,7 +11,7 @@ HEAD = '''<!doctype html>
 <title>@TITLE@</title>
 <meta name="description" content="BI-аналітик з нуля: практичний курс Sprint Zero. Від питання бізнесу до дашборду в Looker Studio і основ Power BI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=22">
+<link rel="stylesheet" href="/pm/assets/style.css?v=23">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
 <link rel="stylesheet" href="/assets/lab/lab.css?v=@V@">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">

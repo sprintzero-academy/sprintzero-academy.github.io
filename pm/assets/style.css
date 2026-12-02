@@ -623,3 +623,6 @@ body { position: relative; }
 
 /* числові стовпці таблиць (assets/sz/tables.js) */
 th.sz-num, td.sz-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* перехід за #екран: заголовок не ховається під шапкою уроку */
+.lesson-body > section.screen { scroll-margin-top: 200px; }

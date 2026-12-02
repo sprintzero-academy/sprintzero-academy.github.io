@@ -149,6 +149,10 @@ const LAB = (() => {
       const want = location.hash.slice(1) || localStorage.getItem(K.pos(lessonId));
       const j = screens.findIndex((s) => s.id === want);
       show(j >= 0 ? j : 0);
+      /* браузер сам прокручує до елемента з #id — повертаємо екран на початок, щоб заголовок не ховався під шапкою */
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+      window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
     }
     return { init, show, showId };
   })();

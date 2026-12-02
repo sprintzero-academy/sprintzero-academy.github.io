@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок 1.2 · Фільтри і сортування · SQL з нуля</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=22">
+<link rel="stylesheet" href="/pm/assets/style.css?v=23">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=14">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=16">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -52,8 +52,8 @@
 </section>
 
 <section class="screen" id="where" data-step="1" data-name="WHERE">
-  <div class="head-row">
-    <div><span class="eyebrow">WHERE</span><h2>Залишити тільки потрібні рядки</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">WHERE</span><h2>Залишити тільки потрібні рядки</h2></div>
     <div class="main-idea"><p><b>Головне.</b> WHERE стоїть після FROM. База перевіряє умову для кожного рядка і залишає ті, де вона істинна.</p></div>
   </div>
   <div class="grid-2">
@@ -82,8 +82,8 @@ WHERE </template>
 </section>
 
 <section class="screen" id="logic" data-step="1" data-name="AND, OR, NOT">
-  <div class="head-row">
-    <div><span class="eyebrow">AND · OR · NOT</span><h2>Кілька умов одразу</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">AND · OR · NOT</span><h2>Кілька умов одразу</h2></div>
     <div class="main-idea"><p><b>Головне.</b> AND — мають виконуватися обидві умови. OR — хоча б одна. NOT — заперечення. AND сильніший за OR, як множення сильніше за додавання.</p></div>
   </div>
   <div class="chat">
@@ -110,8 +110,8 @@ WHERE </template>
 </section>
 
 <section class="screen" id="in" data-step="1" data-name="IN і BETWEEN">
-  <div class="head-row">
-    <div><span class="eyebrow">IN · BETWEEN</span><h2>Списки і діапазони</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">IN · BETWEEN</span><h2>Списки і діапазони</h2></div>
     <div class="main-idea"><p><b>Головне.</b> <code>IN (…)</code> — значення є в списку. <code>BETWEEN a AND b</code> — від a до b включно з обома межами.</p></div>
   </div>
   <div class="grid-2">
@@ -138,8 +138,8 @@ WHERE </template>
 </section>
 
 <section class="screen" id="like" data-step="1" data-name="LIKE">
-  <div class="head-row">
-    <div><span class="eyebrow">LIKE</span><h2>Пошук за шаблоном</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">LIKE</span><h2>Пошук за шаблоном</h2></div>
     <div class="main-idea"><p><b>Головне.</b> У шаблоні LIKE <code>%</code> — будь-які символи в будь-якій кількості, <code>_</code> — рівно один символ.</p></div>
   </div>
   <div class="grid-3">
@@ -163,8 +163,8 @@ WHERE name LIKE '%стрижка%';</template>
 </section>
 
 <section class="screen" id="null" data-step="1" data-name="NULL">
-  <div class="head-row">
-    <div><span class="eyebrow">IS NULL</span><h2>NULL: значення, якого немає</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">IS NULL</span><h2>NULL: значення, якого немає</h2></div>
     <div class="main-idea"><p><b>Головне.</b> NULL означає «невідомо». Будь-яке порівняння з NULL дає не «так» і не «ні», а знову NULL, і рядок не проходить WHERE.</p></div>
   </div>
   <p>У <code>salons.churn_date</code> NULL означає «салон не пішов». У <code>clients.birth_year</code> — «клієнт не вказав рік». Спробуй два запити нижче: перший дасть нуль рядків, хоча активних салонів 400.</p>
@@ -194,8 +194,8 @@ WHERE churn_date IS NULL;</template>
 </section>
 
 <section class="screen" id="orderby" data-step="1" data-name="ORDER BY і LIMIT">
-  <div class="head-row">
-    <div><span class="eyebrow">ORDER BY · LIMIT</span><h2>Сортування і топ-N</h2></div>
+  <div class="head-row fn-head">
+    <div><span class="eyebrow fn">ORDER BY · LIMIT</span><h2>Сортування і топ-N</h2></div>
     <div class="main-idea"><p><b>Головне.</b> Без ORDER BY база може повертати рядки в будь-якому порядку. <code>DESC</code> — від більшого до меншого. ORDER BY + LIMIT = «топ-N».</p></div>
   </div>
   <pre class="sql-code"><span class="kw">SELECT</span> booking_id, visit_date, price
@@ -302,8 +302,8 @@ FROM salons
 </article>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=14"></script>
-<script src="/assets/lab/lab.js?v=14"></script>
+<script src="../assets/course.js?v=16"></script>
+<script src="/assets/lab/lab.js?v=16"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Скільки рядків поверне <code>WHERE segment = 'small' AND city = 'Київ' OR city = 'Львів'</code>?", "options": ["Малі салони з Києва і Львова", "Малі салони з Києва плюс усі салони зі Львова, будь-якого сегмента", "Тільки салони зі Львова", "Помилку: не можна змішувати AND і OR"], "correct": 1, "explain": "AND виконується раніше за OR, тому умова читається як (small І Київ) АБО Львів. Щоб отримати малі салони з обох міст, потрібні дужки: segment = 'small' AND (city = 'Київ' OR city = 'Львів')."}, {"q": "Як знайти салони, які досі з «Слотом» (у них не заповнена дата відтоку)?", "options": ["<code>WHERE churn_date = NULL</code>", "<code>WHERE churn_date IS NULL</code>", "<code>WHERE churn_date = ''</code>", "<code>WHERE churn_date = 0</code>"], "correct": 1, "explain": "NULL — це «невідомо», і будь-яке порівняння з ним через = дає не TRUE, а NULL. Тому рядок не проходить фільтр. Для NULL є окремі оператори IS NULL та IS NOT NULL."}, {"q": "Чи потрапить запис від 31 жовтня 2026 у результат <code>WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31'</code>?", "options": ["Так, BETWEEN включає обидві межі", "Ні, права межа не включається", "Тільки якщо додати ORDER BY", "Залежить від LIMIT"], "correct": 0, "explain": "BETWEEN a AND b — це те саме, що &gt;= a AND &lt;= b. Обидві межі входять. Обережно з датами, де є ще й час: '2026-10-31 15:00' більше за '2026-10-31', і такий запис не потрапить. Тому для дат з часом безпечніше писати &gt;= '2026-10-01' AND &lt; '2026-11-01'."}, {"q": "Що знайде <code>WHERE name LIKE 'Barber%'</code>?", "options": ["Тільки назву, яка дорівнює «Barber»", "Назви, що починаються з «Barber»", "Назви, що закінчуються на «Barber»", "Назви, де «Barber» є будь-де"], "correct": 1, "explain": "% — будь-яка кількість будь-яких символів (зокрема нуль). 'Barber%' — починається з Barber, '%Barber' — закінчується, '%Barber%' — містить будь-де."}, {"q": "Ти хочеш 5 найдорожчих записів. Який запит правильний?", "options": ["<code>… ORDER BY price LIMIT 5</code>", "<code>… ORDER BY price DESC LIMIT 5</code>", "<code>… LIMIT 5 ORDER BY price DESC</code>", "<code>… WHERE price = MAX LIMIT 5</code>"], "correct": 1, "explain": "ORDER BY за замовчуванням сортує за зростанням (ASC), тому для найдорожчих потрібен DESC. LIMIT пишеться після ORDER BY і обрізає вже відсортований результат."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/assets/sz/app.js?v=5"></script>

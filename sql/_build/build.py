@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "14"
+VER = "16"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")
@@ -47,6 +47,12 @@ def build(lid):
     body = src[src.index("-->") + 3:]
     body = re.sub(r"<sql>(.*?)</sql>", lambda m: hl(m.group(1)), body, flags=re.S)
     body = re.sub(r"<anat>(.*?)</anat>", lambda m: anat(m.group(1)), body, flags=re.S)
+    # заголовок екрана про функцію: якщо в eyebrow тільки SQL (без кирилиці) — функція велика, пояснення менше
+    def fn_head(m):
+        eb = m.group(2)
+        if re.search(r"[А-Яа-яІіЇїЄєҐґ]", re.sub(r"<[^>]+>", "", eb)): return m.group(0)
+        return m.group(1).replace('class="head-row"', 'class="head-row fn-head"') + f'<span class="eyebrow fn">{eb}</span>'
+    body = re.sub(r'(<div class="head-row">\s*<div>)<span class="eyebrow">(.*?)</span>', fn_head, body, flags=re.S)
     quiz = json.dumps(meta.get("quiz", []), ensure_ascii=False)
     steps = meta.get("steps", "Розбираємось|Практикуємось|Перевіряємо")
     page = f"""<!doctype html>
@@ -56,7 +62,7 @@ def build(lid):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок {meta['code']} · {html.escape(meta['title'])} · SQL з нуля</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=22">
+<link rel="stylesheet" href="/pm/assets/style.css?v=23">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
 <link rel="stylesheet" href="/assets/lab/lab.css?v={VER}">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=4">
