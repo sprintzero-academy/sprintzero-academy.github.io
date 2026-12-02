@@ -2,7 +2,7 @@
 """Генерує сторінки курсу SQL: index.html, program.html, sandbox.html."""
 import pathlib
 R = pathlib.Path(__file__).resolve().parents[1]
-V = "11"
+V = "12"
 HEAD = '''<!doctype html>
 <html lang="uk">
 <head>
@@ -50,7 +50,7 @@ INDEX_MAIN = '''
 <main class="home">
   <section class="home-hero">
     <div>
-      <span class="eyebrow">Курс SQL · 4 тижні · 12 уроків</span>
+      <span class="eyebrow">Курс SQL · 4 тижні · 13 уроків</span>
       <h1>SQL з&nbsp;нуля</h1>
       <p class="lead">Мова, якою аналітики, продакти і маркетологи самі дістають цифри з бази, без вивантажень і черги до розробників. Ти пишеш запити просто тут, у браузері, до бази сервісу «Слот», і кожна задача перевіряється автоматично.</p>
       <div class="actions">
@@ -123,7 +123,7 @@ INDEX_JS = '''<script>
 PROGRAM_MAIN = '''<main><div class="wrap">
 <div class="page-head">
   <span class="label">Програма</span>
-  <h1>4 тижні, 12 уроків</h1>
+  <h1>4 тижні, 13 уроків</h1>
   <p class="muted">Іди по порядку: кожен урок спирається на попередній. Уроки з позначкою «скоро» ще пишуться.</p>
 </div>
 <div id="program"></div>

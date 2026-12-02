@@ -26,7 +26,7 @@
   </div>
   <span class="label">Як пройде урок</span>
   <div class="steps-plan">
-    <button type="button" data-jump="1"><i>1</i><b>Розбираємось</b><span>Агрегати, NULL у них, COUNT DISTINCT, групування, пастка цілочисельного ділення.</span><small>6 екранів · 25 хв</small></button>
+    <button type="button" data-jump="1"><i>1</i><b>Розбираємось</b><span>Агрегати, NULL у них, COUNT DISTINCT, групування по кроках, пастка цілочисельного ділення.</span><small>8 екранів · 30 хв</small></button>
     <button type="button" data-jump="2"><i>2</i><b>Практикуємось</b><span>П'ять задач з автоперевіркою.</span><small>5 задач · 20 хв</small></button>
     <button type="button" data-jump="3"><i>3</i><b>Перевіряємо</b><span>Тест з поясненнями і підсумок.</span><small>5 питань · 5 хв</small></button>
   </div>
@@ -102,29 +102,72 @@ WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31';</template>
   </div>
 </section>
 
-<section class="screen" id="group" data-step="1" data-name="GROUP BY">
+<section class="screen" id="group" data-step="1" data-name="GROUP BY: ідея">
   <div class="head-row">
     <div><span class="eyebrow">GROUP BY</span><h2>Те саме число для кожної групи</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> GROUP BY розкладає рядки на купки з однаковим значенням і рахує агрегат для кожної купки окремо.</p></div>
+    <div class="main-idea"><p><b>Головне.</b> GROUP BY розкладає рядки на купки з однаковим значенням і рахує агрегат для кожної купки окремо. Одна купка = один рядок результату.</p></div>
   </div>
   <div class="chat">
     <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales</span><span class="bubble">Скільки в нас активних салонів у кожному місті? Хочу розподілити міста між менеджерами.</span></div></div>
   </div>
-  <sql>SELECT city, COUNT(*) AS salons
+  <p>Без GROUP BY <code>COUNT(*)</code> дав би одне число на всю таблицю: 400. Віктору потрібно 10 чисел, по одному на місто. Ось що робить GROUP BY на шести салонах:</p>
+  <div class="ba">
+    <div class="tbl-mini"><b>Було: 6 рядків</b>
+      <table class="agg-t"><thead><tr><th>name</th><th>city</th></tr></thead>
+      <tbody><tr><td>Barber Bro</td><td>Київ</td></tr><tr><td>Studio Mood</td><td>Львів</td></tr><tr><td>Hair Line</td><td>Київ</td></tr><tr><td>Салон Олени</td><td>Одеса</td></tr><tr><td>Nails Club</td><td>Київ</td></tr><tr><td>Lab Time</td><td>Львів</td></tr></tbody></table>
+    </div>
+    <i aria-hidden="true">→</i>
+    <div class="tbl-mini"><b>Купки за city</b>
+      <table class="agg-t"><thead><tr><th>city</th><th>хто в купці</th><th class="r">COUNT(*)</th></tr></thead>
+      <tbody><tr><td>Київ</td><td>Barber Bro, Hair Line, Nails Club</td><td class="r hl">3</td></tr><tr class="grp"><td>Львів</td><td>Studio Mood, Lab Time</td><td class="r hl">2</td></tr><tr class="grp"><td>Одеса</td><td>Салон Олени</td><td class="r hl">1</td></tr></tbody></table>
+      <span class="ba-cap">Шість рядків стали трьома: по одному на місто. Стовпця «хто в купці» в результаті не буде — його видно тільки тут, для пояснення.</span>
+    </div>
+  </div>
+  <span class="label">Як читати запит</span>
+  <anat>SELECT city,              || показати <b>місто</b> — назву купки
+       COUNT(*) AS salons  || і <b>скільки рядків</b> у цій купці, стовпець назвемо salons
+FROM salons               || беремо таблицю салонів
+WHERE churn_date IS NULL  || лишаємо тільки <b>активні</b> (це відбувається ДО групування)
+GROUP BY city             || розкладаємо на <b>купки за містом</b>
+ORDER BY salons DESC;     || купки з найбільшою кількістю — зверху</anat>
+</section>
+
+<section class="screen" id="group2" data-step="1" data-name="GROUP BY: по кроках">
+  <h2>Розбери запит по кроках</h2>
+  <p>Натискай «Наступний крок»: запит виконується частинами, і видно, що відбувається з даними після кожної. Нове в запиті підсвічене жовтим.</p>
+  <div class="sql-walk">
+    <span class="label">Розбери по кроках</span>
+    <template class="walk-step" data-title="1 · FROM + WHERE" data-note="Беремо салони і лишаємо активні. Поки що це <b>400 окремих рядків</b>. Відсортували за містом, щоб було видно майбутні купки: спочатку всі Вінниця, потім Дніпро…">SELECT name, city
+FROM salons
+WHERE churn_date IS NULL
+ORDER BY city</template>
+    <template class="walk-step" data-title="2 · GROUP BY" data-max="10" data-note="GROUP BY city склеює всі рядки з однаковим містом в одну купку, а COUNT(*) рахує, скільки рядків у кожній. Стовпця name більше немає: у купці десятки назв, і показати одну неможливо. <b>400 рядків → 10.</b>">SELECT city, COUNT(*) AS salons
+FROM salons
+WHERE churn_date IS NULL
+GROUP BY city</template>
+    <template class="walk-step" data-title="3 · ORDER BY" data-max="10" data-note="Сортуємо купки за кількістю: найбільші міста зверху. Це і є відповідь для Віктора.">SELECT city, COUNT(*) AS salons
 FROM salons
 WHERE churn_date IS NULL
 GROUP BY city
-ORDER BY salons DESC;</sql>
-  <div class="sql-box" data-autorun>
-    <span class="label">Запусти</span>
-    <template class="sql-start">SELECT city, COUNT(*) AS salons
-FROM salons
-WHERE churn_date IS NULL
-GROUP BY city
-ORDER BY salons DESC;</template>
+ORDER BY salons DESC</template>
   </div>
   <div class="flow"><span>FROM</span><i>→</i><span>WHERE</span><i>→</i><span class="hl">GROUP BY</span><i>→</i><span>SELECT</span><i>→</i><span>ORDER BY</span><i>→</i><span>LIMIT</span></div>
-  <p>Спершу WHERE залишає активні салони, потім GROUP BY збирає їх у купки за містом, потім SELECT рахує COUNT у кожній. Групувати можна за кількома стовпцями: <code>GROUP BY city, segment</code> дасть рядок на кожну пару «місто + сегмент».</p>
+</section>
+
+<section class="screen" id="group3" data-step="1" data-name="GROUP BY: кілька стовпців">
+  <div class="head-row">
+    <div><span class="eyebrow">GROUP BY a, b</span><h2>Групування за кількома стовпцями</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Якщо в GROUP BY два стовпці, купкою стає кожна <b>пара</b> значень: «Київ + small», «Київ + master», «Львів + small»…</p></div>
+  </div>
+  <div class="sql-box" data-autorun>
+    <span class="label">Запусти: скільки активних салонів кожного сегмента в кожному місті</span>
+    <template class="sql-start">SELECT city, segment, COUNT(*) AS salons
+FROM salons
+WHERE churn_date IS NULL
+GROUP BY city, segment
+ORDER BY city, segment;</template>
+  </div>
+  <p>Тепер рядків не 10, а до 30: 10 міст × 3 сегменти. Порядок стовпців у GROUP BY на результат не впливає, впливає тільки на те, як ти його відсортуєш.</p>
   <div class="sql-box" data-task="a3">
     <span class="label">Задача</span>
     <p class="sql-q">Скільки салонів пішло за всю історію в кожному сегменті? Стовпці: <code>segment</code> і кількість.</p>
@@ -132,7 +175,7 @@ ORDER BY salons DESC;</template>
 FROM salons
 </template>
     <template class="sql-sol">SELECT segment, COUNT(*) FROM salons WHERE churn_date IS NOT NULL GROUP BY segment;</template>
-    <template class="sql-hint">Ті, що пішли: <code>churn_date IS NOT NULL</code>. Потім <code>GROUP BY segment</code>.</template>
+    <template class="sql-hint">Ті, що пішли: <code>churn_date IS NOT NULL</code> — це умова на рядки, тому в WHERE. Потім <code>GROUP BY segment</code>.</template>
   </div>
 </section>
 

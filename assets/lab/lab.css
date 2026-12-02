@@ -155,7 +155,7 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 .agg-t { width: 100%; border-collapse: collapse; font: 13px var(--font-mono); }
 .agg-t th, .agg-t td { padding: 7px 12px; border-top: 1px solid var(--line); text-align: left; }
 .agg-t th { font-weight: 600; color: var(--muted); border-top: 0; }
-.agg-t td:first-child, .agg-t th:first-child, .agg-t td:last-child, .agg-t th:last-child { text-align: right; }
+.agg-t .r { text-align: right; }
 .agg-res { display: flex; flex-direction: column; gap: 8px; }
 .agg-r { display: grid; grid-template-columns: 120px 64px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .agg-r > b { font: 600 18px var(--font-mono); text-align: right; color: var(--link); font-variant-numeric: tabular-nums; }
@@ -163,3 +163,31 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 @media (max-width: 600px) { .agg-r { grid-template-columns: auto 1fr; } .agg-r > b { text-align: left; } .agg-r > span { grid-column: 1 / -1; } }
 /* без лігатур: >= показуємо як два символи, як їх треба набирати */
 .sql-ed textarea, .sql-code, .v2 code, .sql-table td.num { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* «Розбери по кроках» */
+.sql-walk { display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--surface); }
+.sql-walk > .label { color: var(--link); }
+.walk-ui { display: flex; flex-direction: column; gap: 12px; }
+.walk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.walk-chip { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-2, var(--line)); background: none; color: var(--muted); font: 600 13px var(--font-mono); cursor: pointer; }
+.walk-chip.past { color: var(--ink); }
+.walk-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.walk-code span.walk-new { background: rgba(255, 213, 74, .16); box-shadow: -18px 0 0 rgba(255, 213, 74, .16), 18px 0 0 rgba(255, 213, 74, .16); }
+.walk-note { margin: 0; font-size: 16px; line-height: 1.55; }
+.walk-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+/* анатомія запиту */
+.anat { display: grid; grid-template-columns: max-content minmax(220px, 1fr); column-gap: 20px; background: var(--code-bg); border-radius: 12px; padding: 12px 18px; overflow-x: auto; }
+.anat-r { display: contents; }
+.v2 .anat-c { background: none !important; border: 0 !important; padding: 5px 0; color: var(--code-ink) !important; font: 14px/1.6 var(--font-mono); white-space: pre; overflow-wrap: normal; }
+.anat-c .kw { color: var(--kw); } .anat-c .st { color: #9FE3B4; } .anat-c .cm { color: var(--code-muted); }
+.anat-n { color: #BFC3CC; font-size: 14px; line-height: 1.45; border-left: 2px solid #3A3C46; padding: 6px 0 6px 12px; align-self: center; }
+.anat-n b { color: #FFD54A; font-weight: 600; }
+@media (max-width: 760px) { .anat { grid-template-columns: minmax(0, 1fr); padding: 10px 14px; } .anat-n { border-left: 0; padding: 0 0 8px; } .v2 .anat-c { padding-bottom: 0; white-space: pre-wrap; font-size: 13px; } }
+/* до / після */
+.ba { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.ba > i { font-style: normal; font-size: 24px; color: var(--muted); text-align: center; }
+.ba .ba-cap { display: block; font-size: 13px; color: var(--muted); padding: 8px 12px 0; }
+@media (max-width: 760px) { .ba { grid-template-columns: minmax(0, 1fr); } .ba > i { transform: rotate(90deg); } }
+.agg-t tr.dim td { color: var(--muted); text-decoration: line-through; }
+.agg-t tr.grp td { border-top: 2px solid var(--line-2, var(--line)); }
+.agg-t td.hl, .agg-t th.hl { background: rgba(255, 213, 74, .14); }

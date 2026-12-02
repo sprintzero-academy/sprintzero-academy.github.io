@@ -21,7 +21,7 @@ window.SQL_NOTEBOOK = [
     { t: "BETWEEN", lesson: "01-2", s: "стовпець BETWEEN a AND b", d: "Від a до b включно з обома межами.", ex: "WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31'", trap: "Для дат з часом безпечніше >= '2026-10-01' AND < '2026-11-01', інакше загубиш останній день." },
     { t: "LIKE", lesson: "01-2", s: "стовпець LIKE 'шаблон'", d: "Пошук за шаблоном: % — будь-які символи, _ — рівно один символ.", ex: "WHERE name LIKE 'Barber%'", trap: "У SQLite LIKE ігнорує регістр тільки для латиниці: 'Київ' LIKE 'київ' — хиба. У PostgreSQL LIKE завжди чутливий до регістру, є ILIKE." },
     { t: "IS NULL / IS NOT NULL", lesson: "01-2", s: "стовпець IS NULL", d: "NULL — «значення немає». Перевіряється тільки так.", ex: "SELECT name FROM salons WHERE churn_date IS NULL;  -- активні", trap: "= NULL і <> NULL ніколи не спрацюють: порівняння з NULL дає NULL, і рядок відпадає." },
-    { t: "Підзапит у IN", lesson: "02-3", s: "стовпець IN (SELECT …)", d: "Список для IN бере інший запит. Детально — в уроці 3.2.", ex: "WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small')" }
+    { t: "Підзапит у IN", lesson: "02-4", s: "стовпець IN (SELECT …)", d: "Список для IN бере інший запит. Детально — в уроці 3.2.", ex: "WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small')" }
   ]},
   { g: "Сортування", items: [
     { t: "ORDER BY", lesson: "01-2", s: "… ORDER BY стовпець [ASC | DESC]", d: "Сортує результат. ASC — за зростанням (за замовчуванням), DESC — за спаданням. Кілька стовпців — через кому.", ex: "ORDER BY price DESC, booking_id", trap: "Додавай другий стовпець (часто id), щоб при однакових значеннях порядок був стабільним." },
@@ -45,14 +45,16 @@ window.SQL_NOTEBOOK = [
     { t: "FILTER (PostgreSQL)", lesson: "02-2", s: "COUNT(*) FILTER (WHERE умова)", d: "Те саме, що умовна агрегація, але читається легше. Є в PostgreSQL, немає в MySQL.", ex: "COUNT(*) FILTER (WHERE status = 'no_show')" }
   ]},
   { g: "Дати", items: [
-    { t: "Дата як текст", lesson: "01-1", s: "'РРРР-ММ-ДД'", d: "У SQLite дати зберігаються текстом у форматі «рік-місяць-день». Так вони правильно порівнюються і сортуються.", ex: "WHERE signup_date >= '2026-01-01'" },
-    { t: "strftime (SQLite)", lesson: "02-2", s: "strftime('%Y-%m', дата)", d: "Форматує дату. '%Y-%m' — місяць, '%Y' — рік, '%w' — день тижня (0 — неділя).", ex: "SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) FROM bookings GROUP BY month;" },
-    { t: "date(…, 'start of month')", lesson: "02-2", s: "date(дата, 'start of month')", d: "Перше число місяця в SQLite.", ex: "SELECT date('2026-10-05', 'start of month');  -- 2026-10-01" },
-    { t: "DATE_TRUNC (PostgreSQL, BigQuery)", lesson: "02-2", s: "DATE_TRUNC('month', дата) · DATE_TRUNC(дата, MONTH)", d: "Обрізає дату до місяця, тижня, року. Аналог strftime в інших базах. Перший варіант — PostgreSQL, другий — BigQuery.", ex: "SELECT DATE_TRUNC('month', visit_date), COUNT(*) FROM bookings GROUP BY 1;  -- PostgreSQL" }
+    { t: "Дата як текст", lesson: "01-1", s: "'РРРР-ММ-ДД'", d: "У SQLite дати зберігаються текстом у форматі «рік-місяць-день». Так вони правильно порівнюються і сортуються.", ex: "WHERE signup_date >= '2026-01-01'", trap: "Місяць — посередині: '2026-12-01' — це 1 грудня, а не 1 січня." },
+    { t: "strftime (SQLite)", lesson: "02-3", s: "strftime('%Y-%m', дата)", d: "Форматує дату. '%Y-%m' — місяць, '%Y' — рік, '%w' — день тижня (0 — неділя).", ex: "SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) FROM bookings GROUP BY month;" },
+    { t: "date(…, 'start of month')", lesson: "02-3", s: "date(дата, 'start of month')", d: "Перше число місяця в SQLite.", ex: "SELECT date('2026-10-05', 'start of month');  -- 2026-10-01" },
+    { t: "julianday — дні між датами", lesson: "02-3", s: "julianday(a) - julianday(b)", d: "julianday перетворює дату на номер дня; різниця номерів — кількість днів. У PostgreSQL дати віднімаються напряму, у BigQuery — DATE_DIFF(a, b, DAY).", ex: "SELECT ROUND(AVG(julianday(churn_date) - julianday(signup_date))) FROM salons WHERE churn_date IS NOT NULL;" },
+    { t: "date(…, '-29 days') — зсув дати", lesson: "02-3", s: "date(дата, '-N days' | '+1 month' | '-1 year')", d: "Зсуває дату. Так рахують «останні 30 днів».", ex: "SELECT COUNT(*) FROM bookings WHERE visit_date >= date('2026-10-31', '-29 days');" },
+    { t: "DATE_TRUNC (PostgreSQL, BigQuery)", lesson: "02-3", s: "DATE_TRUNC('month', дата) · DATE_TRUNC(дата, MONTH)", d: "Обрізає дату до місяця, тижня, року. Аналог strftime в інших базах. Перший варіант — PostgreSQL, другий — BigQuery.", ex: "SELECT DATE_TRUNC('month', visit_date), COUNT(*) FROM bookings GROUP BY 1;  -- PostgreSQL" }
   ]},
   { g: "Аналітичні прийоми", items: [
     { t: "Мінімальна вибірка", lesson: "02-2", s: "HAVING COUNT(*) >= n", d: "Відсікає групи з малою кількістю даних, щоб не робити висновків з випадковостей.", ex: "GROUP BY salon_id HAVING COUNT(*) >= 100" },
-    { t: "Тест і контроль", lesson: "02-3", s: "CASE для групи + CASE для періоду + GROUP BY обидва", d: "Таблиця 2×2: тест/контроль × до/після. Головна таблиця будь-якого звіту про експеримент.", ex: "SELECT CASE WHEN salon_id % 2 = 0 THEN 'test' ELSE 'control' END AS grp,\n       CASE WHEN visit_date < '2026-07-01' THEN '1_before' ELSE '2_after' END AS period,\n       COUNT(*)\nFROM bookings GROUP BY grp, period;" },
-    { t: "Різниця різниць", lesson: "02-3", s: "(тест після − тест до) − (контроль після − контроль до)", d: "Оцінка ефекту, яка враховує, що метрика могла змінитися й сама по собі. Для Viber: −4,9 − 0,3 = −5,2 п.п.", ex: "-- рахується з таблиці тест/контроль × до/після" }
+    { t: "Тест і контроль", lesson: "02-4", s: "CASE для групи + CASE для періоду + GROUP BY обидва", d: "Таблиця 2×2: тест/контроль × до/після. Головна таблиця будь-якого звіту про експеримент.", ex: "SELECT CASE WHEN salon_id % 2 = 0 THEN 'test' ELSE 'control' END AS grp,\n       CASE WHEN visit_date < '2026-07-01' THEN '1_before' ELSE '2_after' END AS period,\n       COUNT(*)\nFROM bookings GROUP BY grp, period;" },
+    { t: "Різниця різниць", lesson: "02-4", s: "(тест після − тест до) − (контроль після − контроль до)", d: "Оцінка ефекту, яка враховує, що метрика могла змінитися й сама по собі. Для Viber: −4,9 − 0,3 = −5,2 п.п.", ex: "-- рахується з таблиці тест/контроль × до/після" }
   ]}
 ];

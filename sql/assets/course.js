@@ -10,7 +10,8 @@ window.LAB_COURSE = {
       { title: "Практика: перший день аналітиком", desc: "Команда «Слота» засипає тебе питаннями. Відповідаєш запитами.", type: "practice", minutes: 50, status: "ready" } ] },
     { n: 2, title: "Агрегати і групування", goal: "Рахувати метрики: скільки, сума, середнє, частка.", artifact: "Звіт про неявки і перевірка експерименту з Viber", lessons: [
       { title: "COUNT, SUM, AVG і GROUP BY", desc: "Як перетворити тисячі рядків на кілька чисел і порахувати їх по групах.", type: "theory", minutes: 50, status: "ready" },
-      { title: "HAVING, CASE і робота з датами", desc: "Фільтр по групах, власні категорії і звіти по місяцях.", type: "theory", minutes: 50, status: "ready" },
+      { title: "HAVING і CASE", desc: "Фільтр по групах, власні категорії і формула будь-якої частки — повільно, рядок за рядком.", type: "theory", minutes: 60, status: "ready" },
+      { title: "Дати і звіти по місяцях", desc: "Як зберігаються дати, strftime, групування по місяцях, дні між датами.", type: "theory", minutes: 50, status: "ready" },
       { title: "Практика: звіт про неявки", desc: "Перевіряєш, чи справді нагадування у Viber зменшили неявки.", type: "practice", minutes: 60, status: "ready" } ] },
     { n: 3, title: "Кілька таблиць", goal: "З'єднувати таблиці і будувати багатокрокові запити.", artifact: "Звіт по майстрах, послугах і каналах запису", lessons: [
       { title: "JOIN і LEFT JOIN", desc: "Як з'єднати салони, записи і клієнтів і не загубити або не задвоїти рядки.", type: "theory", minutes: 60 },

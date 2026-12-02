@@ -1,0 +1,174 @@
+<!--{"code":"2.4","title":"Практика: звіт про неявки","week":2,"steps":"Задача|Аналіз|Висновок",
+"quiz":[
+{"q":"Частка неявок у малих салонах з Viber після липня — 5,4%, без нагадувань — 10,7%. Чому цього порівняння замало, щоб сказати «Viber працює»?","options":["Різниця надто мала","Салони з Viber і без могли відрізнятися ще до запуску, а в липні могло змінитися щось інше. Потрібне порівняння з контрольною групою в ті самі місяці","Треба було рахувати в штуках, а не у відсотках","Записів замало"],"correct":1,"explain":"Порівняння «з фічею проти без» показує зв'язок, а не причину. Контрольна група — схожі салони без Viber у тому самому періоді — відсікає сезонність, зміни в продукті й різницю між самими салонами."},
+{"q":"Тестова група: 10,3% неявок до липня, 5,4% після. Контрольна: 10,1% до і 10,4% після. Яка оцінка ефекту найчесніша?","options":["−4,9 п.п.: 10,3 − 5,4","−5,2 п.п.: зміна в тесті мінус зміна в контролі","−5 п.п.: різниця між групами після липня","Ефекту немає"],"correct":1,"explain":"Тест змінився на −4,9 п.п., контроль за той самий час — на +0,3 п.п. Різниця змін: −4,9 − 0,3 = −5,2 п.п. Цей метод називається «різниця різниць» (difference-in-differences). Він враховує, що в контролі неявки трохи зросли самі по собі."},
+{"q":"Чому в задачі про салони з найвищою часткою неявок ми ставили поріг «хоча б 40 записів»?","options":["Так швидше працює запит","У салоні з 5 записами одна неявка — це вже 20%. Маленькі вибірки дають випадкові крайнощі, і такі салони заповнили б увесь топ","Щоб прибрати приватних майстрів","Так вимагає HAVING"],"correct":1,"explain":"Що менша вибірка, то сильніше частка скаче через випадковість. Поріг через HAVING — простий спосіб не робити висновків з шуму."}
+]}-->
+<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
+  <div class="start-hero">
+    <div>
+      <span class="eyebrow">Тиждень 2 · Практика · Урок 2.4</span>
+      <h1>Звіт про неявки</h1>
+      <p class="lead">У липні «Слот» запустив нагадування у Viber для половини малих салонів. Команда вже звітує інвестору, що неявки впали на 41%. Андрій просить тебе перевірити це на повних даних до кінця дня, перш ніж вмикати Viber для всіх.</p>
+      <div class="chips"><span class="chip">Практика</span><span class="chip">≈ 60 хвилин</span><span class="chip">6 запитів</span></div>
+      <button type="button" class="btn" data-next style="align-self:flex-start">Почати <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <aside class="big-note">
+      <span class="label">Що ти вже вмієш і що знадобиться</span>
+      <ol>
+        <li><span>Частка через <code>SUM(CASE …)</code> і <code>100.0 *</code>.</span></li>
+        <li><span>Групування за кількома стовпцями і CASE прямо в GROUP BY.</span></li>
+        <li><span>HAVING, щоб відсікати групи з малою кількістю даних.</span></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="fact"><span class="label">Зв'язок з курсом «Продакт з нуля»</span><p>Там ти як продакт запускав цей експеримент. Тут ти по той бік: аналітик, який перевіряє, чи можна вірити результату.</p></div>
+</section>
+
+<section class="screen" id="brief" data-step="1" data-name="Бриф">
+  <div class="chat">
+    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO · 10:05</span><span class="bubble">Ірина каже, що Viber скоротив неявки на 41%: з 11% до 6,5%. Перш ніж вмикати його всім малим салонам і закладати в презентацію, хочу, щоб хтось незалежний це перевірив.</span></div></div>
+    <div class="msg"><span class="ava p-oleh">О</span><div><span class="who">Олег · техлід · 10:12</span><span class="bubble">Технічні деталі: з 1 липня Viber увімкнений у малих салонах з парним salon_id. Непарні лишились як були — без нагадувань або з SMS. Великим салонам Viber і SMS вмикали вибірково, їх у тест не включай.</span></div></div>
+  </div>
+  <div class="grid-3">
+    <div class="card edge-blue"><span class="label">Тестова група</span><p>Малі салони з парним <code>salon_id</code>. З липня — нагадування у Viber.</p></div>
+    <div class="card edge-orange"><span class="label">Контрольна група</span><p>Малі салони з непарним <code>salon_id</code>. Усе як раніше.</p></div>
+    <div class="card edge-green"><span class="label">Періоди</span><p>«До» — січень–червень 2026. «Після» — липень–жовтень 2026.</p></div>
+  </div>
+  <div class="ex"><span class="label">Як відібрати малі салони</span><p>Сегмент салону лежить у таблиці <code>salons</code>, а записи — у <code>bookings</code>. З'єднувати таблиці будемо в тижні 3, а поки є готовий рядок-фільтр: він залишає записи тільки малих салонів. Просто вставляй його у WHERE.</p>
+  <pre class="sql-code"><span class="kw">WHERE</span> salon_id <span class="kw">IN</span> (<span class="kw">SELECT</span> salon_id <span class="kw">FROM</span> salons <span class="kw">WHERE</span> segment = <span class="st">'small'</span>)</pre></div>
+  <div class="warn"><span class="label">Пастка аналітика</span><p>Найпростіший шлях — порівняти записи з Viber і без. Але це питання «чи відрізняються ці групи», а не «чи Viber став причиною». Можливо, в липні змінилося ще щось: сезон, новий дизайн запису, інші клієнти.</p><span class="fix"><b>Як правильно:</b> порівнювати зміну в тестовій групі зі зміною в контрольній за ті самі місяці.</span></div>
+</section>
+
+<section class="screen" id="a1" data-step="2" data-name="Як рахує команда">
+  <h2>Крок 1. Повтори розрахунок команди</h2>
+  <p>Почни з того, як, найімовірніше, рахувала Ірина: малі салони після 1 липня, частка неявок за типом нагадування.</p>
+  <div class="sql-box" data-task="q1" data-check="ordered">
+    <span class="label">Запит 1 · порядок важливий</span>
+    <p class="sql-q">Записи малих салонів з 1 липня 2026: <code>reminder</code>, кількість записів, частка неявок у % з одним знаком. Сортування за <code>reminder</code>.</p>
+    <template class="sql-start">SELECT reminder,
+       COUNT(*),
+
+FROM bookings
+WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small')
+  AND </template>
+    <template class="sql-sol">SELECT reminder, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM bookings WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small') AND visit_date >= '2026-07-01' GROUP BY reminder ORDER BY reminder;</template>
+    <template class="sql-hint">Друга умова WHERE — дата від 1 липня. Потім <code>GROUP BY reminder ORDER BY reminder</code>.</template>
+  </div>
+  <div class="self-check pick" id="pick-a1" data-yes="Так." data-nope="Подумай ще.">
+    <span class="label">Що бачиш</span>
+    <p class="pick-q">З Viber — 5,4% неявок, без нагадувань — 10,7%, з SMS — 10,1%. Можна вже писати Андрію «підтверджую»?</p>
+    <div class="pick-opts">
+      <button type="button" class="pick-opt" data-say="Це порівняння різних салонів. Можливо, у парних салонів неявок завжди було менше. Спершу перевір, якими були групи до запуску.">Так, різниця вдвічі — очевидний ефект</button>
+      <button type="button" class="pick-opt" data-ok="1" data-say="Правильно. Потрібен «знімок до»: якщо тестова і контрольна групи до липня були схожими, а розійшлися тільки після, — це вже сильний аргумент.">Ні, спершу треба порівняти групи до запуску</button>
+    </div>
+    <div class="pick-out" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="a2" data-step="2" data-name="Тест і контроль">
+  <h2>Крок 2. Тест і контроль, до і після</h2>
+  <p>Тепер головна таблиця звіту: чотири клітинки. Групу і період зробимо через CASE і згрупуємо за обома.</p>
+  <sql>-- парний номер: залишок від ділення на 2 дорівнює 0
+CASE WHEN salon_id % 2 = 0 THEN 'test' ELSE 'control' END AS grp</sql>
+  <div class="sql-box" data-task="q2" data-check="ordered">
+    <span class="label">Запит 2 · порядок важливий</span>
+    <p class="sql-q">Малі салони, усі місяці. Стовпці: група (<code>'test'</code> / <code>'control'</code>), період (<code>'1_before'</code> для дат до 1 липня, <code>'2_after'</code> для решти), кількість записів, частка неявок у %. Сортування за групою, потім за періодом.</p>
+    <template class="sql-start">SELECT CASE WHEN salon_id % 2 = 0 THEN 'test' ELSE 'control' END AS grp,
+       CASE WHEN  THEN '1_before' ELSE '2_after' END AS period,
+       COUNT(*),
+
+FROM bookings
+WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small')
+GROUP BY grp, period
+ORDER BY grp, period;</template>
+    <template class="sql-sol">SELECT CASE WHEN salon_id % 2 = 0 THEN 'test' ELSE 'control' END AS grp, CASE WHEN visit_date < '2026-07-01' THEN '1_before' ELSE '2_after' END AS period, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM bookings WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small') GROUP BY grp, period ORDER BY grp, period;</template>
+    <template class="sql-hint">Умова періоду: <code>visit_date &lt; '2026-07-01'</code>. Четвертий стовпець — формула частки неявок. Префікси «1_» і «2_» потрібні, щоб «до» при сортуванні йшло раніше за «після».</template>
+  </div>
+  <div class="grid-2">
+    <div class="card edge-blue"><span class="label">Тест</span><p>До: <b>10,3%</b> → після: <b>5,4%</b>. Зміна: <b>−4,9 п.п.</b></p></div>
+    <div class="card edge-orange"><span class="label">Контроль</span><p>До: <b>10,1%</b> → після: <b>10,4%</b>. Зміна: <b>+0,3 п.п.</b></p></div>
+  </div>
+  <div class="ex"><span class="label">Різниця різниць</span><p>До запуску групи майже не відрізнялися (10,3% і 10,1%) — розподіл за парним номером спрацював. Після запуску тест упав, контроль лишився на місці. Ефект Viber: −4,9 − (+0,3) = <b>−5,2 п.п.</b> Відносно рівня контролю після липня (10,4%) це близько 50% неявок. Команда казала 41% — на повних даних ефект навіть трохи сильніший.</p></div>
+</section>
+
+<section class="screen" id="a3" data-step="2" data-name="Гроші і стабільність">
+  <h2>Крок 3. Гроші і стабільність ефекту</h2>
+  <div class="chat">
+    <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор · sales</span><span class="bubble">Салонам відсотки нічого не кажуть. Скільки грошей вони втрачають на неявках? Мені для продажів Viber.</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q3" data-check="ordered">
+    <span class="label">Запит 3 · порядок важливий</span>
+    <p class="sql-q">Усі салони: місяць ('2026-01'), кількість неявок, сума <code>price</code> неявок (виручка, яку салони не отримали). За зростанням місяця.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*), SUM(price) FROM bookings WHERE status = 'no_show' GROUP BY month ORDER BY month;</template>
+    <template class="sql-hint">Тут простіше відфільтрувати неявки у WHERE, ніж рахувати через CASE: нам потрібні тільки вони.</template>
+  </div>
+  <p>У жовтні салони «Слота» не отримали понад 215 тисяч гривень через неявки. Ця цифра продає Viber краще за будь-який відсоток.</p>
+  <div class="sql-box" data-task="q4" data-check="ordered">
+    <span class="label">Запит 4 · порядок важливий</span>
+    <p class="sql-q">Чи тримається ефект щомісяця, а не тільки в сумі? Тестова група (малі салони з парним номером) після 1 липня: місяць, кількість записів, частка неявок у %. За зростанням місяця.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM bookings WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small') AND salon_id % 2 = 0 AND visit_date >= '2026-07-01' GROUP BY month ORDER BY month;</template>
+    <template class="sql-hint">Три умови у WHERE: малі салони, <code>salon_id % 2 = 0</code>, дата від 1 липня.</template>
+  </div>
+  <div class="sql-box" data-task="q5" data-check="ordered">
+    <span class="label">Запит 5 · порядок важливий</span>
+    <p class="sql-q">Олег: «Чи немає салонів у тестовій групі, де Viber не допоміг?» Тестова група після 1 липня, тільки салони з 40 і більше записами: <code>salon_id</code>, записи, частка неявок у %. Топ-5 з найвищою часткою, при рівній — за <code>salon_id</code>.</p>
+    <template class="sql-start">SELECT </template>
+    <template class="sql-sol">SELECT salon_id, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct FROM bookings WHERE salon_id IN (SELECT salon_id FROM salons WHERE segment = 'small') AND salon_id % 2 = 0 AND visit_date >= '2026-07-01' GROUP BY salon_id HAVING COUNT(*) >= 40 ORDER BY pct DESC, salon_id LIMIT 5;</template>
+    <template class="sql-hint">Той самий WHERE, що в запиті 4, потім <code>GROUP BY salon_id HAVING COUNT(*) &gt;= 40 ORDER BY pct DESC, salon_id LIMIT 5</code>.</template>
+  </div>
+  <p>Помісячно: у липні 7,9%, далі 4–5%. Ефект не випадковий сплеск, він тримається. А в кількох тестових салонах навіть з Viber неявок 9–14%, як без нагадувань. Це не спростовує загальний висновок, але дає Олені список для розмови: можливо, там клієнти не користуються Viber або нагадування приходять не в той час.</p>
+</section>
+
+<section class="screen" id="a4" data-step="2" data-name="Сегменти">
+  <h2>Крок 4. А що з іншими сегментами</h2>
+  <div class="chat">
+    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO</span><span class="bubble">Якщо вмикати Viber, то, може, одразу всім? У кого неявки найбільші?</span></div></div>
+  </div>
+  <div class="sql-box" data-task="q6" data-check="ordered">
+    <span class="label">Запит 6 · порядок важливий</span>
+    <p class="sql-q">Частка неявок у кожному сегменті, записи з 1 липня 2026. Стовпці: <code>segment</code>, кількість записів, частка неявок у %, від найвищої частки. Сегмент лежить у таблиці <code>salons</code>, тому в шаблоні вже є рядок, який підтягує його без JOIN. Допиши решту.</p>
+    <template class="sql-start">SELECT (SELECT segment FROM salons s WHERE s.salon_id = b.salon_id) AS segment,
+       
+FROM bookings b
+WHERE </template>
+    <template class="sql-sol">SELECT (SELECT segment FROM salons s WHERE s.salon_id = b.salon_id) AS segment, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct FROM bookings b WHERE visit_date >= '2026-07-01' GROUP BY segment ORDER BY pct DESC;</template>
+    <template class="sql-hint">Перший рядок — маленький підзапит: для кожного запису він знаходить сегмент його салону. Як це працює, розберемо в уроці 3.2. Далі все як завжди: формула частки, <code>WHERE visit_date &gt;= '2026-07-01'</code>, <code>GROUP BY segment ORDER BY pct DESC</code>.</template>
+  </div>
+  <div class="fact"><span class="label">Що з цього випливає</span><p>Найбільше неявок у приватних майстрів: майже 13%. Вони платять найменше, але для них кожна неявка — пряма втрата заробітку. Це гіпотеза для наступного експерименту: Viber для приватних майстрів.</p></div>
+</section>
+
+<section class="screen" id="report" data-step="3" data-name="Звіт Андрію">
+  <h2>Звіт Андрію</h2>
+  <p>Аналітик не віддає таблиці. Він віддає висновок, на якому стоїть рішення, і показує, на чому висновок тримається.</p>
+  <div class="card" style="gap:12px">
+    <span class="label">Чернетка звіту</span>
+    <p><b>Висновок.</b> Нагадування у Viber справді зменшують неявки в малих салонах. Ефект — близько −5 п.п. (з ~10% до ~5%), тобто приблизно половина неявок. Це навіть трохи більше, ніж 41% з першої оцінки.</p>
+    <p><b>Чому віримо.</b> Порівнювали з контрольною групою: до запуску групи були однакові (10,3% і 10,1%), після запуску контроль не змінився (10,4%). Ефект тримається щомісяця: у липні 7,9%, з серпня по жовтень — 4–5%.</p>
+    <p><b>Гроші.</b> У жовтні салони втратили на неявках понад 215 тис. грн. Якщо Viber прибирає половину неявок у малих салонах, це десятки тисяч гривень щомісяця, які залишаються у клієнтів «Слота».</p>
+    <p><b>Обмеження.</b> Чотири місяці даних. У кількох тестових салонах неявки й з Viber лишилися на рівні 9–14% — Олені варто з ними поговорити.</p>
+    <p><b>Рекомендація.</b> Вмикати Viber для всіх малих салонів. Наступний тест — приватні майстри: у них неявок найбільше (~13%).</p>
+  </div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="screen" id="finish" data-step="3" data-name="Підсумок" data-nofoot="1">
+  <div class="split">
+    <div>
+      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Тиждень 2 · фініш</span><h2 style="font-size:32px">Ти перевірив експеримент</h2></div></div>
+      <div class="big-note"><span class="label">Що ти вже вмієш</span><ol>
+        <li><span>Рахувати метрики і частки по групах, місяцях і власних категоріях.</span></li>
+        <li><span>Фільтрувати групи через HAVING і не робити висновків з малих вибірок.</span></li>
+        <li><span>Оцінювати ефект через тест, контроль і різницю різниць, а не через «до і після».</span></li></ol></div>
+      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+    </div>
+    <div>
+      <span class="label">Далі в тижні 3</span>
+      <div class="card"><b class="t">Кілька таблиць</b><p>Сьогодні ти обходив JOIN готовими фільтрами і підзапитами. Наступного тижня навчишся з'єднувати салони, записи, клієнтів і послуги як слід — і звіти отримають назви замість номерів.</p></div>
+      <div class="pager" id="pager"></div>
+      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад</button>
+    </div>
+  </div>
+</section>

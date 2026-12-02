@@ -546,11 +546,48 @@ const LAB = (() => {
       }
       return { init, open, close };
     })();
+    /* ---------- «Розбери по кроках»: запит виконується частинами, видно проміжні таблиці ---------- */
+    const KWS = /\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|AS|DISTINCT|GROUP|HAVING|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|JOIN|LEFT|ON|WITH|strftime)\b/g;
+    function hlLine(line) {
+      const i = line.indexOf("--"), body = i >= 0 ? line.slice(0, i) : line, cm = i >= 0 ? line.slice(i) : "";
+      return body.split(/('[^']*')/).map((x) => /^'.*'$/.test(x) ? `<span class="st">${esc(x)}</span>` : esc(x).replace(KWS, '<span class="kw">$1</span>')).join("") + (cm ? `<span class="cm">${esc(cm)}</span>` : "");
+    }
+    function mountWalk(w) {
+      const steps = [...w.querySelectorAll("template.walk-step")].map((t) => ({ title: t.dataset.title || "", note: t.dataset.note || "", sql: t.innerHTML.trim().replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&"), max: +(t.dataset.max || 8) }));
+      if (!steps.length) return;
+      let k = 0, started = false;
+      const ui = document.createElement("div");
+      ui.className = "walk-ui";
+      w.appendChild(ui);
+      function render() {
+        const st = steps[k], prev = k ? steps[k - 1].sql.split("\n").map((x) => x.trim()) : [];
+        const code = st.sql.split("\n").map((line) => `<span class="${k && prev.indexOf(line.trim()) < 0 ? "walk-new" : ""}">${hlLine(line) || " "}</span>`).join("\n");
+        ui.innerHTML = `<div class="walk-chips">${steps.map((s, j) => `<button type="button" class="walk-chip${j === k ? " on" : j < k ? " past" : ""}" data-wgo="${j}">${esc(s.title)}</button>`).join("")}</div>
+          <pre class="sql-code walk-code">${code}</pre>
+          <p class="walk-note">${st.note}</p>
+          <div class="walk-out" aria-live="polite"><p class="sql-meta">Виконую…</p></div>
+          <div class="walk-nav">${k ? '<button type="button" class="btn ghost sm" data-wprev>← Попередній крок</button>' : "<span></span>"}${k < steps.length - 1 ? '<button type="button" class="btn sm" data-wnext>Наступний крок →</button>' : '<span class="sql-meta">Це повний запит.</span>'}</div>`;
+        db().then((d) => {
+          const out = ui.querySelector(".walk-out");
+          try { out.innerHTML = table(run(d, st.sql), st.max); } catch (e) { out.innerHTML = `<p class="sql-err">${esc(e.message)}</p>`; }
+        }).catch(() => { ui.querySelector(".walk-out").innerHTML = '<p class="sql-err">Не вдалося завантажити базу.</p>'; });
+      }
+      ui.addEventListener("click", (e) => {
+        if (e.target.closest("[data-wnext]")) { k++; render(); }
+        else if (e.target.closest("[data-wprev]")) { k--; render(); }
+        else { const g = e.target.closest("[data-wgo]"); if (g) { k = +g.dataset.wgo; render(); } }
+      });
+      const scr = w.closest("section.screen");
+      const start = () => { if (!started) { started = true; render(); } };
+      if (scr && scr.hidden) scr.addEventListener("lab:show", start); else start();
+    }
     function init() {
       const boxes = document.querySelectorAll(".sql-box");
       boxes.forEach(mount);
+      const walks = document.querySelectorAll(".sql-walk");
+      walks.forEach(mountWalk);
       Help.init();
-      if (boxes.length) setTimeout(() => db().catch(() => {}), 400);
+      if (boxes.length || walks.length) setTimeout(() => db().catch(() => {}), 400);
     }
     return { init, db, run };
   })();

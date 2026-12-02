@@ -11,7 +11,7 @@ import sys, re, json, html, pathlib
 
 S = pathlib.Path(__file__).parent
 OUT = S.parent / "lessons"
-VER = "11"
+VER = "14"
 KW = ("SELECT|FROM|WHERE|AND|OR|NOT|IN|BETWEEN|LIKE|IS|NULL|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|DISTINCT|GROUP|HAVING|"
       "JOIN|LEFT|INNER|ON|WITH|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|ROUND|OVER|PARTITION|UNION|ALL|EXISTS")
 KW_RE = re.compile(r"\b(" + KW + r")\b")
@@ -32,11 +32,21 @@ def hl(code):
         out.append("".join(seg) + (f'<span class="cm">{html.escape(cm)}</span>' if cm else ""))
     return '<pre class="sql-code">' + "\n".join(out) + "</pre>"
 
+def anat(src):
+    """Анатомія запиту: кожен рядок «код || пояснення» → рядок коду з підписом праворуч."""
+    rows = []
+    for line in src.strip("\n").split("\n"):
+        code, _, note = line.partition("||")
+        code_html = hl(code.rstrip()).replace('<pre class="sql-code">', "").replace("</pre>", "") or "&nbsp;"
+        rows.append(f'<div class="anat-r"><code class="anat-c">{code_html}</code><span class="anat-n">{note.strip()}</span></div>')
+    return '<div class="anat">' + "".join(rows) + "</div>"
+
 def build(lid):
     src = (S / "src" / f"{lid}.html").read_text()
     meta = json.loads(re.match(r"<!--(.*?)-->", src, re.S).group(1))
     body = src[src.index("-->") + 3:]
     body = re.sub(r"<sql>(.*?)</sql>", lambda m: hl(m.group(1)), body, flags=re.S)
+    body = re.sub(r"<anat>(.*?)</anat>", lambda m: anat(m.group(1)), body, flags=re.S)
     quiz = json.dumps(meta.get("quiz", []), ensure_ascii=False)
     steps = meta.get("steps", "Розбираємось|Практикуємось|Перевіряємо")
     page = f"""<!doctype html>
