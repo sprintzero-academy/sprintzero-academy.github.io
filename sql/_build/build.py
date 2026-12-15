@@ -65,7 +65,7 @@ def build(lid):
 <link rel="stylesheet" href="/pm/assets/style.css?v=23">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=20">
 <link rel="stylesheet" href="/assets/lab/lab.css?v={VER}">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=4">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=6">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
@@ -90,7 +90,7 @@ def build(lid):
 <script src="/assets/lab/lab.js?v={VER}"></script>
 <script>LAB.initLesson({{ quiz: {quiz} }});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=5"></script>
+<script src="/assets/sz/app.js?v=6"></script>
 </body>
 </html>
 """

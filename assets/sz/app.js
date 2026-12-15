@@ -176,6 +176,7 @@
   /* ---------- профіль ---------- */
   function afterLogin() {
     var uid = SZ.user.id;
+    B.rawSet("sz-was-user", "1");
     return fetch(REST + "profiles?select=*&id=eq." + uid, { headers: headers() }).then(function (r) { return r.json(); }).then(function (rows) {
       var p = rows[0] || {}; SZ.profile = p;
       var patch = { last_seen_at: new Date().toISOString() };
@@ -334,11 +335,25 @@
 
   /* ---------- акаунт у шапці ---------- */
   function renderAccount() {
-    var host = $(".hd .in") || $(".ls-bar");
+    var host = $(".hd .in") || $(".ls-bar") || $(".s-head .s-nav");
     if (!host) return;
     var old = $(".sz-acct"); if (old) old.remove();
+    var siteNav = host.classList.contains("s-nav");
+    if (siteNav) {
+      /* сторінки платформи: кнопка «Почати безкоштовно» → меню акаунта або «Увійти» */
+      var cta = $(":scope > a.s-btn.y", host) || $(":scope > button.s-btn.y", host);
+      if (SZ.user) { if (cta) cta.hidden = true; }
+      else {
+        if (cta && B.rawGet("sz-was-user")) {
+          var login = el('<button type="button" class="s-btn y" style="min-height:40px">Увійти</button>');
+          cta.replaceWith(login);
+          login.addEventListener("click", function () { openAuth({ title: "З поверненням!", text: "Увійди через Google, щоб продовжити навчання з того місця, де зупинився." }); });
+        }
+        return;
+      }
+    }
     var box = el('<div class="sz-acct"></div>');
-    var tgLink = C.telegramChannel ? '<a class="sz-tg" href="' + esc(C.telegramChannel) + '" target="_blank" rel="noopener" title="Telegram-канал Sprint Zero" aria-label="Telegram-канал Sprint Zero">' + ICON.tg + '<span>Telegram</span></a>' : "";
+    var tgLink = !siteNav && C.telegramChannel ? '<a class="sz-tg" href="' + esc(C.telegramChannel) + '" target="_blank" rel="noopener" title="Telegram-канал Sprint Zero" aria-label="Telegram-канал Sprint Zero">' + ICON.tg + '<span>Telegram</span></a>' : "";
     if (SZ.user) {
       var name = (SZ.profile && SZ.profile.full_name) || SZ.user.email || "Акаунт";
       box.innerHTML = tgLink + '<button type="button" class="sz-avatar" aria-haspopup="menu" aria-expanded="false" title="' + esc(name) + '">' + esc(name.trim().charAt(0).toUpperCase()) + "</button>" +

@@ -91,3 +91,13 @@ details.sz-locked > summary { opacity: .75; }
   .v2 .hd nav a { flex: none; }
 }
 [hidden] { display: none !important; }
+/* меню акаунта на темних сторінках платформи */
+.site .sz-acct { margin-left: 0; }
+.site .sz-avatar { background: #FFD43B; color: #121212; font-family: Unbounded, sans-serif; width: 40px; height: 40px; }
+.site .sz-menu { background: #161616; color: #F4F1EA; border-color: #2A2A2A; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.site .sz-menu-head { border-color: #2A2A2A; }
+.site .sz-menu-head span { color: #A8A49C; }
+.site .sz-menu a, .site .sz-menu button { color: #F4F1EA !important; }
+.site .sz-menu a:hover, .site .sz-menu button:hover { background: #222; }
+.site .sz-sync { color: #7CE0A3 !important; }
+.site .sz-only { color: #A8A49C; }
