@@ -43,6 +43,9 @@ def build(lid):
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок {meta['code']} · {meta['title']}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
