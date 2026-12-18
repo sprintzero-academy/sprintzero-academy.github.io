@@ -62,5 +62,20 @@ body.site { margin: 0; background: var(--s-bg); color: var(--s-ink); font: 16px/
 .sp-one { display: flex; }
 .sp-one .sp-card { width: 100%; max-width: 420px; }
 .sp-one .sp-card .s-btn { align-self: flex-start; padding: 0 22px; }
-.soc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.soc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .soc-grid { grid-template-columns: 1fr; } }
 .soc-grid .h-card .s-btn { margin-top: auto; align-self: flex-start; padding: 0 22px; }
+/* соцмережі: іконки і кнопки кольорами мереж з переливом */
+.soc-h { display: flex; align-items: center; gap: 12px; }
+.soc-ic { width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; flex: none; color: #fff; }
+.soc-ic svg { width: 24px; height: 24px; }
+.soc.tg .soc-ic { background: linear-gradient(135deg, #37BBFE, #1E96D1); }
+.soc.ig .soc-ic { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 40%, #D6249F 65%, #285AEB 95%); }
+.soc.th .soc-ic { background: #F4F1EA; color: #0C0C0C; }
+.soc-btn { border: 0 !important; background-size: 220% 220% !important; animation: soc-flow 5s ease-in-out infinite; font-weight: 700; }
+.soc.tg .soc-btn { background-image: linear-gradient(110deg, #1A86C2, #2AABEE, #4FBDF2, #1F94D6, #1A86C2) !important; color: #fff !important; }
+.soc.ig .soc-btn { background-image: linear-gradient(110deg, #F58529, #DD2A7B, #8134AF, #515BD4, #DD2A7B, #F58529) !important; color: #fff !important; }
+.soc.th .soc-btn { background-image: linear-gradient(110deg, #F4F1EA, #FFFFFF, #BDB8AE, #F4F1EA) !important; color: #0C0C0C !important; }
+.soc-btn:hover { filter: brightness(1.08); }
+@keyframes soc-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@media (prefers-reduced-motion: reduce) { .soc-btn { animation: none; } }
