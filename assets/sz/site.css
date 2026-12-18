@@ -59,3 +59,8 @@ body.site { margin: 0; background: var(--s-bg); color: var(--s-ink); font: 16px/
 .sp-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .02em; background: #0B0B0B; border: 1px solid #2A2A2A; border-radius: 8px; padding: 14px 16px; overflow-wrap: anywhere; color: #F4F1EA; user-select: all; }
 .sp-note { margin: 0; color: var(--s-muted); font-size: 15px; }
 @media (max-width: 480px) { .sp-code { font-size: 13px; padding: 12px; letter-spacing: 0; } .sp-card { padding: 20px; } }
+.sp-one { display: flex; }
+.sp-one .sp-card { width: 100%; max-width: 420px; }
+.sp-one .sp-card .s-btn { align-self: flex-start; padding: 0 22px; }
+.soc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.soc-grid .h-card .s-btn { margin-top: auto; align-self: flex-start; padding: 0 22px; }

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Перший курс — «Продакт з нуля»: 12 тижнів практики на наскрізному продукті і портфоліо з 12 артефактів.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sz/site.css?v=4">
+<link rel="stylesheet" href="/assets/sz/site.css?v=5">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=6">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -120,23 +120,20 @@
 
   <section class="h-sec" id="community">
     <h2>Ми в соцмережах</h2>
-    <div class="h-grid">
-      <div class="h-card"><h3>Telegram-канал</h3><p>Анонси курсів, новини платформи і корисні матеріали про продакт-менеджмент.</p><a class="s-btn" id="ch2" href="#" target="_blank" rel="noopener">Підписатися</a></div>
+    <div class="soc-grid">
+      <div class="h-card"><h3>Telegram</h3><p>Анонси курсів, новини платформи і корисні матеріали.</p><a class="s-btn" id="ch2" href="#" target="_blank" rel="noopener">Підписатися</a></div>
+      <div class="h-card"><h3>Instagram</h3><p>Короткі пояснення, кейси і закулісся створення курсів.</p><a class="s-btn" href="https://www.instagram.com/sprintzero.academy/" target="_blank" rel="noopener">Підписатися</a></div>
+      <div class="h-card"><h3>Threads</h3><p>Думки автора про продукт, навчання і шлях в IT.</p><a class="s-btn" href="https://www.threads.com/@dlutsenko_1" target="_blank" rel="noopener">Підписатися</a></div>
     </div>
   </section>
   <section class="h-sec" id="support">
     <h2>Підтримати проєкт</h2>
     <p class="sp-lead">Поки що всі курси Sprint Zero безкоштовні: ми робимо їх для тих, хто тільки починає шлях в IT. Донати покривають технічну складову — домен, сервери, інструменти — і час авторів, які пишуть нові уроки.</p>
-    <div class="sp-grid">
+    <div class="sp-one">
       <div class="sp-card">
         <div class="sp-top"><b>Банка monobank</b><span>Найзручніше з України</span></div>
         <p>Поповнення карткою будь-якого банку, Apple Pay або Google Pay.</p>
         <a class="s-btn y" href="https://send.monobank.ua/jar/Q9RwVVdem" target="_blank" rel="noopener">Підтримати через банку ↗</a>
-      </div>
-      <div class="sp-card">
-        <div class="sp-top"><b>Переказ за IBAN</b><span>З будь-якого українського банку</span></div>
-        <div class="sp-code" aria-label="IBAN">UA093220010000026207364934052</div>
-        <button class="s-btn" type="button" data-copy="UA093220010000026207364934052">Скопіювати IBAN</button>
       </div>
     </div>
     <p class="sp-note">Дякуємо! Кожен донат допомагає швидше запускати нові курси.</p>
@@ -184,6 +181,6 @@
 /* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
 (function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();
 </script>
-<script>document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.copy,l=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Скопійовано ✓";setTimeout(function(){b.textContent=l},2000);if(window.SZ&&SZ.track)SZ.track("donate_copy_iban")},function(){prompt("Скопіюй IBAN:",t)})})});document.querySelectorAll('a[href*="send.monobank.ua"]').forEach(function(a){a.addEventListener("click",function(){if(window.SZ&&SZ.track)SZ.track("donate_jar_click")})});</script>
+<script>document.querySelectorAll('a[href*="send.monobank.ua"]').forEach(function(a){a.addEventListener("click",function(){if(window.SZ&&SZ.track)SZ.track("donate_jar_click")})});</script>
 </body>
 </html>
