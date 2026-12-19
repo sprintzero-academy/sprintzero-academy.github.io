@@ -337,3 +337,16 @@ html:root body.v2.ln {
 .ln .grid-6 > *:last-child { border-bottom: 1px solid #24231F !important; }
 .ln .grid-6 > * > b:first-child, .ln .grid-6 > * > .label:first-child { color: #FFD43B !important; font: 600 15px Manrope, sans-serif !important; }
 @media (max-width: 640px) { .ln .grid-6 > * { grid-template-columns: 1fr; gap: 4px; } }
+/* виділення тексту і панель нотаток */
+.ln .wb-toolbar { background: #1F1E1B; border: 1px solid #3A3833; border-radius: 14px; padding: 6px; gap: 6px; box-shadow: 0 16px 36px rgba(0,0,0,.55); }
+.ln .wb-toolbar button { color: #F4F1EA; background: transparent; border-radius: 10px; padding: 10px 16px; font: 600 14px Manrope, sans-serif; }
+.ln .wb-toolbar button:hover { background: rgba(255,255,255,.06); opacity: 1; }
+.ln .wb-toolbar button:first-child { background: linear-gradient(110deg, #FFE68F, #FFD43B 45%, #FFB800); color: #1A1400; }
+.ln .wb-toolbar button:first-child:hover { filter: brightness(1.05); }
+html:root body.ln { --hl: rgba(255,212,59,.28); --hl-comment: rgba(255,212,59,.18); }
+.ln .wb-sheet, .ln .wb-panel { background: #171612; border-color: #2A2925; color: #F4F1EA; }
+.ln .wb-sheet textarea, .ln .wb-panel textarea { background: #0E0D0B; border-color: #2A2925; color: #F4F1EA; }
+.ln .wb-list li { border-color: #2A2925; }
+.ln .wb-list li[data-go]:hover { border-color: rgba(255,212,59,.5); }
+.ln .wb-panel .btn, .ln .wb-sheet .btn { min-height: 40px; }
+.ln:has(.ls-foot:not([hidden])) .wb-toolbar, .ln:has(.ls-foot:not([hidden])) .wb-sheet { bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }

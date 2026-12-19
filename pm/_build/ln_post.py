@@ -12,7 +12,7 @@ import re, sys, glob, pathlib
 from bs4 import BeautifulSoup
 
 PM = pathlib.Path(__file__).resolve().parent.parent
-LESSON_CSS = "lesson.css?v=7"
+LESSON_CSS = "lesson.css?v=8"
 
 
 def under_text(raw, soup, h, code, week):
