@@ -139,6 +139,14 @@ def process(path):
         if nxt is not None and nxt.name == "a" and "product.html" in (nxt.get("href") or ""):
             nxt.decompose()
         c.decompose()
+    # фініш: чек-лист «Перевір себе» не потрібен, самоперевірка вже була в тесті
+    last = soup.select("section.screen")
+    if last:
+        for cl in last[-1].select(".checklist"):
+            prev = cl.find_previous_sibling()
+            if prev is not None and "Перевір себе" in prev.get_text():
+                prev.decompose()
+            cl.decompose()
     # фініш: «Що почитати» внизу, над відгуком (відгук app.js додає в кінець блоку з #done-btn)
     rd = soup.select_one("section.screen:last-of-type .reading")
     if rd is not None:
