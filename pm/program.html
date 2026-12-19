@@ -1,45 +1,45 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Програма курсу</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=25">
-<link rel="stylesheet" href="assets/v2.css?v=24">
+<meta name="theme-color" content="#0C0B09">
+<title>Програма · Продакт з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=8">
+<link rel="stylesheet" href="assets/wrap.css?v=1">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
-<body class="v2" data-root="">
+<body class="cw" data-root="">
 <header class="hd"><div class="in">
-  <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>Продакт з нуля</a>
-  <nav aria-label="Розділи"><a href="index.html">Головна</a><a href="about.html">Про курс</a><a href="program.html" aria-current="page">Програма</a><a href="product.html">Продукт «Слот»</a><a href="zoshyt.html">Мій зошит</a></nav>
+  <div class="cw-brand"><a class="cw-ring" href="/" title="Sprint Zero, на головну сайту" aria-label="Sprint Zero, на головну сайту"><i aria-hidden="true"></i></a><span class="cw-sep" aria-hidden="true">/</span><a class="cw-name" href="index.html">Продакт з нуля</a></div>
+  <nav aria-label="Меню курсу"><a href="index.html">Головна</a><a href="about.html">Про курс</a><a href="program.html" aria-current="page">Програма</a><a href="product.html">Продукт «Слот»</a><a href="zoshyt.html">Мій зошит</a></nav>
 </div></header>
-<main><div class="wrap">
-
-<div class="page-head">
-  <span class="label">Програма</span>
-  <h1>12 тижнів, 36 уроків</h1>
-  <p class="muted">Іди по порядку: кожен тиждень спирається на артефакти попередніх.</p>
-</div>
-<div id="program"></div>
-<div class="reset-zone">
-  <button class="btn ghost" id="reset-btn" type="button">Скинути прогрес</button>
-  <span id="reset-confirm" hidden>Видалити всі позначки і чек-листи? <button class="btn" data-yes type="button">Так, скинути</button> <button class="btn ghost" data-no type="button">Скасувати</button></span>
-</div>
-
-</div></main>
-<footer class="site-footer"><div class="wrap"><span>Продакт з нуля · курс продакт-менеджменту</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
+<main class="cw-main tight" style="gap:64px">
+  <section class="cw-sec">
+    <div class="cw-head"><h1 class="gt cw-h1">Програма</h1><p class="cw-lead">12 тижнів, 36 уроків. Іди по порядку: кожен тиждень спирається на артефакти попередніх.</p></div>
+    <div class="cw-map">
+      <nav aria-label="Тижні курсу" id="map"></nav>
+      <div class="st"><div id="map-st"></div><a class="cw-btn m" id="map-go" href="lessons/01-1.html">Почати курс</a></div>
+    </div>
+  </section>
+  <div class="cw-prg" id="program"></div>
+  <div class="cw-reset" id="reset">
+    <button class="cw-sbtn" id="reset-btn" type="button">Скинути прогрес</button>
+    <span id="reset-confirm" class="cw-confirm" hidden>Видалити всі позначки пройдених уроків? Нотатки і відповіді в зошиті залишаться. <button class="cw-sbtn fill" data-yes type="button">Так, скинути</button><button class="cw-sbtn" data-no type="button">Скасувати</button></span>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><span>Продакт з нуля</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
 <script src="assets/course.js?v=21"></script>
-<script>PMZ.renderProgram(document.getElementById('program'));PMZ.initReset(document.getElementById('reset-btn'),document.getElementById('reset-confirm'));</script>
+<script src="assets/wrap.js?v=1"></script>
+<script>CW.program();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=11"></script>
+<script src="/assets/sz/reveal.js?v=1"></script>
+<script src="/assets/sz/app.js?v=12"></script>
 </body>
 </html>

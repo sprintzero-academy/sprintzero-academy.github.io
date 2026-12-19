@@ -1,160 +1,67 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Мій зошит</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=25">
-<link rel="stylesheet" href="assets/v2.css?v=24">
+<meta name="theme-color" content="#0C0B09">
+<title>Мій зошит · Продакт з нуля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=8">
+<link rel="stylesheet" href="assets/wrap.css?v=1">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
-<body class="v2" data-root="">
+<body class="cw" data-root="">
 <header class="hd"><div class="in">
-  <a class="logo" href="/" title="На головну Sprint Zero"><i aria-hidden="true"></i>Продакт з нуля</a>
-  <nav aria-label="Розділи"><a href="index.html">Головна</a><a href="about.html">Про курс</a><a href="program.html">Програма</a><a href="product.html">Продукт «Слот»</a><a href="zoshyt.html" aria-current="page">Мій зошит</a></nav>
+  <div class="cw-brand"><a class="cw-ring" href="/" title="Sprint Zero, на головну сайту" aria-label="Sprint Zero, на головну сайту"><i aria-hidden="true"></i></a><span class="cw-sep" aria-hidden="true">/</span><a class="cw-name" href="index.html">Продакт з нуля</a></div>
+  <nav aria-label="Меню курсу"><a href="index.html">Головна</a><a href="about.html">Про курс</a><a href="program.html">Програма</a><a href="product.html">Продукт «Слот»</a><a href="zoshyt.html" aria-current="page">Мій зошит</a></nav>
 </div></header>
-<main><div class="wrap">
-
-<div class="page-head">
-  <span class="label">Мій зошит</span>
-  <h1>Усе, що ти записав</h1>
-  <p class="muted">Нотатки, виділення з коментарями і відповіді на завдання з усіх уроків, зібрані по тижнях. До кінця курсу тут складеться твоє портфоліо.</p>
-</div>
-
-<section class="backup" id="backup" aria-label="Збереження і копія" hidden>
-  <div id="store-note"></div>
-  <div class="row">
-    <button class="btn ghost" id="btn-copy" type="button">Скопіювати як текст</button>
-    <button class="btn ghost" id="btn-download" type="button">Завантажити копію у файл</button>
-    <label class="btn ghost" for="file-restore">Відновити з файлу</label>
-    <input id="file-restore" type="file" accept="application/json,.json" hidden>
+<main class="cw-main tight" style="gap:48px">
+  <section class="cw-head">
+    <h1 class="gt cw-h1">Мій зошит</h1>
+    <p class="cw-lead">Нотатки, виділення й відповіді на завдання з усіх уроків, по тижнях. До кінця курсу тут складеться твоє портфоліо.</p>
+  </section>
+  <div class="cw-nb">
+    <nav aria-label="Тижні" id="nb-nav"></nav>
+    <div class="cw-nbody" id="notebook"></div>
+    <aside>
+      <section class="cw-card" id="pf" aria-label="Твоє портфоліо"></section>
+      <section class="cw-act" id="act" aria-label="Забрати зошит">
+        <button type="button" class="cw-abtn y" id="btn-download"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span><b>Завантажити зошит</b><small>Файл з усіма нотатками й відповідями. Зручно зберегти або показати на співбесіді.</small></span></button>
+        <button type="button" class="cw-abtn" id="btn-copy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span><b>Скопіювати як текст</b><small>Вставити в Notion, Google Docs чи листа одним рухом.</small></span></button>
+        <p class="cw-msgline" id="nb-msg" role="status"></p>
+      </section>
+      <div class="cw-store" id="store"></div>
+    </aside>
   </div>
-  <p id="backup-msg" class="saved-note" role="status"></p>
-  <div id="restore-confirm" class="row" hidden>
-    <span>Записи з файлу замінять поточні. Продовжити?</span>
-    <button class="btn" id="restore-yes" type="button">Так, відновити</button>
-    <button class="btn ghost" id="restore-no" type="button">Скасувати</button>
-  </div>
-</section>
-
-<div id="notebook" style="margin-top:32px"></div>
-
-<div class="reset-zone" id="reset-zone" hidden>
-  <button class="btn ghost" id="clear-btn" type="button">Очистити зошит</button>
-  <span id="clear-confirm" hidden>Видалити всі нотатки, виділення і відповіді? Це не можна скасувати. <button class="btn" id="clear-yes" type="button">Так, видалити</button> <button class="btn ghost" id="clear-no" type="button">Скасувати</button></span>
-</div>
-
-</div></main>
-<footer class="site-footer"><div class="wrap"><span>Продакт з нуля · курс продакт-менеджменту</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
+  <section class="cw-manage" id="manage" aria-label="Керування зошитом">
+    <h2>Керування зошитом</h2>
+    <div>
+      <div class="cw-mrow">
+        <span><b>Відновити з файлу</b><small>Якщо проходив курс без акаунта на іншому пристрої і зберіг файл зошита.</small></span>
+        <label class="cw-sbtn" for="file-restore">Обрати файл</label><input id="file-restore" type="file" accept="application/json,.json" hidden>
+        <span class="cw-confirm" id="restore-confirm" hidden>Записи з файлу замінять поточні. Продовжити? <button class="cw-sbtn" id="restore-yes" type="button">Так, відновити</button><button class="cw-sbtn" id="restore-no" type="button">Скасувати</button></span>
+        <span class="cw-msgline" id="restore-msg" role="status" style="flex-basis:100%"></span>
+      </div>
+      <div class="cw-mrow danger">
+        <span><b>Очистити зошит</b><small>Видаляє всі нотатки й відповіді. Прогрес уроків залишиться. Перед цим попросимо підтвердити.</small></span>
+        <button class="cw-sbtn red" id="clear-btn" type="button">Очистити</button>
+        <span class="cw-confirm" id="clear-confirm" hidden>Видалити всі записи? Це не можна скасувати. <button class="cw-sbtn fill" id="clear-yes" type="button">Так, видалити</button><button class="cw-sbtn" id="clear-no" type="button">Скасувати</button></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>Продакт з нуля</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
 <script src="assets/course.js?v=21"></script>
 <script src="assets/workbook.js?v=20"></script>
-<script>
-(() => {
-  const esc = WB.esc;
-  const fmt = (iso) => { try { return new Date(iso).toLocaleString("uk-UA", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
-
-  function lessonData(id) {
-    const d = WB.data;
-    const notes = d.notes[id] || "";
-    const fields = Object.entries(d.fields[id] || {}).map(([k, v]) => v).filter((v) => !v.hidden).sort((a, b) => a.order - b.order);
-    const hls = d.highlights[id] || [];
-    return { notes, fields, hls, has: !!(notes || fields.length || hls.length) };
-  }
-
-  function render() {
-    const el = document.getElementById("notebook");
-    let html = "", any = false;
-    COURSE.weeks.forEach((w) => {
-      const items = w.lessons.map((l) => ({ l, d: lessonData(l.id) })).filter((x) => x.d.has);
-      if (!items.length) return;
-      any = true;
-      html += `<section class="nb-week"><div><span class="label">Тиждень ${w.n}</span><h2>${esc(w.title)}</h2></div>`;
-      items.forEach(({ l, d }) => {
-        html += `<article class="nb-lesson"><h3><a href="lessons/${l.id}.html">${l.code} ${esc(l.title)}</a></h3>`;
-        if (d.notes) html += `<div class="nb-block"><span class="label">Нотатки</span><p class="nb-text">${esc(d.notes)}</p></div>`;
-        if (d.hls.length) html += `<div class="nb-block"><span class="label">Виділення</span><ul class="wb-list">${d.hls.map((h) => `<li class="${h.orphan ? "orphan" : ""}"><q>${esc(h.quote)}</q>${h.comment ? `<span>${esc(h.comment)}</span>` : ""}${h.orphan ? "<small>Текст уроку змінився, виділення не знайдено</small>" : ""}</li>`).join("")}</ul></div>`;
-        if (d.fields.length) html += `<div class="nb-block"><span class="label">Відповіді на завдання</span><dl class="nb-fields">${d.fields.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl></div>`;
-        html += `</article>`;
-      });
-      html += `</section>`;
-    });
-    const nx = PMZ.lessons.find((l) => !(JSON.parse(localStorage.getItem("pmz-progress-v1") || "{}").done || {})[l.id]) || PMZ.lessons[0];
-    el.innerHTML = any ? html : `<div class="nb-empty"><b>Поки що тут порожньо</b><span>Тут з'являться твої нотатки, виділення і відповіді на завдання з уроків. Почни курс, і зошит почне наповнюватися.</span><a class="btn" style="align-self:flex-start;justify-self:start;width:auto;margin-top:8px" href="lessons/${nx.id}.html">${nx.id === "01-1" ? "Почати курс" : "Продовжити курс: урок " + nx.code}</a></div>`;
-    document.getElementById("backup").hidden = !any;
-    document.getElementById("reset-zone").hidden = !any;
-    paintStore();
-  }
-
-  function paintStore() {
-    const box = document.getElementById("store-note");
-    const user = window.SZ && SZ.user;
-    box.innerHTML = user
-      ? `<div class="ex"><span class="label">Збережено в акаунті</span><p>Записи автоматично зберігаються в твоєму акаунті і доступні з будь-якого пристрою після входу. За бажанням можна скопіювати їх як текст або завантажити копію у файл.</p></div>`
-      : `<div class="warn"><span class="label">Важливо</span><p>Зараз записи зберігаються тільки в цьому браузері. Увійди через Google, і вони збережуться в акаунті: нічого не загубиться, а продовжити можна з будь-якого пристрою.</p><button class="btn sm" type="button" id="store-in" style="margin-top:12px;align-self:flex-start;justify-self:start;width:auto;display:inline-flex">Увійти і зберегти</button></div>`;
-    const b = document.getElementById("store-in");
-    if (b) b.addEventListener("click", () => window.SZ && SZ.openAuth && SZ.openAuth());
-  }
-
-  function asText() {
-    let out = "Продакт з нуля - мій зошит\n";
-    COURSE.weeks.forEach((w) => {
-      const items = w.lessons.map((l) => ({ l, d: lessonData(l.id) })).filter((x) => x.d.has);
-      if (!items.length) return;
-      out += `\n\n## Тиждень ${w.n}. ${w.title}\n`;
-      items.forEach(({ l, d }) => {
-        out += `\n### ${l.code} ${l.title}\n`;
-        if (d.notes) out += `\nНотатки:\n${d.notes}\n`;
-        if (d.hls.length) out += `\nВиділення:\n` + d.hls.map((h) => `- «${h.quote}»${h.comment ? `\n  ${h.comment}` : ""}`).join("\n") + "\n";
-        if (d.fields.length) out += `\nВідповіді:\n` + d.fields.map((f) => `${f.label}:\n${f.v}`).join("\n\n") + "\n";
-      });
-    });
-    return out;
-  }
-
-  const msg = (t) => { document.getElementById("backup-msg").textContent = t; };
-  document.getElementById("btn-download").addEventListener("click", () => { WB.download(); render(); msg("Файл збережено в папку завантажень."); });
-  document.getElementById("btn-copy").addEventListener("click", () => {
-    const text = asText();
-    navigator.clipboard.writeText(text).then(() => msg("Скопійовано. Можна вставити в Google Doc чи нотатки."), () => msg("Не вдалося скопіювати автоматично. Спробуй інший браузер."));
-  });
-
-  let pending = null;
-  const fileIn = document.getElementById("file-restore");
-  fileIn.addEventListener("change", () => {
-    const f = fileIn.files[0];
-    if (!f) return;
-    const r = new FileReader();
-    r.onload = () => {
-      try { pending = JSON.parse(r.result); if (pending.app !== "produkt-z-nulya") throw 0; document.getElementById("restore-confirm").hidden = false; msg(""); }
-      catch (e) { pending = null; msg("Цей файл не схожий на копію зошита. Обери файл, збережений кнопкою «Зберегти копію у файл»."); }
-      fileIn.value = "";
-    };
-    r.readAsText(f);
-  });
-  document.getElementById("restore-yes").addEventListener("click", () => {
-    try { WB.restore(pending); location.reload(); } catch (e) { msg("Не вдалося відновити: файл пошкоджений."); }
-  });
-  document.getElementById("restore-no").addEventListener("click", () => { pending = null; document.getElementById("restore-confirm").hidden = true; });
-
-  const clearBtn = document.getElementById("clear-btn"), clearBox = document.getElementById("clear-confirm");
-  clearBtn.addEventListener("click", () => { clearBox.hidden = false; clearBtn.hidden = true; });
-  document.getElementById("clear-no").addEventListener("click", () => { clearBox.hidden = true; clearBtn.hidden = false; });
-  document.getElementById("clear-yes").addEventListener("click", () => { WB.clearAll(); clearBox.hidden = true; clearBtn.hidden = false; render(); msg("Зошит очищено."); });
-
-  render();
-  window.addEventListener("load", () => { if (window.SZ && SZ.ready) SZ.ready.then(paintStore); });
-})();
-</script>
+<script src="assets/wrap.js?v=1"></script>
+<script>CW.zoshyt();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=11"></script>
+<script src="/assets/sz/reveal.js?v=1"></script>
+<script src="/assets/sz/app.js?v=12"></script>
 </body>
 </html>

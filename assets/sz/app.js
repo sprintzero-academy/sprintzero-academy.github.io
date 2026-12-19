@@ -353,7 +353,7 @@
       }
     }
     var box = el('<div class="sz-acct"></div>');
-    var tgLink = !siteNav && C.telegramChannel ? '<a class="sz-tg" href="' + esc(C.telegramChannel) + '" target="_blank" rel="noopener" title="Telegram-канал Sprint Zero" aria-label="Telegram-канал Sprint Zero">' + ICON.tg + '<span>Telegram</span></a>' : "";
+    var tgLink = ""; /* Telegram у шапках курсів прибрали: він є в підвалі і на сайті */
     if (SZ.user) {
       var name = (SZ.profile && SZ.profile.full_name) || SZ.user.email || "Акаунт";
       box.innerHTML = tgLink + '<button type="button" class="sz-avatar" aria-haspopup="menu" aria-expanded="false" title="' + esc(name) + '">' + esc(name.trim().charAt(0).toUpperCase()) + "</button>" +

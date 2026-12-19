@@ -93,7 +93,7 @@ def build(lid):
 <script src="/assets/lab/lab.js?v={VER}"></script>
 <script>LAB.initLesson({{ quiz: {quiz} }});</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=11"></script>
+<script src="/assets/sz/app.js?v=12"></script>
 </body>
 </html>
 """
