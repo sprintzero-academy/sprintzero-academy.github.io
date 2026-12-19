@@ -155,8 +155,8 @@ const PMZ = (() => {
     const prev = lessons[idx - 1], next = lessons[idx + 1];
     const pager = document.getElementById("pager");
     pager.innerHTML =
-      (prev ? `<a class="prev" href="${prev.id}.html"><span class="label">← Попередній</span><span>${prev.code} ${prev.title}</span></a>` : "") +
-      (next ? `<a class="next" href="${next.id}.html"><span class="label">Наступний →</span><span>${next.code} ${next.title}</span></a>` : `<a class="next" href="../program.html"><span class="label">Кінець курсу</span><span>До програми</span></a>`);
+      (prev ? `<a class="prev" href="${prev.id}.html"><span class="label">Попередній урок</span><span>${prev.code} ${prev.title}</span></a>` : "") +
+      (next ? `<a class="next" href="${next.id}.html"><span class="label">Наступний урок</span><span>${next.code} ${next.title}</span></a>` : `<a class="next" href="../program.html"><span class="label">Кінець курсу</span><span>До програми</span></a>`);
 
     const links = [...document.querySelectorAll(".toc a")];
     if ("IntersectionObserver" in window && links.length) {

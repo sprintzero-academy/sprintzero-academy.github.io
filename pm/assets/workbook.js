@@ -211,10 +211,10 @@ const WB = (() => {
     document.body.appendChild(toolbar);
     document.addEventListener("selectionchange", () => {
       clearTimeout(toolbar._t);
-      toolbar._t = setTimeout(() => { toolbar.hidden = !currentSelection(); fab.hidden = !toolbar.hidden; }, 120);
+      toolbar._t = setTimeout(() => { toolbar.hidden = !currentSelection(); fab.hidden = !fab.classList.contains("in-bar") && !toolbar.hidden; }, 120);
     });
   }
-  function hideToolbar() { toolbar.hidden = true; fab.hidden = false; }
+  function hideToolbar() { toolbar.hidden = true; if (fab) fab.hidden = false; }
 
   /* ---------- коментар до виділення ---------- */
   let sheet;
@@ -278,7 +278,8 @@ const WB = (() => {
     fab.className = "wb-fab wb-ignore";
     fab.innerHTML = 'Нотатки<span class="wb-count"></span>';
     fab.addEventListener("click", () => (panel.hidden ? openPanel() : closePanel()));
-    document.body.appendChild(fab);
+    const bar = document.querySelector(".ls-bar");
+    if (bar) { fab.classList.add("in-bar"); bar.insertBefore(fab, bar.querySelector("#ls-count")); } else document.body.appendChild(fab);
 
     panel = document.createElement("aside");
     panel.className = "wb-panel wb-ignore";

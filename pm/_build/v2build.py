@@ -8,8 +8,8 @@ import sys, re, json, pathlib
 from bs4 import BeautifulSoup
 
 S = pathlib.Path(__file__).parent
-REPO = pathlib.Path("/home/claude/sprintzero-academy.github.io/pm")
-VER = "21"
+REPO = S.parent
+VER = "23"
 
 def build(lid):
     orig_html = (S / "orig" / f"{lid}.html").read_text()
@@ -85,6 +85,7 @@ Stepper.init();</script>
 </html>
 """
     (REPO / "lessons" / f"{lid}.html").write_text(html)
+    import ln_post; ln_post.process(str(REPO / "lessons" / f"{lid}.html"))  # нове оформлення (грудень 2026)
     print(lid, "screens:", html.count('class="screen"'))
 
 if __name__ == "__main__":

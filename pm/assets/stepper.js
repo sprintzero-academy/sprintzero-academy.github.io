@@ -40,6 +40,7 @@ const Stepper = (() => {
     foot.innerHTML = `<div class="in">
       ${prev ? `<button type="button" class="btn ghost" data-prev>${arrowL}<span>Назад</span></button>` : "<span></span>"}
       <div class="dots" aria-hidden="true">${dots}</div>
+      ${k ? `<div class="where"><span>${steps[k - 1]}, екран ${list.indexOf(cur) + 1} з ${list.length}</span><i aria-hidden="true"><em style="width:${Math.round((list.indexOf(cur) + 1) / list.length * 100)}%"></em></i></div>` : ""}
       ${next ? `<button type="button" class="btn" data-next><span>${nextLabel}</span>${arrow}</button>` : "<span></span>"}
     </div>`;
   }
@@ -102,7 +103,7 @@ const Stepper = (() => {
       nav.className = "era-nav";
       nav.innerHTML = items.map((li, i) => {
         const yr = (li.querySelector(".yr") || {}).textContent || "";
-        const [y, who] = yr.split("·").map((x) => x.trim());
+        const cut = yr.search(/\s*[·,]\s/), y = cut < 0 ? yr.trim() : yr.slice(0, cut).trim(), who = cut < 0 ? "" : yr.slice(cut).replace(/^\s*[·,]\s*/, "").trim();
         const add = li.dataset.add || "";
         return `<button type="button" data-era="${i}"><span class="pt"></span><span class="y">${y || ""}</span><span class="w">${who || ""}</span>${add ? `<span class="a">${add}</span>` : ""}</button>`;
       }).join("");
@@ -133,6 +134,18 @@ const Stepper = (() => {
     steps = (article.dataset.steps || "Розбираємось|На прикладі «Слота»|Пробуємо|Перевіряємо").split("|");
     screens = [...article.querySelectorAll(":scope > section.screen")];
     initPicks(article); initTabs(article); initEras(article);
+    /* шапка уроку: ховається, коли гортаєш вниз, і повертається, коли гортаєш вгору */
+    const top = document.querySelector(".ls-top");
+    if (top) {
+      let lastY = window.scrollY;
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY;
+        top.classList.toggle("scrolled", y > 8);
+        if (y > lastY + 6 && y > 120) top.classList.add("away");
+        else if (y < lastY - 6 || y <= 120) top.classList.remove("away");
+        lastY = y;
+      }, { passive: true });
+    }
 
     document.addEventListener("click", (e) => {
       if (e.target.closest("[data-next]")) return show(idx + 1);

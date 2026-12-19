@@ -1,69 +1,67 @@
-<!doctype html>
-<html lang="uk">
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="uk">
 <head>
-<meta charset="utf-8">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/>
+<link href="/assets/brand/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/brand/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Урок 4.3 · Практика: дерево можливостей</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=25">
-<link rel="stylesheet" href="../assets/v2.css?v=24">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/style.css?v=25" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=4" rel="stylesheet"/>
+<link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
-</head>
-<body class="v2" data-root="../" data-lesson="04-3">
+<script defer="" src="/assets/sz/tables.js?v=2"></script>
+<meta content="#0E0D0B" name="theme-color"/></head>
+<body class="v2 ln" data-lesson="04-3" data-root="../">
 <header class="ls-top"><div class="in">
-  <div class="ls-bar">
-    <div class="l"><a class="ls-close" href="../program.html#week-4" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
-    <span class="ls-title">Урок 4.3: <b>Практика: дерево можливостей</b></span></div>
-    <span class="ls-count" id="ls-count"></span>
-  </div>
-  <div class="ls-steps" id="ls-steps"></div>
+<div class="ls-bar">
+<div class="l"><a aria-label="До програми" class="ls-close" href="../program.html#week-4"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+<span class="ls-title">Урок 4.3</span></div>
+<span class="ls-count" id="ls-count"></span>
+</div>
+<div class="ls-steps" id="ls-steps"></div>
 </div></header>
 <main class="ls-main">
 <article class="lesson-body" data-steps="Контекст|Робимо|Розбір|Перевіряємо">
-<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
-  <div class="start-hero">
-    <div>
-      <span class="eyebrow">Тиждень 4, Від проблеми до гіпотези, Урок 4.3</span>
-      <h1>Практика: дерево можливостей</h1>
-      <p class="lead">Збираєш інсайти, проблеми і гіпотези в один документ, з яким можна йти до Андрія.</p>
-      <div class="chips"><span class="chip">Практика</span><span class="chip">≈ 90 хвилин</span><span class="chip">4 кроки</span></div>
-      <p>Андрій попросив наступного тижня розповісти, на чому команда фокусуватиметься цей квартал. Віктор уже встиг сказати йому, що «головне - інтеграція з Instagram». Олег просить час на технічний борг.</p>
-      <p>Тобі потрібен аргумент, який пов'язує роботу команди з ціллю компанії і з тим, що реально болить клієнтам. Дерево можливостей - саме такий аргумент.</p>
-      <button type="button" class="btn" data-next style="align-self:flex-start">Почати практику <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
-    <aside class="big-note">
-      <span class="label">Що ти зробиш</span>
-      <ol>
-        <li><span>Обереш вимірювану ціль на квартал і три можливості з доказами.</span></li>
-        <li><span>Придумаєш кілька рішень для кожної і обереш два, які перевіриш першими.</span></li>
-        <li><span>Напишеш, як пояснити це Андрію і Віктору.</span></li>
-      </ol>
-    </aside>
-  </div>
-  <span class="label">Як пройде практика</span>
-  <div class="steps-plan">
-    <button type="button" data-jump="1"><i>1</i><b>Контекст</b><span>Що в тебе вже є після трьох тижнів і вводна від Андрія.</span><small>1 екран · 5 хв</small></button>
-    <button type="button" data-jump="2"><i>2</i><b>Робимо</b><span>Ціль, можливості, рішення, тести, пояснення для команди.</span><small>5 екранів · 70 хв</small></button>
-    <button type="button" data-jump="3"><i>3</i><b>Розбір</b><span>Критерії і приклад дерева від автора курсу.</span><small>2 екрани · 10 хв</small></button>
-    <button type="button" data-jump="4"><i>4</i><b>Перевіряємо</b><span>Тест і підсумок четвертого тижня.</span><small>4 питання · 5 хв</small></button>
-  </div>
-  <p class="muted">Результат - четвертий артефакт у портфоліо: <b>дерево можливостей «Слота»</b>.</p>
+<section class="screen" data-name="Старт" data-nofoot="1" data-step="0" id="start">
+<div class="start-hero">
+<div>
+<h1>Практика: дерево можливостей</h1><p class="under">Тиждень 4, урок 4.3. Практика, близько 90 хвилин, 4 кроки</p>
+<p class="lead">Збираєш інсайти, проблеми і гіпотези в один документ, з яким можна йти до Андрія.</p>
+<p>Андрій попросив наступного тижня розповісти, на чому команда фокусуватиметься цей квартал. Віктор уже встиг сказати йому, що «головне - інтеграція з Instagram». Олег просить час на технічний борг.</p>
+<p>Тобі потрібен аргумент, який пов'язує роботу команди з ціллю компанії і з тим, що реально болить клієнтам. Дерево можливостей - саме такий аргумент.</p>
+<button class="btn" data-next="" style="align-self:flex-start" type="button">Почати практику <svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+<aside class="big-note">
+<span class="label">Що ти зробиш</span>
+<ol>
+<li><span>Обереш вимірювану ціль на квартал і три можливості з доказами.</span></li>
+<li><span>Придумаєш кілька рішень для кожної і обереш два, які перевіриш першими.</span></li>
+<li><span>Напишеш, як пояснити це Андрію і Віктору.</span></li>
+</ol>
+</aside>
+</div>
+<span class="label">Як пройде практика</span>
+<div class="steps-plan">
+<button data-jump="1" type="button"><i>1</i><b>Контекст</b><span>Що в тебе вже є після трьох тижнів і вводна від Андрія.</span><small>1 екран · 5 хв</small></button>
+<button data-jump="2" type="button"><i>2</i><b>Робимо</b><span>Ціль, можливості, рішення, тести, пояснення для команди.</span><small>5 екранів · 70 хв</small></button>
+<button data-jump="3" type="button"><i>3</i><b>Розбір</b><span>Критерії і приклад дерева від автора курсу.</span><small>2 екрани · 10 хв</small></button>
+<button data-jump="4" type="button"><i>4</i><b>Перевіряємо</b><span>Тест і підсумок четвертого тижня.</span><small>4 питання · 5 хв</small></button>
+</div>
+<p class="muted">Результат - четвертий артефакт у портфоліо: <b>дерево можливостей «Слота»</b>.</p>
 </section>
-
-<section class="screen" id="data" data-step="1" data-name="Що в тебе є">
-  <div class="head-row">
-    <div><span class="eyebrow">Контекст</span><h2>Що в тебе вже є</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> Дерево будується з того, що ти вже дізнався. Нових здогадок не потрібно.</p></div>
-  </div>
-  <p>Перш ніж будувати дерево, згадай, які матеріали в тебе вже є. Усе це збережено в розділі <a href="../zoshyt.html">Мій зошит</a>.</p>
+<section class="screen" data-name="Що в тебе є" data-step="1" id="data">
+<div class="head-row">
+<div><h2>Що в тебе вже є</h2></div>
+<div class="main-idea"><p><b>Головне.</b> Дерево будується з того, що ти вже дізнався. Нових здогадок не потрібно.</p></div>
+</div>
+<p>Перш ніж будувати дерево, згадай, які матеріали в тебе вже є. Усе це збережено в розділі <a href="../zoshyt.html">Мій зошит</a>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Звідки</th><th>Що там</th></tr></thead>
 <tbody>
@@ -74,59 +72,54 @@
 <tr><td>Урок 4.2</td><td>Гіпотези і способи перевірки</td></tr>
 </tbody>
 </table></div>
-  <div class="chat">
-    <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій · CEO</span><span class="bubble">Цього року нам важливо, щоб салони, які прийшли, залишалися. Без цього нам не залучити інвестиції. Сергій постійно про це питає.</span></div></div>
-  </div>
+<div class="chat">
+<div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Цього року нам важливо, щоб салони, які прийшли, залишалися. Без цього нам не залучити інвестиції. Сергій постійно про це питає.</span></div></div>
+</div>
 </section>
-
-<section class="screen" id="step1" data-step="2" data-name="Ціль">
-  <div class="work">
-    <div>
-      <span class="label" style="color:var(--ink)">Крок 1</span>
-      <h2 style="font-size:26px">Ціль</h2>
-      <p>Ціль - вершина дерева. Хороша ціль:</p>
+<section class="screen" data-name="Ціль" data-step="2" id="step1">
+<div class="work">
+<div>
+<h2 style="font-size:26px">Ціль</h2>
+<p>Ціль - вершина дерева. Хороша ціль:</p>
 <ol class="circled">
 <li><span><b>Вимірювана.</b> Є метрика і цільове значення.</span></li>
 <li><span><b>Пов'язана з бізнесом.</b> Андрій говорить про утримання - ціль має бути про нього.</span></li>
 <li><span><b>У зоні впливу команди.</b> Команда може вплинути на неї продуктом, а не лише продажами чи рекламою.</span></li>
 <li><span><b>Має термін.</b> За квартал, за пів року.</span></li>
 </ol>
-    </div>
-    <div>
-      <div class="answer"><label class="label" for="ost-outcome">Ціль команди на квартал</label><textarea class="wb-field" data-field="ost-outcome" data-label="Дерево: ціль" id="ost-outcome" placeholder="Наприклад: зменшити відтік … з …% до …% до кінця кварталу" rows="2"></textarea></div>
-      <details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
-        <div class="warn"><span class="label">Слабо</span><p>«Покращити утримання клієнтів».</p><p>Немає метрики, цільового значення, сегменту і терміну. Через квартал не зрозуміло, вийшло чи ні.</p></div>
-        <div class="ex"><span class="label">Добре</span><p>«Зменшити частку малих салонів, які йдуть у перші два місяці, з 18% до 12% до кінця кварталу».</p><p>Метрика, базове і цільове значення, сегмент, термін. І саме про утримання, як просить Андрій.</p></div>
-      </div></details>
-    </div>
-  </div>
+</div>
+<div>
+<div class="answer"><label class="label" for="ost-outcome">Ціль команди на квартал</label><textarea class="wb-field" data-field="ost-outcome" data-label="Дерево: ціль" id="ost-outcome" placeholder="Наприклад: зменшити відтік … з …% до …% до кінця кварталу" rows="2"></textarea></div>
+<details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
+<div class="warn"><span class="label">Слабо</span><p>«Покращити утримання клієнтів».</p><p>Немає метрики, цільового значення, сегменту і терміну. Через квартал не зрозуміло, вийшло чи ні.</p></div>
+<div class="ex"><span class="label">Добре</span><p>«Зменшити частку малих салонів, які йдуть у перші два місяці, з 18% до 12% до кінця кварталу».</p><p>Метрика, базове і цільове значення, сегмент, термін. І саме про утримання, як просить Андрій.</p></div>
+</div></details>
+</div>
+</div>
 </section>
-
-<section class="screen" id="step2" data-step="2" data-name="Можливості">
-  <div class="work">
-    <div>
-      <span class="label" style="color:var(--ink)">Крок 2</span>
-      <h2 style="font-size:26px">Можливості</h2>
-      <p>Обери три можливості, тобто проблеми чи потреби клієнтів, розв'язання яких наблизить команду до цілі. Бери лише ті, що спираються на дані: інтерв'ю, скарги, цифри. І пам'ятай: можливість описує біль клієнта, а не функцію.</p>
-      <details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
-        <div class="warn"><span class="label">Слабо</span><p>«Інтеграція з Viber», «Новий дизайн», «Звіти для власників».</p><p>Це рішення. Не видно, яку проблему клієнта кожне розв'язує.</p></div>
-        <div class="ex"><span class="label">Добре</span><p>«Неявки коштують малим салонам грошей і щоденної ручної роботи» (Наталія, Оксана, скарги №2, 5, 10).</p><p>Біль клієнта, за яким видно докази.</p></div>
-        <ul><li>Кожна можливість - проблема клієнта, а не функція.</li><li>Кожну можна пов'язати з інтерв'ю, скаргами або цифрами.</li><li>Розв'язання наближає до цілі з кроку 1.</li></ul>
-      </div></details>
-    </div>
-    <div>
-      <div class="qa">
+<section class="screen" data-name="Можливості" data-step="2" id="step2">
+<div class="work">
+<div>
+<h2 style="font-size:26px">Можливості</h2>
+<p>Обери три можливості, тобто проблеми чи потреби клієнтів, розв'язання яких наблизить команду до цілі. Бери лише ті, що спираються на дані: інтерв'ю, скарги, цифри. І пам'ятай: можливість описує біль клієнта, а не функцію.</p>
+<details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
+<div class="warn"><span class="label">Слабо</span><p>«Інтеграція з Viber», «Новий дизайн», «Звіти для власників».</p><p>Це рішення. Не видно, яку проблему клієнта кожне розв'язує.</p></div>
+<div class="ex"><span class="label">Добре</span><p>«Неявки коштують малим салонам грошей і щоденної ручної роботи» (Наталія, Оксана, скарги №2, 5, 10).</p><p>Біль клієнта, за яким видно докази.</p></div>
+<ul><li>Кожна можливість - проблема клієнта, а не функція.</li><li>Кожну можна пов'язати з інтерв'ю, скаргами або цифрами.</li><li>Розв'язання наближає до цілі з кроку 1.</li></ul>
+</div></details>
+</div>
+<div>
+<div class="qa">
 <div class="answer"><label class="label" for="ost-o1">Можливість 1</label><input class="wb-field" data-field="ost-o1" data-label="Дерево: можливість 1" id="ost-o1" placeholder="Проблема клієнта, а не функція" type="text"/></div>
 <div class="answer"><label class="label" for="ost-o2">Можливість 2</label><input class="wb-field" data-field="ost-o2" data-label="Дерево: можливість 2" id="ost-o2" placeholder="Проблема клієнта, а не функція" type="text"/></div>
 <div class="answer"><label class="label" for="ost-o3">Можливість 3</label><input class="wb-field" data-field="ost-o3" data-label="Дерево: можливість 3" id="ost-o3" placeholder="Проблема клієнта, а не функція" type="text"/></div>
 </div>
-    </div>
-  </div>
+</div>
+</div>
 </section>
-
-<section class="screen" id="step3" data-step="2" data-name="Рішення">
-  <h2>Крок 3. Рішення</h2>
-  <p>Для кожної можливості придумай хоча б два рішення. Не обмежуй себе: на цьому етапі важлива кількість, оцінювати будемо потім. Подумай і про рішення без розробки: зміну процесу, допомогу підтримки, підказку.</p>
+<section class="screen" data-name="Рішення" data-step="2" id="step3">
+<h2>Крок 3. Рішення</h2>
+<p>Для кожної можливості придумай хоча б два рішення. Не обмежуй себе: на цьому етапі важлива кількість, оцінювати будемо потім. Подумай і про рішення без розробки: зміну процесу, допомогу підтримки, підказку.</p>
 <div class="ost-input">
 <div class="panel"><span class="label">Рішення для можливості 1</span>
 <input class="wb-field" data-field="ost-o1-s1" data-label="Можливість 1: рішення 1" placeholder="Рішення 1" type="text"/>
@@ -144,32 +137,30 @@
 <input class="wb-field" data-field="ost-o3-s3" data-label="Можливість 3: рішення 3" placeholder="Рішення 3 (необов'язково)" type="text"/>
 </div>
 </div>
-  <details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
-    <div class="grid-2">
-      <div class="warn"><span class="label">Слабо</span><p>Для неявок: «нагадування у Viber», «нагадування у Telegram».</p><p>По суті одне рішення в двох варіантах. Порівнювати нема чого.</p></div>
-      <div class="ex"><span class="label">Добре</span><p>Для неявок: «нагадування з підтвердженням за добу», «передоплата для тих, хто вже не приходив», «список очікування на звільнений час».</p><p>Три різні підходи: попередити, втримати, заповнити.</p></div>
-    </div>
-    <ul><li>На кожну можливість щонайменше два справді різні рішення.</li><li>Хоча б одне рішення без розробки: процес, допомога підтримки, підказка.</li></ul>
-  </div></details>
-  <h3>Твоє дерево</h3>
+<details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
+<div class="grid-2">
+<div class="warn"><span class="label">Слабо</span><p>Для неявок: «нагадування у Viber», «нагадування у Telegram».</p><p>По суті одне рішення в двох варіантах. Порівнювати нема чого.</p></div>
+<div class="ex"><span class="label">Добре</span><p>Для неявок: «нагадування з підтвердженням за добу», «передоплата для тих, хто вже не приходив», «список очікування на звільнений час».</p><p>Три різні підходи: попередити, втримати, заповнити.</p></div>
+</div>
+<ul><li>На кожну можливість щонайменше два справді різні рішення.</li><li>Хоча б одне рішення без розробки: процес, допомога підтримки, підказка.</li></ul>
+</div></details>
+<h3>Твоє дерево</h3>
 <p>Дерево складається автоматично з того, що ти ввів вище.</p>
 <figure class="figure"><div class="ost" id="ost-preview"></div></figure>
 </section>
-
-<section class="screen" id="step4" data-step="2" data-name="Що перевіряємо першим">
-  <div class="work">
-    <div>
-      <span class="label" style="color:var(--ink)">Крок 4</span>
-      <h2 style="font-size:26px">Що перевіряємо першим</h2>
-      <p>У дереві може бути шість-дев'ять рішень. Усі одночасно не перевірити. Обери два найперспективніші і для кожного визнач найризикованіше припущення і дешевий тест. Згадай способи з уроку 4.2: аналіз даних, інтерв'ю, прототип, «фальшиві двері», консьєрж.</p>
-      <details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
-        <div class="warn"><span class="label">Слабо</span><p>Рішення: шаблони послуг. Припущення: «Ірина встигне». Тест: «зробимо за місяць і подивимося».</p><p>Перевіряється ризик реалізації, а не цінності. Тест - повна розробка, без критерію успіху.</p></div>
-        <div class="ex"><span class="label">Добре</span><p>Рішення: шаблони послуг. Припущення: з готовим шаблоном салон налаштовується за пів години, а не за вихідні. Тест: прототип на 5 нових салонах, тиждень; успіх - налаштування менше ніж за 30 хвилин.</p></div>
-        <ul><li>Обране припущення «вбиває» рішення, якщо воно хибне.</li><li>Тест триває дні або тижні.</li><li>Критерій успіху - цифра, записана заздалегідь.</li></ul>
-      </div></details>
-    </div>
-    <div>
-      <div class="qa">
+<section class="screen" data-name="Що перевіряємо першим" data-step="2" id="step4">
+<div class="work">
+<div>
+<h2 style="font-size:26px">Що перевіряємо першим</h2>
+<p>У дереві може бути шість-дев'ять рішень. Усі одночасно не перевірити. Обери два найперспективніші і для кожного визнач найризикованіше припущення і дешевий тест. Згадай способи з уроку 4.2: аналіз даних, інтерв'ю, прототип, «фальшиві двері», консьєрж.</p>
+<details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
+<div class="warn"><span class="label">Слабо</span><p>Рішення: шаблони послуг. Припущення: «Ірина встигне». Тест: «зробимо за місяць і подивимося».</p><p>Перевіряється ризик реалізації, а не цінності. Тест - повна розробка, без критерію успіху.</p></div>
+<div class="ex"><span class="label">Добре</span><p>Рішення: шаблони послуг. Припущення: з готовим шаблоном салон налаштовується за пів години, а не за вихідні. Тест: прототип на 5 нових салонах, тиждень; успіх - налаштування менше ніж за 30 хвилин.</p></div>
+<ul><li>Обране припущення «вбиває» рішення, якщо воно хибне.</li><li>Тест триває дні або тижні.</li><li>Критерій успіху - цифра, записана заздалегідь.</li></ul>
+</div></details>
+</div>
+<div>
+<div class="qa">
 <div class="situation"><span class="label">Перше рішення для перевірки</span>
 <input class="wb-field" data-field="t1-sol" data-label="Тест 1: рішення" placeholder="Яке рішення" type="text"/>
 <textarea class="wb-field" data-field="t1-assume" data-label="Тест 1: найризикованіше припущення" placeholder="Найризикованіше припущення" rows="2"></textarea>
@@ -181,32 +172,29 @@
 <textarea class="wb-field" data-field="t2-test" data-label="Тест 2: як перевіряємо і що буде успіхом" placeholder="Як перевіряємо, скільки часу, що буде успіхом" rows="2"></textarea>
 </div>
 </div>
-    </div>
-  </div>
+</div>
+</div>
 </section>
-
-<section class="screen" id="step5" data-step="2" data-name="Пояснення для команди">
-  <div class="work">
-    <div>
-      <span class="label" style="color:var(--ink)">Крок 5</span>
-      <h2 style="font-size:26px">Як ти поясниш це Андрію і Віктору</h2>
-      <p>Найсильніше дерево нічого не варте, якщо команда і керівник його не прийняли. Напиши коротке пояснення для Андрія: чому саме ця ціль, чому саме ці можливості і з чого почнемо. І окремо - що ти скажеш Віктору про інтеграцію з Instagram. Згадай урок 1.2: Віктор має великий вплив, і просто відмовити йому - погана ідея.</p>
-      <details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
-        <div class="warn"><span class="label">Слабо</span><p><b>Для Віктора:</b> «Інтеграцію з Instagram цього кварталу не робимо, бо вона не в пріоритеті».</p><p>Відмова без пояснення і без альтернативи. Віктор піде до Андрія напряму.</p></div>
-        <div class="ex"><span class="label">Добре</span><p><b>Для Віктора:</b> «Інтерв'ю показали, що майстрам допомагає посилання в Instagram, і це можна перевірити без великої розробки. Давай разом з Оленою протестуємо підказку для нових майстрів. Повну інтеграцію обговоримо, коли будуть результати».</p></div>
-        <ul><li>Для Андрія: ціль, чому вона, головні можливості, з чого почнемо і коли будуть перші результати.</li><li>Для Віктора: його запит не ігноровано, а вписано в дерево.</li></ul>
-      </div></details>
-    </div>
-    <div>
-      <div class="answer"><label class="label" for="pitch-a">Для Андрія: 4-5 речень</label><textarea class="wb-field" data-field="pitch-andrii" data-label="Пояснення для Андрія" id="pitch-a" placeholder="Ціль, чому вона, головні можливості, з чого починаємо і коли будуть перші результати" rows="5"></textarea></div>
+<section class="screen" data-name="Пояснення для команди" data-step="2" id="step5">
+<div class="work">
+<div>
+<h2 style="font-size:26px">Як ти поясниш це Андрію і Віктору</h2>
+<p>Найсильніше дерево нічого не варте, якщо команда і керівник його не прийняли. Напиши коротке пояснення для Андрія: чому саме ця ціль, чому саме ці можливості і з чого почнемо. І окремо - що ти скажеш Віктору про інтеграцію з Instagram. Згадай урок 1.2: Віктор має великий вплив, і просто відмовити йому - погана ідея.</p>
+<details class="more"><summary>Самоперевірка: як виглядає слабка і сильна відповідь</summary><div>
+<div class="warn"><span class="label">Слабо</span><p><b>Для Віктора:</b> «Інтеграцію з Instagram цього кварталу не робимо, бо вона не в пріоритеті».</p><p>Відмова без пояснення і без альтернативи. Віктор піде до Андрія напряму.</p></div>
+<div class="ex"><span class="label">Добре</span><p><b>Для Віктора:</b> «Інтерв'ю показали, що майстрам допомагає посилання в Instagram, і це можна перевірити без великої розробки. Давай разом з Оленою протестуємо підказку для нових майстрів. Повну інтеграцію обговоримо, коли будуть результати».</p></div>
+<ul><li>Для Андрія: ціль, чому вона, головні можливості, з чого почнемо і коли будуть перші результати.</li><li>Для Віктора: його запит не ігноровано, а вписано в дерево.</li></ul>
+</div></details>
+</div>
+<div>
+<div class="answer"><label class="label" for="pitch-a">Для Андрія: 4-5 речень</label><textarea class="wb-field" data-field="pitch-andrii" data-label="Пояснення для Андрія" id="pitch-a" placeholder="Ціль, чому вона, головні можливості, з чого починаємо і коли будуть перші результати" rows="5"></textarea></div>
 <div class="answer"><label class="label" for="pitch-v">Для Віктора: 2-3 речення</label><textarea class="wb-field" data-field="pitch-viktor" data-label="Пояснення для Віктора" id="pitch-v" placeholder="Як його запит пов'язаний з деревом і що ти пропонуєш" rows="3"></textarea></div>
-    </div>
-  </div>
+</div>
+</div>
 </section>
-
-<section class="screen" id="criteria" data-step="3" data-name="Критерії">
-  <h2>Як зрозуміти, що зроблено добре</h2>
-  <div class="summary">
+<section class="screen" data-name="Критерії" data-step="3" id="criteria">
+<h2>Як зрозуміти, що зроблено добре</h2>
+<div class="summary">
 <span class="label">Перевір себе</span>
 <ol class="circled">
 <li><span>Ціль вимірювана, має термін і пов'язана з тим, що важливо Андрію.</span></li>
@@ -217,10 +205,9 @@
 </ol>
 </div>
 </section>
-
-<section class="screen" id="review" data-step="3" data-name="Розбір">
-  <h2>Розбір</h2>
-  <details class="review">
+<section class="screen" data-name="Розбір" data-step="3" id="review">
+<h2>Розбір</h2>
+<details class="review">
 <summary>Відкрити приклад дерева</summary>
 <div class="review-body">
 <p><b>Ціль:</b> зменшити частку малих салонів, які йдуть у перші два місяці, з 18% до 12% до кінця кварталу. Чому малі салони: найбільший сегмент серед вигідних, платять 790 грн, біль зрозумілий і підтверджений інтерв'ю.</p>
@@ -233,39 +220,37 @@
 </div>
 </details>
 </section>
-
-<section class="screen" id="check" data-step="4" data-name="Тест">
-  <h2>Самоперевірка</h2>
-  <p>Короткий тест на чотири питання. Після кожної відповіді побачиш пояснення.</p>
+<section class="screen" data-name="Тест" data-step="4" id="check">
+<h2>Самоперевірка</h2>
+<p>Короткий тест на чотири питання. Після кожної відповіді побачиш пояснення.</p>
 <div class="quiz" id="quiz"></div>
 </section>
-
-<section class="screen" id="finish" data-step="4" data-name="Підсумок" data-nofoot="1">
-  <div class="split">
-    <div>
-      <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Тиждень 4 · фініш</span><h2 style="font-size:32px">Четвертий артефакт готовий</h2></div></div>
-      <p>Четвертий тиждень пройдено. У дереві можливостей є ціль, але як зрозуміти, чи ми до неї рухаємося? Як вимірювати, що продукт стає кращим? Наступного тижня - метрики: головна метрика продукту, дерево метрик і воронки.</p>
-      <span class="label">Перевір себе</span>
-      <ul class="checklist">
+<section class="screen" data-name="Підсумок" data-nofoot="1" data-step="4" id="finish">
+<div class="split">
+<div>
+<div class="finish-head"><span class="ok"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="26"><path d="M5 12l5 5 9-10"></path></svg></span><div><h2 style="font-size:32px">Четвертий артефакт готовий</h2><p class="under">Тиждень 4 пройдено</p></div></div>
+<p>Четвертий тиждень пройдено. У дереві можливостей є ціль, але як зрозуміти, чи ми до неї рухаємося? Як вимірювати, що продукт стає кращим? Наступного тижня - метрики: головна метрика продукту, дерево метрик і воронки.</p>
+<span class="label">Перевір себе</span>
+<ul class="checklist">
 <li><label><input id="c1" type="checkbox"/><span>Сформулював ціль і три можливості</span></label></li>
 <li><label><input id="c2" type="checkbox"/><span>Для кожної можливості є кілька рішень</span></label></li>
 <li><label><input id="c3" type="checkbox"/><span>Визначив, що перевіряємо першим, і написав пояснення для Андрія і Віктора</span></label></li>
 </ul>
-      <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-    </div>
-    <div>
-      <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»: там твоє дерево можливостей</a>
-      <div class="pager" id="pager"></div>
-      <button type="button" class="btn ghost sm" data-prev style="align-self:flex-start">Назад до тесту</button>
-    </div>
-  </div>
+<button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
+</div>
+<div>
+<a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»: там твоє дерево можливостей</a>
+<div class="pager" id="pager"></div>
+<button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
+</div>
+</div>
 </section>
 </article>
 </main>
-<nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
-<script src="../assets/course.js?v=21"></script>
-<script src="../assets/quiz.js?v=20"></script>
-<script src="../assets/workbook.js?v=20"></script>
+<nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
+<script src="../assets/course.js?v=22"></script>
+<script src="../assets/quiz.js?v=23"></script>
+<script src="../assets/workbook.js?v=22"></script>
 <script src="../assets/stepper.js?v=23"></script>
 <script>PMZ.initLesson();WB.initLesson();(function(){var box=document.getElementById("ost-preview");if(!box)return;var esc=WB.esc;function g(id){var el=document.querySelector('[data-field="'+id+'"]');return el?el.value.trim():"";}
 function render(){var out=g("ost-outcome");var h='<div class="ost-node ost-outcome"><span class="label">Ціль, outcome</span><b>'+(out?esc(out):"Тут буде твоя ціль")+'</b></div><div class="ost-level">';
