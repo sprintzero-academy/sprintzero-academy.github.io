@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=4" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=7" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -133,8 +133,8 @@
 <li><span><b>Наскрізна конверсія</b> - скільки людей з першого кроку дійшли до цього. Показує загальну ефективність.</span></li>
 </ol>
 <div class="formula">Конверсія = <span>кількість на кроці</span> ÷ <span>кількість на попередньому кроці</span> × 100%</div>
-<div class="split">
-<div>
+<div class="flow">
+
 <span class="label">Воронка «Слота» за квартал</span>
 <div aria-label="Воронка: 10 000 відвідувачів сайту, 600 реєстрацій, 360 налаштували розклад, 216 отримали перший онлайн-запис, 150 оплатили" class="funnel" role="img">
 <div class="fn-row"><span class="fn-name">Відвідали сайт</span><span class="fn-bar" style="--w:100%"></span><span class="fn-num">10 000</span><span class="fn-conv">-</span></div>
@@ -143,8 +143,8 @@
 <div class="fn-row"><span class="fn-name">Перший онлайн-запис</span><span class="fn-bar" style="--w:2.16%"></span><span class="fn-num">216</span><span class="fn-conv">60%</span></div>
 <div class="fn-row"><span class="fn-name">Оплатили</span><span class="fn-bar" style="--w:1.5%"></span><span class="fn-num">150</span><span class="fn-conv">69%</span></div>
 </div>
-</div>
-<div>
+
+
 <span class="label">Звідки ці відсотки: крок за кроком</span>
 <ol class="circled filled">
 <li><span>Сайт → пробний: 600 ÷ 10 000 = 0,06, тобто <b>6%</b>.</span></li>
@@ -153,7 +153,7 @@
 <li><span>Перший запис → оплата: 150 ÷ 216 ≈ 0,69, тобто <b>69%</b>.</span></li>
 </ol>
 <div class="ex"><span class="label">Наскрізна конверсія</span><p>Ділимо на перший крок, а не на попередній. Від відвідувача до оплати: 150 ÷ 10 000 = 1,5%. Від пробного періоду до оплати: 150 ÷ 600 = 25%.</p></div>
-</div>
+
 </div>
 <div class="self-check pick" data-nope="Не зовсім." data-yes="Так." id="pick-52-conv">
 <span class="label">Перевір себе</span>
@@ -192,8 +192,8 @@
 <section class="screen" data-name="Більше реклами?" data-step="2" id="scene">
 <h2>«Давайте подвоїмо рекламу»</h2>
 <p>Кінець кварталу. Нових оплат менше, ніж планували, і Андрій хоче швидкого рішення.</p>
-<div class="split" style="grid-template-columns:minmax(0,1fr) 280px">
-<div>
+<div class="flow">
+
 <div class="chat">
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">150 оплат за квартал - мало. Пропоную подвоїти бюджет на рекламу. Більше відвідувачів - більше оплат.</span></div></div>
 <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор, продажі</span><span class="bubble">Підтримую. Мені потрібні нові контакти, без них план не виконати.</span></div></div>
@@ -201,8 +201,8 @@
 <div class="msg"><span class="ava p-marta">М</span><div><span class="who">Марта, дизайнерка</span><span class="bubble">Екран налаштування розкладу я б переробила за тиждень. Він справді заплутаний.</span></div></div>
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Що скажеш? Куди вкладаємо наступний квартал?</span></div></div>
 </div>
-</div>
-<div>
+
+
 <span class="label">Воронка під рукою</span>
 <div class="panel" style="display:flex;flex-direction:column;gap:6px">
 <span>Сайт → пробний: 6%</span>
@@ -210,7 +210,7 @@
 <span>Розклад → перший запис: 60%</span>
 <span>Перший запис → оплата: 69%</span>
 </div>
-</div>
+
 </div>
 <div class="pick" data-nope="Зрозуміло, чому хочеться, але є краще." data-yes="Влучно." id="pick-52-scene">
 <span class="label" style="color:var(--link)">Твій хід: що запропонуєш?</span>
@@ -292,8 +292,8 @@
 <div class="quiz" id="quiz"></div>
 </section>
 <section class="screen" data-name="Підсумок" data-nofoot="1" data-step="4" id="finish">
-<div class="split">
-<div>
+<div class="flow">
+
 <div class="finish-head"><span class="ok"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="26"><path d="M5 12l5 5 9-10"></path></svg></span><div><h2 style="font-size:32px">Ти бачиш, де губляться люди</h2><p class="under">Урок 5.2 пройдено</p></div></div>
 <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
 <li><span>AARRR - погляд на весь шлях клієнта, а не лише на залучення.</span></li>
@@ -306,8 +306,8 @@
 <li><label><input id="c3" type="checkbox"/><span>Розумію, що таке активація</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-</div>
-<div>
+
+
 <span class="label">Що почитати далі, за бажанням</span>
 <p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
 <ul class="reading">
@@ -317,7 +317,7 @@
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+
 </div>
 </section>
 </article>

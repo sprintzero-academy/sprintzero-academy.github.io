@@ -289,7 +289,6 @@ html:root body.v2.ln {
 /* на стрічці епох рік і компанія - під назвою етапу */
 .ln .eras .timeline li > b { order: -2; }
 .ln .eras .timeline li > .yr { order: -1; margin-top: -6px; }
-.ln .eras .timeline li > .today { order: -3; }
 /* правки після перевірки */
 .ln .qz-q { background: transparent; border: 0; padding: 0; }
 .ln .quiz > .qz-q .label, .ln .qz-q legend .label { display: none; }
@@ -312,3 +311,29 @@ html:root body.v2.ln {
   .ln .eras .timeline li > .today { grid-column: 1; grid-row: auto; order: 5; }
   .ln .era-nav .a, .ln .era-nav .w { display: none; }
 }
+
+/* ── одна колонка: блок під блоком; праворуч лише схеми ── */
+.ln .flow { display: flex; flex-direction: column; gap: 28px; }
+.ln .split.with-fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.ln .split.with-fig > .txt { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.ln .split.with-fig > .fig { display: flex; flex-direction: column; gap: 14px; align-items: center; position: sticky; top: 90px; min-width: 0; }
+.ln .split.with-fig > .fig > figure, .ln .split.with-fig > .fig > .figure { width: 100%; margin: 0; }
+.ln .start-hero { display: flex !important; flex-direction: column; gap: 40px; }
+.ln .grid-2 { grid-template-columns: 1fr !important; }
+.ln .work > div:first-child { grid-template-columns: 1fr !important; }
+.ln .work > div:first-child > .panel, .ln .work > div:first-child > .summary { grid-column: 1 !important; }
+.ln .eras .timeline li { display: flex !important; flex-direction: column; gap: 18px; }
+.ln .eras .timeline li > .today { position: static; grid-row: auto; }
+.ln .days { display: flex !important; flex-direction: column; gap: 0; }
+.ln .days > div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; background: transparent; border: 0; border-top: 1px solid #24231F; border-radius: 0; padding: 14px 0; font-size: 16px; }
+.ln .days > div:last-child { border-bottom: 1px solid #24231F; }
+.ln .days b { font: 600 16px Unbounded, sans-serif; color: #FFD43B; }
+.ln .head-row > .main-idea { width: 100%; }
+@media (max-width: 900px) { .ln .split.with-fig { grid-template-columns: 1fr; } .ln .split.with-fig > .fig { position: static; } }
+.ln [hidden] { display: none !important; }
+.ln .eras .timeline li[hidden], .ln .grid-2[hidden], .ln .days[hidden], .ln .start-hero[hidden] { display: none !important; }
+.ln .grid-6 { display: flex !important; flex-direction: column; gap: 0; }
+.ln .grid-6 > * { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid #24231F; background: transparent !important; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; }
+.ln .grid-6 > *:last-child { border-bottom: 1px solid #24231F !important; }
+.ln .grid-6 > * > b:first-child, .ln .grid-6 > * > .label:first-child { color: #FFD43B !important; font: 600 15px Manrope, sans-serif !important; }
+@media (max-width: 640px) { .ln .grid-6 > * { grid-template-columns: 1fr; gap: 4px; } }

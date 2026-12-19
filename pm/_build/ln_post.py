@@ -12,7 +12,7 @@ import re, sys, glob, pathlib
 from bs4 import BeautifulSoup
 
 PM = pathlib.Path(__file__).resolve().parent.parent
-LESSON_CSS = "lesson.css?v=4"
+LESSON_CSS = "lesson.css?v=7"
 
 
 def under_text(raw, soup, h, code, week):
@@ -102,6 +102,34 @@ def process(path):
     # роки на стрічці епох: без крапки-розділювача
     for y in soup.select(".timeline .yr"):
         y.string = y.get_text().replace(" · ", ", ")
+    # усе однією колонкою; праворуч лише схеми і малюнки
+    FIG = {"venn", "cycle", "figure", "rings"}
+    isfig = lambda e: getattr(e, "name", None) and (e.name in ("figure", "img") or bool(set(e.get("class") or []) & FIG))
+    for sp in soup.select(".split"):
+        if "with-fig" in sp.get("class", []):
+            continue
+        txt, figs = [], []
+        for col in sp.find_all(recursive=False):
+            items = col.find_all(recursive=False) if col.name == "div" and not isfig(col) else [col]
+            prev_fig = False
+            for e in items:
+                if isfig(e) or (prev_fig and e.name == "p" and "muted" in (e.get("class") or [])):
+                    figs.append(e); prev_fig = True
+                else:
+                    txt.append(e); prev_fig = False
+        if not figs:
+            sp["class"] = ["flow"]
+            if sp.get("style"): del sp["style"]
+            for col in sp.find_all(recursive=False):
+                if col.name == "div" and not col.get("class"):
+                    col.unwrap()
+            continue
+        new = soup.new_tag("div", attrs={"class": "split with-fig"})
+        a = soup.new_tag("div", attrs={"class": "txt"}); b = soup.new_tag("div", attrs={"class": "fig"})
+        for e in txt: a.append(e.extract())
+        for e in figs: b.append(e.extract())
+        new.append(a); new.append(b)
+        sp.replace_with(new)
     # «Андрій · CEO» -> «Андрій, CEO»
     for w in soup.select(".who"):
         if "·" in w.get_text():

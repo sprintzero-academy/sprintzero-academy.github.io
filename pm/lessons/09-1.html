@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=4" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=7" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -84,8 +84,8 @@
 <div class="summary"><p><b>Головне:</b> PRD пишеться не для того, щоб його затвердили, а для того, щоб його обговорили. Найкращий PRD - той, який техлід і дизайнерка прочитали на ранньому етапі і внесли свої зміни. Згадай урок 1.2: тертя виникають, коли людей залучають запізно.</p></div>
 </div>
 <p>Колись документи вимог займали десятки сторінок і писалися місяцями. Розробка йшла «водоспадом», і поки документ був готовий, ринок уже змінювався. Сьогодні PRD зазвичай коротший: одна-три сторінки. Його мета - не описати кожну кнопку, а дати команді спільне розуміння: яку проблему розв'язуємо, для кого, як зрозуміємо успіх і що точно не робимо.</p>
-<div class="split">
-<div><h3>Структура</h3>
+<div class="flow">
+<h3>Структура</h3>
 <ol class="circled filled">
 <li><span><b>Проблема і контекст.</b> Чия проблема, чому важлива зараз, які докази. Посилання на дослідження.</span></li>
 <li><span><b>Ціль і метрики.</b> Що має змінитися і як це виміряємо. Контрметрики.</span></li>
@@ -95,8 +95,8 @@
 <li><span><b>Дизайн і технічні нотатки.</b> Посилання на макети, обмеження, рішення розробки.</span></li>
 <li><span><b>Ризики і відкриті питання.</b> Що може піти не так і на що ще немає відповіді.</span></li>
 <li><span><b>Запуск.</b> Як і для кого вмикаємо, хто з команди має знати: підтримка, продажі, маркетинг.</span></li>
-</ol></div>
-<div>
+</ol>
+
 <div class="ex"><span class="label">Навіщо це «Слоту»</span><p>Ірина тричі переписувала функцію розкладу за квартал. Щоразу з'ясовувалося щось нове: «а якщо майстер на лікарняному?», «а адміністратор теж має бачити?». Пів сторінки з розділами «Користувачі і сценарії» та «Ризики і питання» зекономили б їй тижні.</p></div>
 <div class="self-check pick" data-nope="Не зовсім." data-yes="Так." id="pick-prd-scope">
 <span class="label">Перевір себе</span>
@@ -108,7 +108,7 @@
 </div>
 <div class="pick-out" hidden=""></div>
 </div>
-</div>
+
 </div>
 </section>
 <section class="screen" data-name="User stories" data-step="1" id="stories">
@@ -181,8 +181,8 @@
 <div><h2>Нестандартні сценарії</h2></div>
 <div class="main-idea"><p><b>Головне.</b> Найбільше помилок ховається навколо основного сценарію. Продакт не мусить знайти все сам, але мусить спитати.</p></div>
 </div>
-<div class="split">
-<div><p>Найбільше помилок ховається не в основному сценарії, а навколо нього. Корисний чек-лист питань:</p>
+<div class="flow">
+<p>Найбільше помилок ховається не в основному сценарії, а навколо нього. Корисний чек-лист питань:</p>
 <ol class="circled">
 <li><span>Що, якщо поле порожнє або дані неправильні?</span></li>
 <li><span>Що, якщо дія відбувається двічі або одночасно двома людьми?</span></li>
@@ -191,8 +191,8 @@
 <li><span>Що відбувається з уже існуючими даними після запуску?</span></li>
 <li><span>Хто ще бачить зміну: власник, адміністратор, майстер, клієнт?</span></li>
 </ol>
-<p>Продакт не мусить сам знайти всі нестандартні сценарії. Розробники і дизайнерка знайдуть більше. Але продакт має поставити питання і зафіксувати рішення.</p></div>
-<div>
+<p>Продакт не мусить сам знайти всі нестандартні сценарії. Розробники і дизайнерка знайдуть більше. Але продакт має поставити питання і зафіксувати рішення.</p>
+
 <div class="ex"><span class="label">У «Слоті»: що спливло на обговоренні нагадувань</span><p>Марта: «А якщо клієнт записався за дві години до візиту? Нагадування за добу вже не встигне». Ірина: «А якщо салон переніс запис після того, як нагадування пішло?» Обидва питання стали окремими критеріями приймання.</p></div>
 <div class="self-check pick" data-nope="Не зовсім." data-yes="Так." id="pick-edge">
 <span class="label">Перевір себе</span>
@@ -204,7 +204,7 @@
 </div>
 <div class="pick-out" hidden=""></div>
 </div>
-</div>
+
 </div>
 </section>
 <section class="screen" data-name="Обговорення PRD" data-step="2" id="scene">
@@ -330,8 +330,8 @@
 <div class="quiz" id="quiz"></div>
 </section>
 <section class="screen" data-name="Підсумок" data-nofoot="1" data-step="4" id="finish">
-<div class="split">
-<div>
+<div class="flow">
+
 <div class="finish-head"><span class="ok"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="26"><path d="M5 12l5 5 9-10"></path></svg></span><div><h2 style="font-size:32px">Ти вмієш ставити задачі</h2><p class="under">Урок 9.1 пройдено</p></div></div>
 <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
 <li><span>PRD починається з проблеми і цілі. Найкорисніший розділ - «Поза обсягом».</span></li>
@@ -344,8 +344,8 @@
 <li><label><input id="c3" type="checkbox"/><span>Знайшов нестандартні сценарії</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-</div>
-<div>
+
+
 <span class="label">Що почитати далі, за бажанням</span>
 <p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
 <ul class="reading">
@@ -355,7 +355,7 @@
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+
 </div>
 </section>
 </article>

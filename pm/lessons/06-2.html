@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=4" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=7" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -84,8 +84,8 @@
 </div>
 <p>Уяви, що ти наповнюєш відро водою, а в ньому дірка. Вода - це нові клієнти, дірка - відтік. Поки дірка маленька, відро наповнюється. Якщо дірка велика, можна лити все більше води, а рівень не піднімається: усе витікає.</p>
 <p>Так виглядає продукт з поганим утриманням. Компанія витрачає все більше на рекламу, нових клієнтів багато, а загальна кількість майже не росте. Подивися на прості розрахунки. Припустимо, щомісяця приходить 100 нових клієнтів:</p>
-<div class="split">
-<div><div class="table-wrap"><table>
+<div class="flow">
+<div class="table-wrap"><table>
 <thead><tr><th>Відтік на місяць</th><th>Скільки клієнтів буде максимум</th></tr></thead>
 <tbody>
 <tr><td>20%</td><td>500: на цьому рівні скільки приходить, стільки й іде</td></tr>
@@ -93,8 +93,8 @@
 <tr><td>5%</td><td>2 000</td></tr>
 <tr><td>2%</td><td>5 000</td></tr>
 </tbody>
-</table></div></div>
-<div>
+</table></div>
+
 <span class="label">Звідки береться стеля: крок за кроком</span>
 <ol class="circled filled">
 <li><span>Щомісяця приходить 100 нових клієнтів, а йде 20% від тих, хто є.</span></li>
@@ -102,7 +102,7 @@
 <li><span>Коли клієнтів 500, іде 20% × 500 = 100. Стільки ж, скільки приходить. Зростання зупинилося.</span></li>
 </ol>
 <p>Тому стеля = нові за місяць ÷ відтік = 100 ÷ 0,2 = 500.</p>
-</div>
+
 </div>
 <details class="more fact-more"><summary>Цікаво знати</summary><div><p>Фредерік Райхельд з консалтингової компанії Bain ще в 1990-х показав, що навіть невелике покращення утримання клієнтів може дуже сильно збільшити прибуток компанії. Причина проста: старі клієнти вже не потребують витрат на залучення, частіше купують більше і приводять друзів.</p></div></details>
 <div class="self-check pick" data-nope="Не зовсім." data-yes="Так." id="pick-62-bucket">
@@ -133,8 +133,8 @@
 <div class="main-idea"><p><b>Головне.</b> Рядок - клієнти, які прийшли в один місяць. Стовпець - скільки місяців минуло. У клітинці - яка частка ще з нами.</p></div>
 </div>
 <p>Ідея проста: замість того щоб дивитися на всіх клієнтів разом, ділимо їх на групи за місяцем, коли вони прийшли. Ці групи називаються когортами. Потім для кожної когорти дивимося, яка частка залишилась через місяць, два, три.</p>
-<div class="split">
-<div>
+<div class="flow">
+
 <div class="table-wrap"><table class="mini-cohort">
 <thead><tr><th>Когорта</th><th>Міс. 0</th><th>Міс. 1</th><th>Міс. 2</th><th>Міс. 3</th></tr></thead>
 <tbody>
@@ -144,15 +144,15 @@
 </tbody>
 </table></div>
 <div class="ex"><span class="label">Як читати одну клітинку</span><p>Рядок «Січень», стовпець «Міс. 2», значення 70%. Це означає: з усіх, хто прийшов у січні, через два місяці продуктом ще користуються 70%.</p></div>
-</div>
-<div>
+
+
 <ol class="circled">
 <li><span><b>Кожен рядок</b> - одна когорта: клієнти, які прийшли в певний місяць.</span></li>
 <li><span><b>Кожен стовпець</b> - скільки місяців минуло з моменту, коли когорта прийшла. «Місяць 0» - момент приходу, там завжди 100%.</span></li>
 <li><span><b>У клітинці</b> - яка частка когорти ще користується продуктом.</span></li>
 <li><span><b>Таблиця має форму сходинок</b>, бо молодші когорти ще не прожили стільки місяців. Березнева когорта поки має лише один місяць історії.</span></li>
 </ol>
-</div>
+
 </div>
 </section>
 <section class="screen" data-name="Три напрямки читання" data-step="1" id="read">
@@ -182,8 +182,10 @@
 <div><h2>Крива утримання і product-market fit</h2></div>
 <div class="main-idea"><p><b>Головне.</b> Якщо після початкового падіння крива вирівнюється, частина людей знайшла в продукті постійну користь.</p></div>
 </div>
-<div class="split">
-<div><figure class="figure">
+<div class="split with-fig"><div class="txt"><ol class="circled">
+<li><span><b>Крива падає до нуля.</b> Рано чи пізно йдуть усі. Продукт не став для людей необхідним. Навіть якщо спочатку він зацікавив, з часом він не приносить достатньо користі. Це ознака того, що product-market fit ще немає.</span></li>
+<li><span><b>Крива виходить на плато.</b> Після початкового падіння частина людей залишається і продовжує користуватися продуктом місяцями. Для них продукт став необхідним. Це одна з найнадійніших ознак product-market fit.</span></li>
+</ol></div><div class="fig"><figure class="figure">
 <svg aria-label="Дві криві утримання: одна падає до нуля, друга виходить на плато" class="curves-demo" role="img" viewbox="0 0 560 240">
 <line class="grid" x1="44" x2="546" y1="14" y2="14"></line><line class="grid" x1="44" x2="546" y1="62" y2="62"></line><line class="grid" x1="44" x2="546" y1="110" y2="110"></line><line class="grid" x1="44" x2="546" y1="158" y2="158"></line><line class="grid" x1="44" x2="546" y1="206" y2="206"></line>
 <text class="tick" text-anchor="end" x="36" y="18">100%</text><text class="tick" text-anchor="end" x="36" y="114">50%</text><text class="tick" text-anchor="end" x="36" y="210">0%</text>
@@ -194,12 +196,7 @@
 <text class="tick" text-anchor="end" x="546" y="232">час →</text>
 </svg>
 <figcaption>Дві типові форми кривої. Обидві спочатку падають однаково, але потім розходяться.</figcaption>
-</figure></div>
-<div><ol class="circled">
-<li><span><b>Крива падає до нуля.</b> Рано чи пізно йдуть усі. Продукт не став для людей необхідним. Навіть якщо спочатку він зацікавив, з часом він не приносить достатньо користі. Це ознака того, що product-market fit ще немає.</span></li>
-<li><span><b>Крива виходить на плато.</b> Після початкового падіння частина людей залишається і продовжує користуватися продуктом місяцями. Для них продукт став необхідним. Це одна з найнадійніших ознак product-market fit.</span></li>
-</ol></div>
-</div>
+</figure></div></div>
 <p>Важливий нюанс: плато може бути на різній висоті. Для продуктів для бізнесу хорошим вважається високе плато, бо бізнес не змінює робочі інструменти щомісяця. Для розважальних застосунків плато на рівні 20-30% може бути цілком нормальним. Порівнювати варто з продуктами схожого типу і зі своїми ж минулими когортами.</p>
 <details class="more"><summary>Детальніше: як крива пов'язана з LTV</summary><div>
 <p>Площа під кривою утримання - це середній час життя клієнта. Тому точний LTV рахують саме з когорт: додають маржу за кожен місяць з урахуванням того, яка частка клієнтів у цьому місяці ще залишилася.</p>
@@ -209,22 +206,22 @@
 <section class="screen" data-name="«Ми ж ростемо!»" data-step="2" id="scene">
 <h2>«Ми ж ростемо!»</h2>
 <p>Щомісячна зустріч. Андрій показує графік загальної кількості салонів.</p>
-<div class="split" style="grid-template-columns:minmax(0,1fr) 280px">
-<div>
+<div class="flow">
+
 <div class="chat">
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Салонів знову більше, ніж місяць тому. Середній відтік приблизно той самий. Отже, все гаразд?</span></div></div>
 <div class="msg"><span class="ava p-viktor">В</span><div><span class="who">Віктор, продажі</span><span class="bubble">Звісно! Я ж приводжу нових щомісяця.</span></div></div>
 <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена, підтримка</span><span class="bubble">У червні тиждень не працювала оплата підписки. Частина салонів так і не повернулася. А з липня я дзвоню всім новим - здається, допомагає, але довести не можу.</span></div></div>
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Як перевірити, хто правий?</span></div></div>
 </div>
-</div>
-<div>
+
+
 <span class="label">Що варто пам'ятати</span>
 <div class="panel" style="display:flex;flex-direction:column;gap:8px">
 <span>Загальна кількість може рости лише завдяки рекламі.</span>
 <span>Середній відтік ховає, коли і хто йде.</span>
 </div>
-</div>
+
 </div>
 <div class="pick" data-nope="Зрозуміло, чому хочеться, але є краще." data-yes="Влучно." id="pick-62-scene">
 <span class="label" style="color:var(--link)">Твій хід: що запропонуєш?</span>
@@ -322,8 +319,8 @@
 <div class="quiz" id="quiz"></div>
 </section>
 <section class="screen" data-name="Підсумок" data-nofoot="1" data-step="4" id="finish">
-<div class="split">
-<div>
+<div class="flow">
+
 <div class="finish-head"><span class="ok"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="26"><path d="M5 12l5 5 9-10"></path></svg></span><div><h2 style="font-size:32px">Ти читаєш когорти</h2><p class="under">Урок 6.2 пройдено</p></div></div>
 <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
 <li><span>Стеля продукту = нові клієнти за місяць ÷ відтік. Латати дірку зазвичай дешевше.</span></li>
@@ -336,8 +333,8 @@
 <li><label><input id="c3" type="checkbox"/><span>Виконав практичне завдання</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-</div>
-<div>
+
+
 <span class="label">Що почитати далі, за бажанням</span>
 <p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
 <ul class="reading">
@@ -347,7 +344,7 @@
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+
 </div>
 </section>
 </article>

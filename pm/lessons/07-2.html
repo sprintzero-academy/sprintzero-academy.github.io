@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=4" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=7" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -82,8 +82,8 @@
 <div><h2>Як влаштований тест</h2></div>
 <div class="main-idea"><p><b>Головне.</b> Випадковий розподіл у той самий період прибирає вплив сезону, складу клієнтів і зовнішніх подій.</p></div>
 </div>
-<div class="split">
-<div><p>Уяви, що «Слот» хоче перевірити: чи зменшиться кількість неявок, якщо надсилати нагадування за добу, а не за годину. Ось як виглядає тест:</p>
+<div class="flow">
+<p>Уяви, що «Слот» хоче перевірити: чи зменшиться кількість неявок, якщо надсилати нагадування за добу, а не за годину. Ось як виглядає тест:</p>
 <ol class="circled filled">
 <li><span><b>Гіпотеза.</b> Нагадування за добу дає клієнту час попередити про скасування, тому неявок стане менше.</span></li>
 <li><span><b>Головна метрика.</b> Частка записів, на які клієнт не прийшов і не попередив.</span></li>
@@ -91,15 +91,15 @@
 <li><span><b>Тривалість.</b> Заздалегідь визначаємо, скільки записів потрібно і скільки триватиме тест.</span></li>
 <li><span><b>Аналіз.</b> Після завершення порівнюємо частку неявок у групах і перевіряємо, чи різниця значуща.</span></li>
 <li><span><b>Рішення.</b> Залишаємо зміну, відкидаємо або тестуємо далі.</span></li>
-</ol></div>
-<div>
+</ol>
+
 <p>Чому не можна просто ввімкнути нагадування за добу для всіх і порівняти з минулим місяцем? Бо минулий місяць відрізнявся всім: сезоном, складом салонів, погодою. Випадковий розподіл у той самий період прибирає всі ці відмінності.</p>
 <div class="ex"><span class="label">У «Слоті»</span><p>Якщо ввімкнути нагадування за добу всім у листопаді і порівняти з жовтнем, у листопаді можуть бути інші салони, інша погода і передсвятковий настрій. У тесті обидві групи живуть у тому самому листопаді.</p></div>
 <details class="more"><summary>Детальніше: що саме розподіляти по групах</summary><div>
 <p>Важливе рішення - <b>одиниця розподілу</b>: що потрапляє в групу - користувач, запис, салон? Якщо розподіляти записи, один клієнт може отримати і нагадування за годину, і за добу на різні записи, і заплутатися. Якщо розподіляти салони, а їх лише кілька сотень, груп може бути замало. Правило: обирай одиницю, на яку діє зміна, і так, щоб групи не впливали одна на одну.</p>
 <p>Якщо розподіляєш клієнтів, а рахуєш записи, аналітик має врахувати, що записи одного клієнта схожі між собою. Інакше тест здаватиметься точнішим, ніж є насправді.</p>
 </div></details>
-</div>
+
 </div>
 </section>
 <section class="screen" data-name="Значущість" data-step="1" id="significance">
@@ -111,7 +111,7 @@
 <div class="card"><b class="t">Монета</b><p>Підкинь чесну монету 10 разів. 7 орлів - звичайна річ: так буває приблизно в кожній шостій серії. А 700 орлів з 1 000 у чесної монети майже ніколи не трапляється. Тож така монета майже напевно нечесна.</p></div>
 <div class="card"><b class="t">A/B-тест</b><p>Та сама логіка. Припускаємо, що зміна нічого не дає, і питаємо: наскільки ймовірно було б випадково побачити таку або ще більшу різницю між групами? Ця ймовірність і є p-значенням.</p></div>
 </div>
-<div class="split">
+<div class="flow">
 <div class="ex"><span class="label">p = 0,40</span><p>Якби зміна нічого не давала, таку різницю ми бачили б приблизно в 4 тестах з 10. Отримати її випадково легко. Висновку немає.</p></div>
 <div class="ex"><span class="label">p = 0,01</span><p>Якби зміна нічого не давала, таку або більшу різницю ми бачили б лише приблизно в 1 тесті зі 100. Пояснити її випадковістю важко, тож є підстави вважати, що ефект справжній.</p></div>
 </div>
@@ -136,7 +136,7 @@
 <p>Чим менший ефект ти хочеш помітити, тим більше потрібно учасників. Помітити, що неявки впали з 10% до 5%, легко. Помітити падіння з 10% до 9,5% - потрібні десятки тисяч записів.</p>
 <p>Точний розрахунок роблять в інструментах або аналітики. Але для грубої оцінки є просте правило, яке дає приблизну кількість учасників <b>у кожній групі</b>:</p>
 <div class="formula">n ≈ 16 × <span>p × (1 − p)</span> ÷ <span>ефект²</span></div>
-<div class="split">
+<div class="flow">
 <div class="ex"><span class="label">Порахуймо крок за кроком</span>
 <p>Неявки зараз 10%, тож p = 0,1. Хочемо помітити падіння на 3 пункти: ефект = 0,03.</p>
 <p>1. p × (1 − p) = 0,1 × 0,9 = 0,09.</p>
@@ -145,13 +145,13 @@
 <p>4. 1,44 ÷ 0,0009 = <b>1 600 записів у кожній групі</b>.</p>
 <p>Для ефекту у 2 пункти: 1,44 ÷ 0,0004 = 3 600. Ефект менший у 1,5 раза - вибірка більша в 2,25 раза.</p>
 </div>
-<div>
+
 <details class="more"><summary>Детальніше: звідки число 16</summary><div>
 <p>Це правило великого пальця зі статистики (його часто називають правилом Лера). Воно дає розмір кожної з двох груп для звичних налаштувань: поріг значущості 0,05 і 80% шансу помітити ефект, якщо він справді є такого розміру. Для точних розрахунків використовують калькулятори розміру вибірки.</p>
 </div></details>
 <span class="label">Тривалість</span>
 <p>Знаючи кількість учасників і скільки їх з'являється щодня, рахуємо тривалість. Два правила: тест має йти <b>щонайменше тиждень</b> і бажано <b>повними тижнями</b>, бо поведінка в будні і вихідні різна. І тривалість визначають <b>до</b> старту, а не «поки не побачимо результат».</p>
-</div>
+
 </div>
 </section>
 <section class="screen" data-name="Калькулятор значущості" data-step="1" id="calculator">
@@ -228,22 +228,22 @@
 <section class="screen" data-name="Результат тесту" data-step="2" id="scene">
 <h2>«Значуще! Святкуємо?»</h2>
 <p>Тест «нагадування за добу проти нагадування за годину» йшов два повні тижні. Олег приносить результат.</p>
-<div class="split" style="grid-template-columns:minmax(0,1fr) 280px">
-<div>
+<div class="flow">
+
 <div class="chat">
 <div class="msg"><span class="ava p-oleh">О</span><div><span class="who">Олег, техлід</span><span class="bubble">Група A: 2 000 записів, 200 неявок, 10%. Група B: 2 000 записів, 150 неявок, 7,5%. p ≈ 0,005.</span></div></div>
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Значуще! Вмикаємо всім і пишемо салонам, що неявки зникнуть.</span></div></div>
 <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена, підтримка</span><span class="bubble">Двоє салонів з групи B спитали, чому клієнти частіше скасовують.</span></div></div>
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Продакт, ти з нами? Запускаємо?</span></div></div>
 </div>
-</div>
-<div>
+
+
 <span class="label">Що варто пам'ятати</span>
 <div class="panel" style="display:flex;flex-direction:column;gap:8px">
 <span>Значущість ≠ великий ефект.</span>
 <span>Головна метрика: «чи працює». Контрметрики: «чи немає побічних ефектів».</span>
 </div>
-</div>
+
 </div>
 <div class="pick" data-nope="Зрозуміло, чому хочеться, але є краще." data-yes="Влучно." id="pick-72-scene">
 <span class="label" style="color:var(--link)">Твій хід: що скажеш?</span>
@@ -325,8 +325,8 @@
 <div class="quiz" id="quiz"></div>
 </section>
 <section class="screen" data-name="Підсумок" data-nofoot="1" data-step="4" id="finish">
-<div class="split">
-<div>
+<div class="flow">
+
 <div class="finish-head"><span class="ok"><svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="26"><path d="M5 12l5 5 9-10"></path></svg></span><div><h2 style="font-size:32px">Ти розумієш A/B-тести</h2><p class="under">Урок 7.2 пройдено</p></div></div>
 <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
 <li><span>Випадкові групи в той самий період - найнадійніший спосіб довести причину.</span></li>
@@ -339,8 +339,8 @@
 <li><label><input id="c3" type="checkbox"/><span>Розумію, коли тест не потрібен</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-</div>
-<div>
+
+
 <span class="label">Що почитати далі, за бажанням</span>
 <p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
 <ul class="reading">
@@ -350,7 +350,7 @@
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+
 </div>
 </section>
 </article>
