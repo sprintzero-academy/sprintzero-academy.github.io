@@ -130,6 +130,15 @@ def process(path):
         for e in figs: b.append(e.extract())
         new.append(a); new.append(b)
         sp.replace_with(new)
+    # список «У сцені» біля чатів не потрібен (рішення 19.12.2026)
+    for c in soup.select(".cast"):
+        prev = c.find_previous_sibling()
+        if prev is not None and prev.get_text(strip=True) == "У сцені":
+            prev.decompose()
+        nxt = c.find_next_sibling()
+        if nxt is not None and nxt.name == "a" and "product.html" in (nxt.get("href") or ""):
+            nxt.decompose()
+        c.decompose()
     # «Андрій · CEO» -> «Андрій, CEO»
     for w in soup.select(".who"):
         if "·" in w.get_text():
