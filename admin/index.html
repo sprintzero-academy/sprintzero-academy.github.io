@@ -50,13 +50,13 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .m-filt { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid #262626; flex-wrap: wrap; }
 .m-filt button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #333; background: transparent; color: #D9D5CC; font: 600 13px Inter, sans-serif; cursor: pointer; }
 .m-filt button[aria-pressed="true"] { border-color: var(--s-y); background: #2A2410; color: var(--s-y); }
-.m-item { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 0; border-bottom: 1px solid #1E1E1E; background: transparent; color: var(--s-ink); text-align: left; cursor: pointer; font: 14px/1.4 Inter, sans-serif; border-left: 3px solid transparent; }
+.m-item { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 0; border-bottom: 1px solid #1E1E1E; background: transparent; color: var(--s-ink); text-align: left; cursor: pointer; font: 14px/1.4 Inter, sans-serif; border-left: 3px solid transparent; }
 .m-item:hover { background: #1A1A1A; }
 .m-item[aria-current="true"] { background: #1C1C1C; border-left-color: var(--s-y); }
 .m-item .m-top { display: flex; justify-content: space-between; gap: 8px; }
 .m-item small { color: var(--s-muted); font-size: 12px; }
 .m-item .m-tag { font-size: 12px; color: var(--s-y); }
-.m-item .m-prev { color: #CFCAC0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-item .m-prev { display: block; max-width: 100%; color: #CFCAC0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .m-dot { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #FF5A4E; color: #fff; font: 700 11px/18px Inter, sans-serif; text-align: center; }
 .m-thread { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; }
 .m-head { padding: 14px 18px; border-bottom: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -251,11 +251,11 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
         (t.user_id ? '<button type="button" class="s-btn" style="min-height:40px" data-stu="' + t.user_id + '">Картка студента</button>' : "") +
         '<button type="button" class="s-btn" style="min-height:40px" data-st="' + (t.status === "closed" ? "open" : "closed") + '">' + (t.status === "closed" ? "Відкрити знову" : "Закрити розмову") + "</button></div></div>" +
         '<div class="m-msgs" id="m-msgs">' + (th ? th.messages.map(function (m) { return '<div class="m-msg ' + (m.author === "admin" ? "m-a" : "m-u") + '">' + esc(m.body) + "<small>" + dt(m.at) + (m.author === "admin" ? ", ти" : "") + "</small></div>"; }).join("") : '<p class="s-muted">Завантажую…</p>') + "</div>" +
-        '<form class="m-form" id="m-form"><label for="m-reply" class="s-muted" style="font-size:13px">Відповідь побачить тільки ' + esc(who(t)) + (t.user_id ? "" : (t.contact ? ". Гостю можна також написати напряму: " + esc(t.contact) : ". Гість побачить відповідь, коли знову відкриє сайт у тому ж браузері")) + '</label><textarea id="m-reply" required></textarea>' +
+        '<form class="m-form" id="m-form"><label for="m-reply" class="s-muted" style="font-size:13px">' + (t.user_id ? "Відповідь з'явиться в чаті на сайті, її побачить тільки " + esc(who(t)) + "." : (t.contact ? "Відповідь з'явиться в чаті на сайті. Гостю можна також написати напряму: " + esc(t.contact) + "." : "Гість без контакту побачить відповідь, коли знову відкриє сайт у тому ж браузері.")) + '</label><textarea id="m-reply" required></textarea>' +
         '<div class="m-row"><label style="display:inline-flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="m-close" checked style="width:18px;height:18px;accent-color:#FFD43B"> Закрити розмову після відповіді</label><button class="s-btn y" type="submit" style="min-height:44px">Відповісти</button></div></form>';
     }
     function paint() {
-      box.innerHTML = '<div class="m-wrap"><div class="m-list"><div class="m-filt">' + F.map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (chat.filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + '</div><div id="m-items" style="overflow-y:auto;max-height:600px">' + listHtml() + '</div></div><div class="m-thread">' + threadHtml() + "</div></div>";
+      box.innerHTML = '<div class="m-wrap"><div class="m-list"><div class="m-filt">' + F.map(function (f) { return '<button type="button" data-f="' + f[0] + '" aria-pressed="' + (chat.filter === f[0]) + '">' + f[1] + "</button>"; }).join("") + '</div><div id="m-items" style="overflow-y:auto;overflow-x:hidden;max-height:600px">' + listHtml() + '</div></div><div class="m-thread">' + threadHtml() + "</div></div>";
       box.querySelectorAll("[data-f]").forEach(function (b) { b.addEventListener("click", function () { chat.filter = b.dataset.f; paint(); }); });
       box.querySelectorAll("[data-id]").forEach(function (b) { b.addEventListener("click", function () { openThread(b.dataset.id); }); });
       var st = box.querySelector("[data-st]"); if (st) st.addEventListener("click", function () { crpc("chat_admin_status", { p_id: chat.sel, p_status: st.dataset.st }).then(chatLoad).then(paint); });
