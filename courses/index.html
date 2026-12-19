@@ -54,7 +54,8 @@
 .c-body h3 { margin: 0; font: 600 22px/1.25 Unbounded, sans-serif; }
 .c-body p { margin: 0; color: #D9D5CC; }
 .c-body .h-cta { margin-top: auto; padding-top: 6px; }
-.c-body .h-cta .s-btn { min-width: 0; flex: 1 1 auto; }
+.c-body .h-cta { flex-direction: column; }
+.c-body .h-cta .s-btn { min-width: 0; width: 100%; }
 .c-lead { margin: 0; color: #D9D5CC; font-size: 18px; max-width: 720px; }
 </style>
 </head>
@@ -102,7 +103,7 @@
         <div class="c-body">
           <h3>Продакт з нуля</h3>
           <p>Від «що це за професія» до продуктової стратегії. Ти перший продакт «Слота»: досліджуєш користувачів, рахуєш юніт-економіку, пишеш PRD і будуєш roadmap.</p>
-          <div class="h-cta"><a class="s-btn y" id="pm-go" href="/pm/">Почати безкоштовно</a><a class="s-btn" href="/pm/about.html">Про курс</a></div>
+          <div class="h-cta"><a class="s-btn" href="/pm/about.html">Дізнатись про курс</a><a class="s-btn y" id="pm-go" href="/pm/">Почати безкоштовно</a></div>
         </div>
       </article>
       <article class="c-card">
@@ -224,7 +225,7 @@
 })();
 </script>
 <script src="/assets/sz/reveal.js?v=1"></script>
-<script src="/assets/sz/app.js?v=7"></script>
+<script src="/assets/sz/app.js?v=8"></script>
 <script>
 /* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
 (function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();

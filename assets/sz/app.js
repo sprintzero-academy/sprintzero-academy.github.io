@@ -527,6 +527,9 @@
     });
   }
 
+  /* ---------- підвал: окремий скрипт, щоб працював і на сторінках без app.js ---------- */
+  if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=1"; document.body.appendChild(fs); }
+
   initViewAs();
   initSelfCheck();
   initReviewGate();

@@ -34,7 +34,7 @@ FOOT = '''<footer class="ft"><div class="in"><span>BI-аналітик з нул
 <script src="/assets/lab/lab.js?v=@V@"></script>
 @SCRIPT@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=7"></script>
+<script src="/assets/sz/app.js?v=8"></script>
 </body>
 </html>
 '''
