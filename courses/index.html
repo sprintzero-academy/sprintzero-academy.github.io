@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Курси · Sprint Zero</title>
+<meta name="description" content="Усі курси Sprint Zero: Продакт з нуля, SQL з нуля, BI-аналітик з нуля. Безкоштовно, на практиці, з портфоліо.">
+<meta property="og:title" content="Sprint Zero — практичні курси для старту в IT">
+<meta property="og:description" content="Перший курс — «Продакт з нуля»: 12 тижнів практики на наскрізному продукті і портфоліо з 12 артефактів.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sz/site.css?v=7">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=6">
+<script src="/assets/sz/config.js?v=2"></script>
+<script src="/assets/sz/boot.js?v=2"></script>
+<script src="/assets/sz/resume.js?v=4"></script>
+<script src="/assets/sz/tables.js?v=1" defer></script>
+<style>
+.h-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 40px 0 16px; }
+.h-hero > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; }
+.h-hero h1 { margin: 0; font: 600 clamp(34px, 5.5vw, 60px)/1.08 Unbounded, sans-serif; letter-spacing: -.01em; }
+.h-hero h1 em { font-style: normal; color: var(--s-y); }
+.h-hero p { margin: 0; font-size: 19px; color: #D9D5CC; max-width: 620px; }
+.h-ring { flex: 1 1 260px; display: flex; justify-content: center; }
+.h-ring span { width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%; border: 44px solid var(--s-y); display: flex; align-items: center; justify-content: center; }
+.h-ring i { width: 40px; height: 130px; background: var(--s-y); border-radius: 20px; transform: rotate(35deg); }
+.h-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.h-cta .s-btn { min-width: 200px; }
+.h-sec { display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
+.h-sec h2 { margin: 0; font: 600 30px/1.2 Unbounded, sans-serif; }
+.h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.h-card { background: var(--s-surface); border: 1px solid #262626; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.h-card h3 { margin: 0; font: 600 20px/1.3 Unbounded, sans-serif; }
+.h-card p { margin: 0; color: #D9D5CC; }
+.h-course { display: flex; flex-wrap: wrap; gap: 28px; background: var(--s-surface); border: 1px solid #262626; border-radius: 14px; padding: 28px; }
+.h-course > div:first-child { flex: 999 1 420px; display: flex; flex-direction: column; gap: 14px; }
+.h-course h3 { margin: 0; font: 600 30px/1.2 Unbounded, sans-serif; }
+.h-course p { margin: 0; color: #D9D5CC; font-size: 17px; }
+.h-art { flex: 0 1 360px; align-self: center; }
+.h-art svg { width: 100%; height: auto; display: block; }
+.h-soon { color: var(--s-muted); font-size: 15px; margin: 0; }
+.h-author { display: flex; flex-wrap: wrap; gap: 32px; }
+.h-author > div { flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px; }
+.h-author ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #D9D5CC; }
+.h-res li b { color: var(--s-y); }
+.c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.c-card { background: #161616; border: 1px solid #262626; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.c-art { background: radial-gradient(120% 120% at 0% 0%, #22201A, #121212 70%); border-bottom: 1px solid #222; padding: 18px 18px 6px; }
+.c-art svg { width: 100%; height: auto; display: block; }
+.c-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.c-body h3 { margin: 0; font: 600 22px/1.25 Unbounded, sans-serif; }
+.c-body p { margin: 0; color: #D9D5CC; }
+.c-body .h-cta { margin-top: auto; padding-top: 6px; }
+.c-body .h-cta .s-btn { min-width: 0; flex: 1 1 auto; }
+.c-lead { margin: 0; color: #D9D5CC; font-size: 18px; max-width: 720px; }
+</style>
+</head>
+<body class="site">
+<header class="s-head"><div class="s-in">
+  <a class="s-logo" href="/"><span class="s-mark" aria-hidden="true"><i></i></span><span>SPRINT ZERO</span></a>
+  <nav class="s-nav" aria-label="Головне меню"><a href="/courses/" aria-current="page">Курси</a><a href="/about.html">Про компанію</a><a href="/#community">Соцмережі</a><a href="/#support">Підтримати</a></nav>
+  <div class="s-right"><a class="s-btn y" href="/pm/">Почати безкоштовно</a></div>
+</div></header>
+<main class="s-in s-main">
+  <section class="h-sec" style="padding-top:24px">
+    <h1 style="margin:0;font:600 clamp(32px,5vw,52px)/1.1 Unbounded,sans-serif">Курси</h1>
+    <p class="c-lead">Безкоштовні практичні курси для старту в IT. Усі побудовані на одному вигаданому продукті, «Слоті», тож знання з різних курсів складаються в одну картину.</p>
+    <div class="c-grid">
+      <article class="c-card">
+        <div class="c-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Приклади робіт з курсу: воронка, юніт-економіка і roadmap">
+  <defs><style>text{font-family:Manrope,Inter,Arial,sans-serif}</style></defs>
+  <g transform="translate(150 14) rotate(4)">
+    <rect width="196" height="132" rx="12" fill="#1E1E1E" stroke="#333"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#F4F1EA">Roadmap на Q1</text>
+    <rect x="16" y="42" width="110" height="12" rx="6" fill="#FFD43B"/>
+    <rect x="46" y="64" width="124" height="12" rx="6" fill="#8EC5FF"/>
+    <rect x="16" y="86" width="70" height="12" rx="6" fill="#7CE0A3"/>
+    <rect x="96" y="108" width="80" height="12" rx="6" fill="#555"/>
+  </g>
+  <g transform="translate(14 78) rotate(-5)">
+    <rect width="186" height="128" rx="12" fill="#232323" stroke="#3A3A3A"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#F4F1EA">Юніт-економіка</text>
+    <g font-size="11" fill="#A8A49C">
+      <text x="16" y="52">CAC</text><text x="170" y="52" text-anchor="end" fill="#F4F1EA">₴ 420</text>
+      <text x="16" y="74">LTV</text><text x="170" y="74" text-anchor="end" fill="#F4F1EA">₴ 1 380</text>
+      <text x="16" y="96">LTV / CAC</text><text x="170" y="96" text-anchor="end" fill="#FFD43B" font-weight="700">3,3</text>
+    </g>
+    <line x1="16" y1="58" x2="170" y2="58" stroke="#333"/><line x1="16" y1="80" x2="170" y2="80" stroke="#333"/>
+  </g>
+  <g transform="translate(196 122) rotate(2)">
+    <rect width="148" height="110" rx="12" fill="#2A2A2A" stroke="#FFD43B"/>
+    <text x="14" y="24" font-size="12" font-weight="700" fill="#F4F1EA">Воронка</text>
+    <rect x="14" y="36" width="120" height="14" rx="4" fill="#FFD43B"/>
+    <rect x="14" y="56" width="84" height="14" rx="4" fill="#FFD43B" opacity=".75"/>
+    <rect x="14" y="76" width="50" height="14" rx="4" fill="#FFD43B" opacity=".5"/>
+    <text x="104" y="67" font-size="10" fill="#A8A49C">38%</text><text x="70" y="87" font-size="10" fill="#A8A49C">21%</text>
+  </g>
+</svg></div>
+        <div class="c-body">
+          <h3>Продакт з нуля</h3>
+          <p>Від «що це за професія» до продуктової стратегії. Ти перший продакт «Слота»: досліджуєш користувачів, рахуєш юніт-економіку, пишеш PRD і будуєш roadmap.</p>
+          <div class="h-cta"><a class="s-btn y" id="pm-go" href="/pm/">Почати безкоштовно</a><a class="s-btn" href="/pm/about.html">Про курс</a></div>
+        </div>
+      </article>
+      <article class="c-card">
+        <div class="c-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Приклад з курсу SQL: запит і таблиця з результатом">
+  <defs><style>text{font-family:Manrope,Inter,Arial,sans-serif}.m{font-family:"JetBrains Mono",Consolas,monospace}</style></defs>
+  <g transform="translate(14 16) rotate(-4)">
+    <rect width="214" height="130" rx="12" fill="#1E1E1E" stroke="#333"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#F4F1EA">Запит</text>
+    <g class="m" font-size="11">
+      <text x="16" y="52"><tspan fill="#8EC5FF">SELECT</tspan><tspan fill="#F4F1EA"> city, COUNT(*)</tspan></text>
+      <text x="16" y="70"><tspan fill="#8EC5FF">FROM</tspan><tspan fill="#F4F1EA"> bookings</tspan></text>
+      <text x="16" y="88"><tspan fill="#8EC5FF">WHERE</tspan><tspan fill="#F4F1EA"> status = </tspan><tspan fill="#7CE0A3">'done'</tspan></text>
+      <text x="16" y="106"><tspan fill="#8EC5FF">GROUP BY</tspan><tspan fill="#F4F1EA"> city;</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(168 96) rotate(3)">
+    <rect width="178" height="128" rx="12" fill="#2A2A2A" stroke="#FFD43B"/>
+    <text x="14" y="24" font-size="12" font-weight="700" fill="#F4F1EA">Результат</text>
+    <g font-size="11" fill="#D9D5CC">
+      <text x="14" y="50" fill="#A8A49C">city</text><text x="164" y="50" text-anchor="end" fill="#A8A49C">count</text>
+      <text x="14" y="72">Київ</text><text x="164" y="72" text-anchor="end" fill="#FFD43B" font-weight="700">1 284</text>
+      <text x="14" y="94">Львів</text><text x="164" y="94" text-anchor="end">612</text>
+      <text x="14" y="116">Черкаси</text><text x="164" y="116" text-anchor="end">147</text>
+    </g>
+    <line x1="14" y1="57" x2="164" y2="57" stroke="#3A3A3A"/><line x1="14" y1="79" x2="164" y2="79" stroke="#333"/><line x1="14" y1="101" x2="164" y2="101" stroke="#333"/>
+  </g>
+  <g transform="translate(40 168) rotate(-2)">
+    <rect width="112" height="56" rx="10" fill="#232323" stroke="#3A3A3A"/>
+    <text x="12" y="22" font-size="10" fill="#A8A49C">Задача 12 з 60+</text>
+    <circle cx="20" cy="38" r="7" fill="#7CE0A3"/><path d="M16.5 38l2.5 2.5 4.5-5" stroke="#121212" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="34" y="42" font-size="11" font-weight="700" fill="#F4F1EA">Зараховано</text>
+  </g>
+</svg></div>
+        <div class="c-body">
+          <h3>SQL з нуля</h3>
+          <p>Пишеш запити прямо в браузері до бази «Слота»: від першого SELECT до когорт і віконних функцій. Кожна задача перевіряється автоматично. Курс відкриється незабаром.</p>
+          <div class="h-cta"><a class="s-btn" id="ch-sql" href="#">Дізнатись про запуск</a><a class="s-btn y" id="sql-go" href="/sql/" data-admin hidden>Відкрити (доступ автора)</a></div>
+        </div>
+      </article>
+      <article class="c-card">
+        <div class="c-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Приклад з курсу BI: дашборд з метриками і графіками">
+  <defs><style>text{font-family:Manrope,Inter,Arial,sans-serif}</style></defs>
+  <g transform="translate(20 14) rotate(-3)">
+    <rect width="230" height="150" rx="12" fill="#1E1E1E" stroke="#333"/>
+    <text x="16" y="26" font-size="12" font-weight="700" fill="#F4F1EA">Дашборд «Слота»</text>
+    <rect x="16" y="38" width="62" height="40" rx="8" fill="#262626"/><text x="24" y="54" font-size="9" fill="#A8A49C">Виручка, ₴</text><text x="24" y="70" font-size="12" font-weight="700" fill="#FFD43B">2,4 млн</text>
+    <rect x="84" y="38" width="62" height="40" rx="8" fill="#262626"/><text x="92" y="54" font-size="9" fill="#A8A49C">Записів</text><text x="92" y="70" font-size="12" font-weight="700" fill="#F4F1EA">18 302</text>
+    <rect x="152" y="38" width="62" height="40" rx="8" fill="#262626"/><text x="160" y="54" font-size="9" fill="#A8A49C">Retention</text><text x="160" y="70" font-size="12" font-weight="700" fill="#7CE0A3">41%</text>
+    <polyline points="16,136 46,124 76,128 106,110 136,114 166,98 196,92 214,96" fill="none" stroke="#8EC5FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="16" y1="138" x2="214" y2="138" stroke="#333"/>
+  </g>
+  <g transform="translate(206 104) rotate(4)">
+    <rect width="140" height="122" rx="12" fill="#2A2A2A" stroke="#FFD43B"/>
+    <text x="14" y="24" font-size="12" font-weight="700" fill="#F4F1EA">Записи по днях</text>
+    <g fill="#FFD43B">
+      <rect x="16" y="78" width="14" height="28" rx="3" opacity=".55"/><rect x="36" y="64" width="14" height="42" rx="3" opacity=".7"/>
+      <rect x="56" y="70" width="14" height="36" rx="3" opacity=".6"/><rect x="76" y="50" width="14" height="56" rx="3"/>
+      <rect x="96" y="58" width="14" height="48" rx="3" opacity=".85"/>
+    </g>
+    <line x1="14" y1="107" x2="124" y2="107" stroke="#3A3A3A"/>
+  </g>
+  <g transform="translate(36 176) rotate(-1)">
+    <rect width="150" height="50" rx="10" fill="#232323" stroke="#3A3A3A"/>
+    <text x="12" y="21" font-size="10" fill="#A8A49C">Висновок для команди</text>
+    <text x="12" y="38" font-size="11" font-weight="700" fill="#F4F1EA">Пік записів у четвер</text>
+  </g>
+</svg></div>
+        <div class="c-body">
+          <h3>BI-аналітик з нуля</h3>
+          <p>Від питання бізнесу до дашборду: метрики, модель даних, візуалізація і сторітелінг у Looker Studio, плюс основи Power BI. Курс відкриється незабаром.</p>
+          <div class="h-cta"><a class="s-btn" id="ch-bi" href="#">Дізнатись про запуск</a><a class="s-btn y" href="/bi/" data-admin hidden>Відкрити (доступ автора)</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="h-isle">
+      <div>
+        <b>Хочеш дізнатись першим про новий курс?</b>
+        <p>Далі готуємо курси з проджект-менеджменту і маркетингу. Анонси запусків, нові уроки й закулісся - у нашому Telegram-каналі.</p>
+      </div>
+      <a class="s-btn tg" id="ch1" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5zM8.6 13.4l9.6-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4-1.7-4.9z"/></svg>Підписатися в Telegram</a>
+    </div>
+  </section>
+</main>
+<footer class="s-foot"><div class="s-in"><span>© Sprint Zero Academy</span><span><a href="/about.html">Про компанію</a> · <a href="/#support">Підтримати проєкт</a> · <a href="/privacy.html">Політика конфіденційності</a> · <a href="/terms.html">Умови використання</a></span></div></footer>
+<script>
+(function () {
+  var C = window.SZ_CONFIG;
+  ["ch1", "ch2", "ch-sql", "ch-bi"].forEach(function (id) { var a = document.getElementById(id); if (a && C.telegramChannel) { a.href = C.telegramChannel; a.target = "_blank"; a.rel = "noopener"; } });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/pm/assets/course.js?v=21"></script>
+<script src="/sql/assets/course.js?v=7"></script>
+<script>
+/* «Ти тут» на головній: кнопки курсів ведуть на місце, де учень зупинився */
+(function () {
+  if (!window.SZResume) return;
+  var R = SZResume;
+  function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function course(prefix, lessons, open, base) {
+    var done = (jget(prefix + "-progress-v1") || {}).done || {};
+    var st = R.state(prefix, lessons, function (id) { return !!done[id]; }, open);
+    if (!st.here || !st.anyProgress) return null;
+    var last = jget(prefix + "-last-v1");
+    return { href: base + R.hrefOf(st, "lessons/"), code: st.here.code, t: last && last.t || 0 };
+  }
+  var pm = typeof PMZ !== "undefined" ? course("pmz", PMZ.lessons, null, "/pm/") : null;
+  var sql = null;
+  if (window.LAB_COURSE) {
+    var L = [];
+    LAB_COURSE.weeks.forEach(function (w) { w.lessons.forEach(function (l, i) { L.push({ id: (w.n < 10 ? "0" : "") + w.n + "-" + (i + 1), code: w.n + "." + (i + 1), status: l.status }); }); });
+    sql = course("sqlz", L, function (l) { return l.status === "ready"; }, "/sql/");
+  }
+  var set = function (id, href, text) { var a = document.getElementById(id); if (a) { a.href = href; a.textContent = text; } };
+  if (pm) set("pm-go", pm.href, "Продовжити: урок " + pm.code);
+  if (sql) set("sql-go", sql.href, "Продовжити: урок " + sql.code);
+  var top = [pm && { c: pm, n: "«Продакт з нуля»" }, sql && { c: sql, n: "SQL" }].filter(Boolean).sort(function (a, b) { return b.c.t - a.c.t; })[0];
+  if (top) set("h-go", top.c.href, "Продовжити " + top.n + ": урок " + top.c.code);
+})();
+</script>
+<script src="/assets/sz/reveal.js?v=1"></script>
+<script src="/assets/sz/app.js?v=7"></script>
+<script>
+/* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
+(function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();
+</script>
+<script>document.querySelectorAll('a[href*="send.monobank.ua"]').forEach(function(a){a.addEventListener("click",function(){if(window.SZ&&SZ.track)SZ.track("donate_jar_click")})});</script>
+</body>
+</html>

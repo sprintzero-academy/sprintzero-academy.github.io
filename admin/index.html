@@ -10,7 +10,7 @@
 <title>Панель автора · Sprint Zero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sz/site.css?v=6">
+<link rel="stylesheet" href="/assets/sz/site.css?v=7">
 <link rel="stylesheet" href="/assets/sz/sz.css?v=6">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -50,11 +50,12 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 <body class="site">
 <header class="s-head"><div class="s-in">
   <a class="s-logo" href="/"><span class="s-mark" aria-hidden="true"><i></i></span><span>SPRINT ZERO · панель автора</span></a>
-  <nav class="s-nav"><a href="/pm/">Курс</a><span id="who" class="s-muted"></span></nav>
+  <nav class="s-nav" aria-label="Головне меню"><a href="/courses/">Курси</a><a href="/pm/">Продакт з нуля</a></nav>
+  <div class="s-right"><span id="who" class="s-muted"></span></div>
 </div></header>
 <main class="s-in s-main" id="app"><p class="s-muted">Завантажую…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=6"></script>
+<script src="/assets/sz/app.js?v=7"></script>
 <script src="/pm/assets/course.js?v=20"></script>
 <script>
 (function () {

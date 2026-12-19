@@ -349,3 +349,19 @@ body.v2:has(.ls-foot) .wb-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 
 @media (max-width: 640px) { .v2 > main > .wrap { width: calc(100% - 32px); } }
 
 .v2 .warn p, .v2 .warn span:not(.label) { font-size: 15px; line-height: 1.5; }
+
+/* Шапка-острівець на сторінках курсів (не в уроках) */
+.v2 .hd { position: sticky; top: 12px; z-index: 50; background: transparent; border-bottom: 0; margin-top: 12px; }
+.v2 .hd .in { position: relative; isolation: isolate; height: 60px; padding: 0 14px 0 20px; border-radius: 18px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(23, 23, 28, .08); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: 0 10px 30px rgba(23, 23, 28, .08); }
+.v2 .hd .in::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(110deg, rgba(255, 212, 59, 0) 15%, rgba(255, 212, 59, .18) 38%, rgba(110, 150, 255, .12) 62%, rgba(255, 212, 59, 0) 85%); background-size: 260% 100%; animation: sz-head-flow 16s linear infinite; }
+@keyframes sz-head-flow { from { background-position: 120% 0; } to { background-position: -160% 0; } }
+@media (prefers-reduced-motion: reduce) { .v2 .hd .in::before { animation: none; background-position: 50% 0; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .v2 .hd .in { background: rgba(255, 255, 255, .96); } }
+@media (max-width: 760px) { .v2 .hd { top: 8px; margin-top: 8px; } .v2 .hd .in { height: 56px; padding: 0 10px 0 14px; border-radius: 16px; } }
+
+/* Головні кнопки курсів: жовті з переливом при наведенні, як на платформі */
+.v2 .btn:not(.ghost) { border: 0; color: #1A1400; background-color: #FFD43B; background-image: linear-gradient(110deg, #FFE68F 0%, #FFD43B 35%, #FFB800 68%, #FF9F1C 100%); background-size: 200% 100%; background-position: 0% 0; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 4px rgba(255, 196, 0, .10), 0 8px 20px rgba(255, 170, 0, .18); transition: background-position .7s ease, box-shadow .3s ease, transform .15s ease; }
+.v2 .btn:not(.ghost):hover { opacity: 1; background-position: 100% 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 0 0 5px rgba(255, 196, 0, .16), 0 10px 26px rgba(255, 160, 0, .3); transform: translateY(-1px); }
+.v2 .btn.ghost { border-radius: 14px; }
+.v2 #done-btn.is-done { background-image: none; background-color: var(--done); color: #fff; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .v2 .btn { transition: none; } .v2 .btn:not(.ghost):hover { transform: none; } }

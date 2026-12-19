@@ -335,10 +335,10 @@
 
   /* ---------- акаунт у шапці ---------- */
   function renderAccount() {
-    var host = $(".hd .in") || $(".ls-bar") || $(".s-head .s-nav");
+    var host = $(".hd .in") || $(".ls-bar") || $(".s-head .s-right") || $(".s-head .s-nav");
     if (!host) return;
     var old = $(".sz-acct"); if (old) old.remove();
-    var siteNav = host.classList.contains("s-nav");
+    var siteNav = !!host.closest(".s-head");
     if (siteNav) {
       /* сторінки платформи: кнопка «Почати безкоштовно» → меню акаунта або «Увійти» */
       var cta = $(":scope > a.s-btn.y", host) || $(":scope > button.s-btn.y", host);
