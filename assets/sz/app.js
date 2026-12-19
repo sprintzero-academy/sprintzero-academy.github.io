@@ -528,7 +528,8 @@
   }
 
   /* ---------- підвал: окремий скрипт, щоб працював і на сторінках без app.js ---------- */
-  if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=1"; document.body.appendChild(fs); }
+  if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=2"; document.body.appendChild(fs); }
+  if (!/^\/admin\//.test(location.pathname)) { var cs = document.createElement("script"); cs.src = "/assets/sz/chat.js?v=1"; document.body.appendChild(cs); }
 
   initViewAs();
   initSelfCheck();
