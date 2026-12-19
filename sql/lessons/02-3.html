@@ -7,21 +7,21 @@
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок 2.3 · Дати і звіти по місяцях · SQL з нуля</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=23">
-<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=16">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=25">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=23">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=17">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
 <body class="v2" data-root="../" data-lesson="02-3">
 <header class="ls-top"><div class="in">
   <div class="ls-bar">
     <div class="l"><a class="ls-close" href="../program.html#week-2" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
-    <span class="ls-title">SQL · Урок 2.3 · <b>Дати і звіти по місяцях</b></span></div>
+    <span class="ls-title">SQL, урок 2.3: <b>Дати і звіти по місяцях</b></span></div>
     <span class="ls-count" id="ls-count"></span>
   </div>
   <div class="ls-steps" id="ls-steps"></div>
@@ -31,18 +31,18 @@
 <section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
   <div class="start-hero">
     <div>
-      <span class="eyebrow">Тиждень 2 · Агрегати і групування · Урок 2.3</span>
+      <span class="eyebrow">Тиждень 2, Агрегати і групування, Урок 2.3</span>
       <h1>Дати і звіти по місяцях</h1>
-      <p class="lead">Майже кожен звіт для керівника чи інвестора — по місяцях: записи, виручка, відтік. Сьогодні розбираємося, як база зберігає дати, як з дати отримати місяць, як порахувати дні між датами і чому одна переплутана цифра в даті дає порожній результат.</p>
+      <p class="lead">Майже кожен звіт для керівника чи інвестора - по місяцях: записи, виручка, відтік. Сьогодні розбираємося, як база зберігає дати, як з дати отримати місяць, як порахувати дні між датами і чому одна переплутана цифра в даті дає порожній результат.</p>
       <div class="chips"><span class="chip">Теорія + задачі</span><span class="chip">≈ 50 хвилин</span><span class="chip">3 кроки</span></div>
       <button type="button" class="btn" data-next style="align-self:flex-start">Почати урок <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <aside class="big-note">
       <span class="label">Головне за 30 секунд</span>
       <ol>
-        <li><span>Дата в базі — текст у форматі <code>'РРРР-ММ-ДД'</code>. Місяць — посередині.</span></li>
-        <li><span><code>strftime('%Y-%m', дата)</code> перетворює дату на місяць, далі — звичайний GROUP BY.</span></li>
-        <li><span><code>julianday(a) - julianday(b)</code> — скільки днів між датами.</span></li>
+        <li><span>Дата в базі - текст у форматі <code>'РРРР-ММ-ДД'</code>. Місяць - посередині.</span></li>
+        <li><span><code>strftime('%Y-%m', дата)</code> перетворює дату на місяць, далі - звичайний GROUP BY.</span></li>
+        <li><span><code>julianday(a) - julianday(b)</code> - скільки днів між датами.</span></li>
       </ol>
     </aside>
   </div>
@@ -56,34 +56,34 @@
 
 <section class="screen" id="format" data-step="1" data-name="Як зберігається дата">
   <div class="head-row">
-    <div><span class="eyebrow">Формат дати</span><h2>Дата — це текст з правилами</h2></div>
+    <div><span class="eyebrow">Формат дати</span><h2>Дата - це текст з правилами</h2></div>
     <div class="main-idea"><p><b>Головне.</b> У SQLite окремого типу «дата» немає: дати лежать текстом <code>'2026-10-05'</code>. Формат «рік-місяць-день» обраний не випадково: тільки в ньому дати порівнюються і сортуються правильно.</p></div>
   </div>
-  <div class="anat"><div class="anat-r"><code class="anat-c"><span class="st">&#x27;2026-10-05&#x27;</span></code><span class="anat-n">рядок у лапках, як будь-який текст</span></div><div class="anat-r"><code class="anat-c"> 2026</code><span class="anat-n"><b>рік</b> — завжди 4 цифри, стоїть першим</span></div><div class="anat-r"><code class="anat-c">      10</code><span class="anat-n"><b>місяць</b> — 2 цифри, посередині: 01 — січень, 12 — грудень</span></div><div class="anat-r"><code class="anat-c">         05</code><span class="anat-n"><b>день</b> — 2 цифри, з нулем попереду</span></div></div>
-  <p>Текст порівнюється посимвольно зліва направо, як слова в словнику. Коли першим іде рік, потім місяць, потім день, порядок тексту збігається з порядком у часі. Запусти і подивись, що буде з іншими форматами (1 — істина, 0 — хиба):</p>
+  <div class="anat"><div class="anat-r"><code class="anat-c"><span class="st">&#x27;2026-10-05&#x27;</span></code><span class="anat-n">рядок у лапках, як будь-який текст</span></div><div class="anat-r"><code class="anat-c"> 2026</code><span class="anat-n"><b>рік</b> - завжди 4 цифри, стоїть першим</span></div><div class="anat-r"><code class="anat-c">      10</code><span class="anat-n"><b>місяць</b> - 2 цифри, посередині: 01 - січень, 12 - грудень</span></div><div class="anat-r"><code class="anat-c">         05</code><span class="anat-n"><b>день</b> - 2 цифри, з нулем попереду</span></div></div>
+  <p>Текст порівнюється посимвольно зліва направо, як слова в словнику. Коли першим іде рік, потім місяць, потім день, порядок тексту збігається з порядком у часі. Запусти і подивись, що буде з іншими форматами (1 - істина, 0 - хиба):</p>
   <div class="sql-box" data-autorun>
     <span class="label">Запусти</span>
     <template class="sql-start">SELECT '2026-12-01' > '2026-10-31' AS iso_ok,          -- грудень пізніше за жовтень: 1, правильно
        '2026-9-01' < '2026-10-01'  AS no_zero,         -- без нуля: 0, хоча вересень раніше!
        '01.10.2026' < '15.09.2026' AS dd_mm_yyyy;      -- «день.місяць.рік»: 1, хоча жовтень пізніше!</template>
   </div>
-  <div class="warn"><span class="label">Найчастіша помилка</span><p>Переплутати місяць і день або набрати не той місяць: <code>'2026-12-01'</code> замість <code>'2026-01-01'</code>. База не видасть помилку — просто знайде не те або нічого. Дані «Слота» закінчуються 31 жовтня 2026, тож запит «з 1 грудня» поверне порожньо.</p><span class="fix"><b>Як правильно:</b> читай дату вголос: «двадцять шостий рік, <b>перший</b> місяць, перше число». І перевіряй, що результат не порожній.</span></div>
-  <p class="muted">У PostgreSQL, MySQL і BigQuery є справжній тип DATE. Але формат запису той самий — <code>'2026-10-05'</code>, і пастка з місяцем теж.</p>
+  <div class="warn"><span class="label">Найчастіша помилка</span><p>Переплутати місяць і день або набрати не той місяць: <code>'2026-12-01'</code> замість <code>'2026-01-01'</code>. База не видасть помилку - просто знайде не те або нічого. Дані «Слота» закінчуються 31 жовтня 2026, тож запит «з 1 грудня» поверне порожньо.</p><span class="fix"><b>Як правильно:</b> читай дату вголос: «двадцять шостий рік, <b>перший</b> місяць, перше число». І перевіряй, що результат не порожній.</span></div>
+  <p class="muted">У PostgreSQL, MySQL і BigQuery є справжній тип DATE. Але формат запису той самий - <code>'2026-10-05'</code>, і пастка з місяцем теж.</p>
 </section>
 
 <section class="screen" id="strftime" data-step="1" data-name="strftime">
   <div class="head-row fn-head">
     <div><span class="eyebrow fn">strftime</span><h2>Дістати з дати рік, місяць, день тижня</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> <code>strftime('шаблон', дата)</code> перетворює дату на текст за шаблоном. Літери з % у шаблоні — це частини дати.</p></div>
+    <div class="main-idea"><p><b>Головне.</b> <code>strftime('шаблон', дата)</code> перетворює дату на текст за шаблоном. Літери з % у шаблоні - це частини дати.</p></div>
   </div>
-  <div class="anat"><div class="anat-r"><code class="anat-c">strftime(</code><span class="anat-n">«відформатуй дату»</span></div><div class="anat-r"><code class="anat-c">  <span class="st">&#x27;%Y-%m&#x27;</span>,</code><span class="anat-n"><b>шаблон</b>: рік, дефіс, місяць → '2026-10'</span></div><div class="anat-r"><code class="anat-c">  visit_date</code><span class="anat-n"><b>яку дату</b> форматувати: стовпець з таблиці</span></div><div class="anat-r"><code class="anat-c">)</code><span class="anat-n">результат — текст '2026-10'</span></div></div>
+  <div class="anat"><div class="anat-r"><code class="anat-c">strftime(</code><span class="anat-n">«відформатуй дату»</span></div><div class="anat-r"><code class="anat-c">  <span class="st">&#x27;%Y-%m&#x27;</span>,</code><span class="anat-n"><b>шаблон</b>: рік, дефіс, місяць → '2026-10'</span></div><div class="anat-r"><code class="anat-c">  visit_date</code><span class="anat-n"><b>яку дату</b> форматувати: стовпець з таблиці</span></div><div class="anat-r"><code class="anat-c">)</code><span class="anat-n">результат - текст '2026-10'</span></div></div>
   <div class="grid-3">
     <div class="ex mini"><b>%Y · %m · %d</b><span>рік '2026' · місяць '10' · день '05'</span></div>
-    <div class="ex mini"><b>%Y-%m</b><span>місяць разом з роком: '2026-10' — для звітів по місяцях</span></div>
-    <div class="ex mini"><b>%w</b><span>день тижня числом: 0 — неділя, 1 — понеділок … 6 — субота</span></div>
+    <div class="ex mini"><b>%Y-%m</b><span>місяць разом з роком: '2026-10' - для звітів по місяцях</span></div>
+    <div class="ex mini"><b>%w</b><span>день тижня числом: 0 - неділя, 1 - понеділок … 6 - субота</span></div>
   </div>
   <div class="sql-box" data-autorun>
-    <span class="label">Запусти: одна дата — різні шаблони</span>
+    <span class="label">Запусти: одна дата - різні шаблони</span>
     <template class="sql-start">SELECT visit_date,
        strftime('%Y', visit_date)    AS year,
        strftime('%m', visit_date)    AS month_num,
@@ -93,13 +93,13 @@
 FROM bookings
 LIMIT 5;</template>
   </div>
-  <p>Остання колонка — інший спосіб «обрізати» дату до місяця: <code>date(дата, 'start of month')</code> повертає перше число місяця, '2026-01-01'. Для групування підходять обидва, у звітах частіше беруть '2026-01' — коротше.</p>
+  <p>Остання колонка - інший спосіб «обрізати» дату до місяця: <code>date(дата, 'start of month')</code> повертає перше число місяця, '2026-01-01'. Для групування підходять обидва, у звітах частіше беруть '2026-01' - коротше.</p>
 </section>
 
 <section class="screen" id="bymonth" data-step="1" data-name="Звіт по місяцях">
   <div class="head-row fn-head">
     <div><span class="eyebrow fn">strftime + GROUP BY</span><h2>Звіт по місяцях по кроках</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> Спершу кожен запис отримує свій місяць, потім записи з однаковим місяцем складаються в купку. Це той самий GROUP BY з уроку 2.1, тільки купки — за місяцем.</p></div>
+    <div class="main-idea"><p><b>Головне.</b> Спершу кожен запис отримує свій місяць, потім записи з однаковим місяцем складаються в купку. Це той самий GROUP BY з уроку 2.1, тільки купки - за місяцем.</p></div>
   </div>
   <div class="sql-walk">
     <span class="label">Розбери по кроках</span>
@@ -118,28 +118,28 @@ GROUP BY month
 ORDER BY month</template>
   </div>
   <div class="sql-box" data-task="d1" data-check="ordered">
-    <span class="label">Задача · порядок важливий</span>
+    <span class="label">Задача, порядок важливий</span>
     <p class="sql-q">Скільки салонів реєструвалися щомісяця у 2026 році? Стовпці: місяць у форматі '2026-01' і кількість, за зростанням місяця.</p>
     <template class="sql-start">SELECT strftime('%Y-%m', signup_date) AS month,
        COUNT(*)
 FROM salons
 </template>
     <template class="sql-sol">SELECT strftime('%Y-%m', signup_date) AS month, COUNT(*) FROM salons WHERE signup_date >= '2026-01-01' GROUP BY month ORDER BY month;</template>
-    <template class="sql-hint">«У 2026 році» — умова на окремий салон, тому у WHERE: <code>signup_date &gt;= '2026-01-01'</code>. Далі <code>GROUP BY month ORDER BY month</code>.</template>
+    <template class="sql-hint">«У 2026 році» - умова на окремий салон, тому у WHERE: <code>signup_date &gt;= '2026-01-01'</code>. Далі <code>GROUP BY month ORDER BY month</code>.</template>
   </div>
 </section>
 
 <section class="screen" id="arith" data-step="1" data-name="Дні між датами">
   <div class="head-row fn-head">
-    <div><span class="eyebrow fn">julianday · date</span><h2>Скільки днів минуло</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> Від тексту не можна відняти текст. <code>julianday(дата)</code> перетворює дату на номер дня — а номери вже віднімаються. Різниця = кількість днів.</p></div>
+    <div><span class="eyebrow fn">julianday, date</span><h2>Скільки днів минуло</h2></div>
+    <div class="main-idea"><p><b>Головне.</b> Від тексту не можна відняти текст. <code>julianday(дата)</code> перетворює дату на номер дня - а номери вже віднімаються. Різниця = кількість днів.</p></div>
   </div>
   <div class="chat">
     <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена · підтримка</span><span class="bubble">Скільки в середньому салон був з нами, перш ніж піти? Хочу зрозуміти, коли їм найбільше потрібна наша допомога.</span></div></div>
   </div>
   <div class="anat"><div class="anat-r"><code class="anat-c"><span class="kw">ROUND</span>(<span class="kw">AVG</span>(</code><span class="anat-n">середнє, округлене до цілого дня</span></div><div class="anat-r"><code class="anat-c">  julianday(churn_date)</code><span class="anat-n">номер дня, коли салон пішов</span></div><div class="anat-r"><code class="anat-c">  - julianday(signup_date)</code><span class="anat-n">мінус номер дня реєстрації = скільки днів був з нами</span></div><div class="anat-r"><code class="anat-c">))</code><span class="anat-n">кінець AVG і ROUND</span></div></div>
   <div class="sql-box" data-task="a1" data-check="ordered">
-    <span class="label">Задача · порядок важливий</span>
+    <span class="label">Задача, порядок важливий</span>
     <p class="sql-q">Для салонів, що пішли: <code>segment</code> і середня кількість днів від реєстрації до відтоку (округлена до цілого). Від найкоротшого життя до найдовшого.</p>
     <template class="sql-start">SELECT segment,
        ROUND(AVG(julianday(churn_date) - julianday(signup_date))) AS days
@@ -151,37 +151,37 @@ FROM salons
   <p>Приватні майстри йдуть у середньому через 82 дні, менше ніж за три місяці. Олені варто приділяти їм найбільше уваги саме в перші тижні.</p>
   <div class="grid-2">
     <div class="card"><b class="t">Зсунути дату</b><p><code>date('2026-10-31', '-29 days')</code> → '2026-10-02'. Так рахують «останні 30 днів»: <code>WHERE visit_date &gt;= date('2026-10-31', '-29 days')</code>. Ще працюють '+1 month', '-1 year'.</p></div>
-    <div class="card"><b class="t">Сьогодні</b><p><code>date('now')</code> — поточна дата. У навчальній базі дані закінчуються 31.10.2026, тому в задачах беремо цю дату як «сьогодні».</p></div>
+    <div class="card"><b class="t">Сьогодні</b><p><code>date('now')</code> - поточна дата. У навчальній базі дані закінчуються 31.10.2026, тому в задачах беремо цю дату як «сьогодні».</p></div>
   </div>
 </section>
 
 <section class="screen" id="dialects" data-step="1" data-name="Дати в інших базах">
   <div class="head-row">
     <div><span class="eyebrow">Діалекти</span><h2>Те саме в PostgreSQL і BigQuery</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> Функції дат — найбільш різна частина SQL у різних базах. Ідея та сама («обрізати до місяця», «різниця днів»), назви різні. Перейшов на іншу базу — шукай у документації DATE_TRUNC або аналог.</p></div>
+    <div class="main-idea"><p><b>Головне.</b> Функції дат - найбільш різна частина SQL у різних базах. Ідея та сама («обрізати до місяця», «різниця днів»), назви різні. Перейшов на іншу базу - шукай у документації DATE_TRUNC або аналог.</p></div>
   </div>
   <div class="tabs">
     <div class="tab-btns" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm on" data-tab="lite">SQLite</button><button type="button" class="btn ghost sm" data-tab="pg">PostgreSQL</button><button type="button" class="btn ghost sm" data-tab="bq">BigQuery</button></div>
-    <div data-panel="lite" class="card"><p>Місяць: <code>strftime('%Y-%m', visit_date)</code> → '2026-10'<br>Перше число: <code>date(visit_date, 'start of month')</code><br>День тижня: <code>strftime('%w', visit_date)</code>, 0 — неділя<br>Різниця днів: <code>julianday(a) - julianday(b)</code></p></div>
-    <div data-panel="pg" class="card" hidden><p>Місяць: <code>TO_CHAR(visit_date, 'YYYY-MM')</code> → '2026-10'<br>Перше число: <code>DATE_TRUNC('month', visit_date)</code><br>День тижня: <code>EXTRACT(DOW FROM visit_date)</code>, 0 — неділя<br>Різниця днів: <code>a - b</code> (дати віднімаються напряму)</p></div>
-    <div data-panel="bq" class="card" hidden><p>Місяць: <code>FORMAT_DATE('%Y-%m', visit_date)</code> → '2026-10'<br>Перше число: <code>DATE_TRUNC(visit_date, MONTH)</code><br>День тижня: <code>EXTRACT(DAYOFWEEK FROM visit_date)</code>, 1 — неділя<br>Різниця днів: <code>DATE_DIFF(a, b, DAY)</code></p></div>
+    <div data-panel="lite" class="card"><p>Місяць: <code>strftime('%Y-%m', visit_date)</code> → '2026-10'<br>Перше число: <code>date(visit_date, 'start of month')</code><br>День тижня: <code>strftime('%w', visit_date)</code>, 0 - неділя<br>Різниця днів: <code>julianday(a) - julianday(b)</code></p></div>
+    <div data-panel="pg" class="card" hidden><p>Місяць: <code>TO_CHAR(visit_date, 'YYYY-MM')</code> → '2026-10'<br>Перше число: <code>DATE_TRUNC('month', visit_date)</code><br>День тижня: <code>EXTRACT(DOW FROM visit_date)</code>, 0 - неділя<br>Різниця днів: <code>a - b</code> (дати віднімаються напряму)</p></div>
+    <div data-panel="bq" class="card" hidden><p>Місяць: <code>FORMAT_DATE('%Y-%m', visit_date)</code> → '2026-10'<br>Перше число: <code>DATE_TRUNC(visit_date, MONTH)</code><br>День тижня: <code>EXTRACT(DAYOFWEEK FROM visit_date)</code>, 1 - неділя<br>Різниця днів: <code>DATE_DIFF(a, b, DAY)</code></p></div>
   </div>
   <div class="fact"><span class="label">На співбесіді</span><p>Ніхто не вимагає пам'ятати функції дат усіх баз напам'ять. Важливо розуміти, що треба зробити («обрізати до місяця і згрупувати»), і сказати: «у PostgreSQL це DATE_TRUNC». Решту гуглять.</p></div>
 </section>
 
-<section class="screen" id="p1" data-step="2" data-name="Задачі 1–2">
+<section class="screen" id="p1" data-step="2" data-name="Задачі 1-2">
   <h2>Практикуємось</h2>
-  <p>Звіти по місяцях — те, що аналітик робить щотижня. Частки рахуй у відсотках з одним знаком після коми.</p>
+  <p>Звіти по місяцях - те, що аналітик робить щотижня. Частки рахуй у відсотках з одним знаком після коми.</p>
   <div class="sql-box" data-task="p1" data-check="ordered">
-    <span class="label">Задача 1 · Олена · порядок важливий</span>
+    <span class="label">Задача 1, Олена, порядок важливий</span>
     <p class="sql-q">«Як змінювалася частка неявок по місяцях?» Стовпці: місяць ('2026-01'), кількість записів, частка неявок у %. За зростанням місяця.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*), ROUND(100.0 * SUM(CASE WHEN status = 'no_show' THEN 1 ELSE 0 END) / COUNT(*), 1) FROM bookings GROUP BY month ORDER BY month;</template>
     <template class="sql-hint">Місяць через strftime + формула частки з уроку 2.2 + <code>GROUP BY month ORDER BY month</code>.</template>
   </div>
-  <div class="fact"><span class="label">Подивись на результат</span><p>До червня неявки трималися близько 10–11%, з липня впали до 8–9%. Саме в липні запустили нагадування у Viber. Збіг чи ефект? Відповідь — у практиці 2.4.</p></div>
+  <div class="fact"><span class="label">Подивись на результат</span><p>До червня неявки трималися близько 10-11%, з липня впали до 8-9%. Саме в липні запустили нагадування у Viber. Збіг чи ефект? Відповідь - у практиці 2.4.</p></div>
   <div class="sql-box" data-task="p2" data-check="ordered">
-    <span class="label">Задача 2 · Сергій · порядок важливий</span>
+    <span class="label">Задача 2, Сергій, порядок важливий</span>
     <p class="sql-q">«Скільки грошей «Слот» отримував щомісяця у 2026 році?» Таблиця <code>payments</code>: місяць ('2026-01'), кількість оплат, сума <code>amount</code>. За зростанням місяця.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT strftime('%Y-%m', paid_date) AS month, COUNT(*), SUM(amount) FROM payments WHERE paid_date >= '2026-01-01' GROUP BY month ORDER BY month;</template>
@@ -189,24 +189,24 @@ FROM salons
   </div>
 </section>
 
-<section class="screen" id="p2" data-step="2" data-name="Задачі 3–4">
+<section class="screen" id="p2" data-step="2" data-name="Задачі 3-4">
   <h2>Ще дві</h2>
   <div class="sql-box" data-task="p3" data-check="ordered">
-    <span class="label">Задача 3 · Андрій · порядок важливий</span>
+    <span class="label">Задача 3, Андрій, порядок важливий</span>
     <p class="sql-q">«Скільки салонів ішло від нас щомісяця у 2026 році?» Стовпці: місяць відтоку ('2026-01') і кількість. За зростанням місяця.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT strftime('%Y-%m', churn_date) AS month, COUNT(*) FROM salons WHERE churn_date >= '2026-01-01' GROUP BY month ORDER BY month;</template>
     <template class="sql-hint">Місяць з <code>churn_date</code>. Умова <code>churn_date &gt;= '2026-01-01'</code> заодно відкине NULL: порівняння з NULL не істинне.</template>
   </div>
-  <div class="fact"><span class="label">Тривожний сигнал</span><p>Зазвичай ішло 5–14 салонів на місяць, а в жовтні — 59. Це не сезонність, а подія: щось сталося з продуктом, ціною чи конкурентом. Такий рядок у звіті аналітик не залишає без коментаря — він іде до Андрія з питанням «що змінилося у вересні-жовтні?».</p></div>
+  <div class="fact"><span class="label">Тривожний сигнал</span><p>Зазвичай ішло 5-14 салонів на місяць, а в жовтні - 59. Це не сезонність, а подія: щось сталося з продуктом, ціною чи конкурентом. Такий рядок у звіті аналітик не залишає без коментаря - він іде до Андрія з питанням «що змінилося у вересні-жовтні?».</p></div>
   <div class="sql-box" data-task="p4">
-    <span class="label">Задача 4 · Олег</span>
+    <span class="label">Задача 4, Олег</span>
     <p class="sql-q">«Скільки записів за останні 30 днів даних (з 2 до 31 жовтня 2026 включно) у кожному статусі?» Стовпці: <code>status</code> і кількість. Використай <code>date('2026-10-31', '-29 days')</code>.</p>
     <template class="sql-start">SELECT status, COUNT(*)
 FROM bookings
 WHERE visit_date >= </template>
     <template class="sql-sol">SELECT status, COUNT(*) FROM bookings WHERE visit_date >= date('2026-10-31', '-29 days') GROUP BY status;</template>
-    <template class="sql-hint">Після <code>&gt;=</code> — функція <code>date('2026-10-31', '-29 days')</code>, яка дасть '2026-10-02'. Потім <code>GROUP BY status</code>.</template>
+    <template class="sql-hint">Після <code>&gt;=</code> - функція <code>date('2026-10-31', '-29 days')</code>, яка дасть '2026-10-02'. Потім <code>GROUP BY status</code>.</template>
   </div>
 </section>
 
@@ -221,13 +221,13 @@ WHERE visit_date >= </template>
     <div>
       <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Урок 2.3 · фініш</span><h2 style="font-size:32px">Звіти по місяцях</h2></div></div>
       <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
-        <li><span>Дата — текст 'РРРР-ММ-ДД'. Місяць посередині: '2026-01-01' — січень, '2026-12-01' — грудень.</span></li>
+        <li><span>Дата - текст 'РРРР-ММ-ДД'. Місяць посередині: '2026-01-01' - січень, '2026-12-01' - грудень.</span></li>
         <li><span><code>strftime('%Y-%m', дата)</code> + GROUP BY + ORDER BY = звіт по місяцях.</span></li>
-        <li><span><code>julianday(a) - julianday(b)</code> — дні між датами; <code>date(дата, '-29 days')</code> — зсув дати.</span></li></ol></div>
+        <li><span><code>julianday(a) - julianday(b)</code> - дні між датами; <code>date(дата, '-29 days')</code> - зсув дати.</span></li></ol></div>
       <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
     </div>
     <div>
-      <span class="label">Що почитати далі · за бажанням</span>
+      <span class="label">Що почитати далі, за бажанням</span>
       <ul class="reading">
         <li><b>Документація SQLite: Date and Time Functions</b><small>Усі шаблони strftime і модифікатори дат. sqlite.org/lang_datefunc.html</small></li>
         <li><b>Документація PostgreSQL: date_trunc</b><small>Як обрізати дату до тижня, місяця, кварталу в найпоширенішій базі. postgresql.org/docs</small></li>
@@ -241,9 +241,9 @@ WHERE visit_date >= </template>
 </main>
 <nav class="ls-foot" id="ls-foot" aria-label="Навігація уроком"></nav>
 <script src="../assets/course.js?v=16"></script>
-<script src="/assets/lab/lab.js?v=16"></script>
-<script>LAB.initLesson({ quiz: [{"q": "Як у SQLite отримати з дати '2026-10-05' місяць у форматі '2026-10'?", "options": ["<code>MONTH(visit_date)</code>", "<code>strftime('%Y-%m', visit_date)</code>", "<code>visit_date / 30</code>", "<code>DATE_TRUNC(visit_date)</code>"], "correct": 1, "explain": "strftime форматує дату за шаблоном: %Y — рік, %m — місяць. У PostgreSQL для того самого є DATE_TRUNC('month', visit_date), у BigQuery — DATE_TRUNC(visit_date, MONTH)."}, {"q": "Чому дати в базі «Слота» записані як '2026-10-05', а не '05.10.2026'?", "options": ["Так красивіше", "У форматі «рік-місяць-день» дати порівнюються і сортуються правильно навіть як текст", "Інакше SQL не працює", "Це вимога закону"], "correct": 1, "explain": "Текст порівнюється посимвольно зліва направо. Коли рік стоїть першим, а місяць і день мають по дві цифри, порядок тексту збігається з порядком дат. '01.10.2026' &lt; '15.09.2026' як текст — істина, хоча жовтень пізніше за вересень."}, {"q": "Ти рахуєш записи по місяцях: <code>SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) FROM bookings</code>. Чого не вистачає?", "options": ["WHERE", "GROUP BY month", "HAVING", "LIMIT"], "correct": 1, "explain": "Без GROUP BY COUNT(*) порахує всі записи одним числом. GROUP BY month розкладе їх на купки за місяцем."}, {"q": "Що поверне <code>julianday('2026-10-31') - julianday('2026-10-01')</code>?", "options": ["'2026-10-30'", "30", "1", "Помилку"], "correct": 1, "explain": "julianday перетворює дату на номер дня. Різниця двох таких номерів — кількість днів між датами. У PostgreSQL дати можна просто відняти: '2026-10-31'::date - '2026-10-01'::date."}, {"q": "Ти написав <code>WHERE visit_date &gt;= '2026-12-01'</code>, а хотів записи з 1 січня. Чому запит нічого не знайшов?", "options": ["Неправильна назва стовпця", "Дата '2026-12-01' — це 1 грудня: місяць стоїть посередині. А дані в базі закінчуються 31 жовтня", "Треба писати без лапок", "BETWEEN обов'язковий"], "correct": 1, "explain": "У форматі «рік-місяць-день» місяць — друга частина. '2026-01-01' — 1 січня, '2026-12-01' — 1 грудня. Найчастіша помилка з датами — переплутати місяць і день."}] });</script>
+<script src="/assets/lab/lab.js?v=17"></script>
+<script>LAB.initLesson({ quiz: [{"q": "Як у SQLite отримати з дати '2026-10-05' місяць у форматі '2026-10'?", "options": ["<code>MONTH(visit_date)</code>", "<code>strftime('%Y-%m', visit_date)</code>", "<code>visit_date / 30</code>", "<code>DATE_TRUNC(visit_date)</code>"], "correct": 1, "explain": "strftime форматує дату за шаблоном: %Y - рік, %m - місяць. У PostgreSQL для того самого є DATE_TRUNC('month', visit_date), у BigQuery - DATE_TRUNC(visit_date, MONTH)."}, {"q": "Чому дати в базі «Слота» записані як '2026-10-05', а не '05.10.2026'?", "options": ["Так красивіше", "У форматі «рік-місяць-день» дати порівнюються і сортуються правильно навіть як текст", "Інакше SQL не працює", "Це вимога закону"], "correct": 1, "explain": "Текст порівнюється посимвольно зліва направо. Коли рік стоїть першим, а місяць і день мають по дві цифри, порядок тексту збігається з порядком дат. '01.10.2026' &lt; '15.09.2026' як текст - істина, хоча жовтень пізніше за вересень."}, {"q": "Ти рахуєш записи по місяцях: <code>SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) FROM bookings</code>. Чого не вистачає?", "options": ["WHERE", "GROUP BY month", "HAVING", "LIMIT"], "correct": 1, "explain": "Без GROUP BY COUNT(*) порахує всі записи одним числом. GROUP BY month розкладе їх на купки за місяцем."}, {"q": "Що поверне <code>julianday('2026-10-31') - julianday('2026-10-01')</code>?", "options": ["'2026-10-30'", "30", "1", "Помилку"], "correct": 1, "explain": "julianday перетворює дату на номер дня. Різниця двох таких номерів - кількість днів між датами. У PostgreSQL дати можна просто відняти: '2026-10-31'::date - '2026-10-01'::date."}, {"q": "Ти написав <code>WHERE visit_date &gt;= '2026-12-01'</code>, а хотів записи з 1 січня. Чому запит нічого не знайшов?", "options": ["Неправильна назва стовпця", "Дата '2026-12-01' - це 1 грудня: місяць стоїть посередині. А дані в базі закінчуються 31 жовтня", "Треба писати без лапок", "BETWEEN обов'язковий"], "correct": 1, "explain": "У форматі «рік-місяць-день» місяць - друга частина. '2026-01-01' - 1 січня, '2026-12-01' - 1 грудня. Найчастіша помилка з датами - переплутати місяць і день."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 </body>
 </html>

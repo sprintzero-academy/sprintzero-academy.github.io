@@ -11,8 +11,8 @@
 <meta property="og:title" content="Сертифікат Sprint Zero Academy">
 <meta property="og:description" content="Курс «Продакт з нуля»: 12 тижнів практики, 36 уроків, 12 робочих артефактів.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sz/site.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sz/site.css?v=9">
 <link rel="stylesheet" href="/assets/sz/cert.css?v=1">
 </head>
 <body class="site">
@@ -43,9 +43,9 @@
         ? '<div class="s-banner bad"><b>Сертифікат анульовано</b><span>№ ' + esc(c.number) + '. Він більше не підтверджує проходження курсу.</span></div>'
         : '<div class="s-banner ok">' + check + '<div><b>Сертифікат дійсний</b><span>Виданий Sprint Zero Academy · № ' + esc(c.number) + " · " + SZCert.date(c.issued_at) + "</span></div></div>") +
         '<div class="s-cert-grid"><div class="szc-box szc-print" id="cert"></div>' +
-        '<aside class="s-side"><div><span class="s-kicker">ВЛАСНИК</span><h1>' + esc(c.name_uk) + "</h1><span class=\"s-muted\">" + esc(c.name_lat) + '</span><p>пройшов(-ла) курс «Продакт з нуля»</p></div>' +
+        '<aside class="s-side"><div><span class="s-kicker">Власник</span><h1>' + esc(c.name_uk) + "</h1><span class=\"s-muted\">" + esc(c.name_lat) + '</span><p>пройшов(-ла) курс «Продакт з нуля»</p></div>' +
         (c.revoked ? "" : '<div class="s-btns"><button class="s-btn y" type="button" id="pdf">Завантажити PDF</button><a class="s-btn" target="_blank" rel="noopener" href="' + esc(SZCert.linkedIn(c)) + '">Додати в LinkedIn</a><button class="s-btn" type="button" id="copy">Скопіювати посилання</button></div>') +
-        '<div class="s-box"><span class="s-kicker">ЩО ВХОДИЛО В КУРС</span><ul><li>36 уроків за 12 тижнів</li><li>12 робочих артефактів: від карти стейкхолдерів до PRD і roadmap</li><li>Підсумковий тест і фінальна продуктова стратегія</li></ul></div>' +
+        '<div class="s-box"><span class="s-kicker">Що входило в курс</span><ul><li>36 уроків за 12 тижнів</li><li>12 робочих артефактів: від карти стейкхолдерів до PRD і roadmap</li><li>Підсумковий тест і фінальна продуктова стратегія</li></ul></div>' +
         '<div class="s-box"><b>Хочеш так само?</b><span class="s-muted">Курс «Продакт з нуля» безкоштовний. Почни з першого уроку вже сьогодні.</span><a href="/pm/?utm_source=certificate&utm_medium=referral&utm_campaign=' + esc(c.number) + '">Почати безкоштовно →</a></div></aside></div>';
       SZCert.mount(document.getElementById("cert"), c);
       var pdf = document.getElementById("pdf");
@@ -58,6 +58,6 @@
     .catch(function () { app.innerHTML = '<div class="s-banner bad"><b>Не вдалося перевірити сертифікат</b><span>Перевір інтернет і онови сторінку.</span></div>'; });
 })();
 </script>
-<script src="/assets/sz/footer.js?v=2"></script>
+<script src="/assets/sz/footer.js?v=3"></script>
 </body>
 </html>

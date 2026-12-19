@@ -8,14 +8,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мій зошит</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=23">
-<link rel="stylesheet" href="assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/v2.css?v=23">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
 <body class="v2" data-root="">
 <header class="hd"><div class="in">
@@ -105,7 +105,7 @@
   }
 
   function asText() {
-    let out = "Продакт з нуля — мій зошит\n";
+    let out = "Продакт з нуля - мій зошит\n";
     COURSE.weeks.forEach((w) => {
       const items = w.lessons.map((l) => ({ l, d: lessonData(l.id) })).filter((x) => x.d.has);
       if (!items.length) return;
@@ -113,7 +113,7 @@
       items.forEach(({ l, d }) => {
         out += `\n### ${l.code} ${l.title}\n`;
         if (d.notes) out += `\nНотатки:\n${d.notes}\n`;
-        if (d.hls.length) out += `\nВиділення:\n` + d.hls.map((h) => `— «${h.quote}»${h.comment ? `\n  ${h.comment}` : ""}`).join("\n") + "\n";
+        if (d.hls.length) out += `\nВиділення:\n` + d.hls.map((h) => `- «${h.quote}»${h.comment ? `\n  ${h.comment}` : ""}`).join("\n") + "\n";
         if (d.fields.length) out += `\nВідповіді:\n` + d.fields.map((f) => `${f.label}:\n${f.v}`).join("\n\n") + "\n";
       });
     });
@@ -155,6 +155,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 </body>
 </html>

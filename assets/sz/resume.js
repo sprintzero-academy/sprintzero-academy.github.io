@@ -12,7 +12,7 @@ window.SZResume = (function () {
     try { localStorage.setItem(prefix + "-last-v1", JSON.stringify({ l: lessonId, s: screen.id, n: screen.dataset.name || "", t: Date.now() })); } catch (e) {}
   }
 
-  /* lessons: [{id, code, title, ...}] у порядку курсу; isDone(id); open(l) — чи урок доступний */
+  /* lessons: [{id, code, title, ...}] у порядку курсу; isDone(id); open(l) - чи урок доступний */
   function state(prefix, lessons, isDone, open) {
     open = open || function () { return true; };
     var avail = lessons.filter(open);
@@ -48,7 +48,7 @@ window.SZResume = (function () {
     row.classList.add("is-here");
     a.setAttribute("aria-label", (st.stoppedIn ? "Ти тут: " : "Далі: ") + "урок " + st.here.code + " " + st.here.title);
     drawArrow(row);
-    /* урок нижче екрана — прокручуємо до нього (якщо не відкрили конкретний тиждень за посиланням) */
+    /* урок нижче екрана - прокручуємо до нього (якщо не відкрили конкретний тиждень за посиланням) */
     if (!location.hash && row.getBoundingClientRect().top > window.innerHeight - 80) setTimeout(function () { row.scrollIntoView({ block: "center" }); }, 50);
     var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { drawArrow(row); }, 120); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawArrow(row); });

@@ -3,7 +3,7 @@
    2) Режим «дивитися як юзер» для адміна: підміняє дані курсу даними студента, тільки читання. */
 (function () {
   var LS = window.localStorage;
-  /* префікси даних курсів: pmz — «Продакт з нуля», sqlz — SQL, biz — BI */
+  /* префікси даних курсів: pmz - «Продакт з нуля», sqlz - SQL, biz - BI */
   var KEYRE = /^(pmz|sqlz|biz)-/;
   function isCourseKey(k) { return KEYRE.test(String(k)); }
   var SZB = window.SZB = { dirty: {}, events: [], viewAs: null, listeners: [], isCourseKey: isCourseKey };

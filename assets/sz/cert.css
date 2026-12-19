@@ -1,7 +1,7 @@
 /* Сертифікат Sprint Zero: 1200×848, друк на A4 альбомно. */
 .szc-box { position: relative; width: 100%; overflow: hidden; border-radius: 10px; }
 .szc-scale { width: 1200px; height: 848px; transform-origin: top left; }
-.szc { position: relative; width: 1200px; height: 848px; box-sizing: border-box; padding: 28px; background: #121212; color: #F4F1EA; font-family: Inter, system-ui, sans-serif; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.szc { position: relative; width: 1200px; height: 848px; box-sizing: border-box; padding: 28px; background: #121212; color: #F4F1EA; font-family: Manrope, system-ui, sans-serif; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .szc-ring { position: absolute; right: -170px; top: -170px; width: 520px; height: 520px; border-radius: 50%; border: 56px solid #FFD43B; opacity: .08; }
 .szc-in { position: relative; height: 100%; box-sizing: border-box; border: 1px solid #3A3A3A; border-radius: 6px; padding: 52px 64px 44px; display: flex; flex-direction: column; }
 .szc-top { display: flex; justify-content: space-between; align-items: center; }

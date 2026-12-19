@@ -239,7 +239,7 @@
   var Q = [
     { k: "role", q: "Хто ти зараз?", o: ["Студент(ка)", "Переходжу з іншої професії", "Початківець у продакті", "Працюю поруч із продуктом: дизайн, розробка, маркетинг", "Просто цікаво"] },
     { k: "goal", q: "Яка твоя головна ціль?", o: ["Знайти першу роботу продактом", "Рости в поточній ролі", "Розібратися, чим займається продакт", "Запустити власний продукт"] },
-    { k: "hours", q: "Скільки годин на тиждень готовий(-а) приділяти?", o: ["До 2 годин", "2–4 години", "4–6 годин", "Більше 6 годин"] }
+    { k: "hours", q: "Скільки годин на тиждень готовий(-а) приділяти?", o: ["До 2 годин", "2-4 години", "4-6 годин", "Більше 6 годин"] }
   ];
   function progressCount() { var p = jget("pmz-progress-v1", {}); return Object.keys((p && p.done) || {}).length; }
   function needOnboarding() { return course === "pm" && !B.viewAs && !B.rawGet("sz-onboarding") && !(SZ.profile && SZ.profile.onboarding && Object.keys(SZ.profile.onboarding).length) && progressCount() === 0; }
@@ -253,13 +253,13 @@
       if (step === 0) {
         box.innerHTML = '<span class="sz-eyebrow">Ласкаво просимо до Sprint Zero</span><h2>Продакт з нуля: що на тебе чекає</h2>' +
           '<ul class="sz-list"><li><b>12 тижнів, 36 уроків.</b> Щотижня два уроки теорії і практика.</li>' +
-          '<li><b>3–4 години на тиждень.</b> Проходиш у своєму темпі, прогрес зберігається.</li>' +
-          '<li><b>Наскрізний продукт «Слот».</b> Весь курс ти — продакт сервісу онлайн-запису для барбершопів.</li>' +
+          '<li><b>3-4 години на тиждень.</b> Проходиш у своєму темпі, прогрес зберігається.</li>' +
+          '<li><b>Наскрізний продукт «Слот».</b> Весь курс ти - продакт сервісу онлайн-запису для барбершопів.</li>' +
           '<li><b>На виході:</b> портфоліо з 12 робочих артефактів, продуктова стратегія і сертифікат.</li></ul>' +
           '<div class="sz-actions"><button type="button" class="btn" data-go>Далі: 3 короткі питання</button></div>';
         $("[data-go]", box).addEventListener("click", function () { step = 1; render(); });
       } else if (step === 1) {
-        box.innerHTML = '<span class="sz-eyebrow">Крок 2 з 3 · Знайомство</span><h2>Розкажи трохи про себе</h2><p class="sz-muted">Це допоможе зробити курс кращим. Відповіді бачить тільки автор курсу.</p>' +
+        box.innerHTML = '<span class="sz-eyebrow">Крок 2 з 3: знайомство</span><h2>Розкажи трохи про себе</h2><p class="sz-muted">Це допоможе зробити курс кращим. Відповіді бачить тільки автор курсу.</p>' +
           Q.map(function (q) {
             return '<fieldset class="sz-q"><legend>' + q.q + '</legend><div class="sz-opts">' + q.o.map(function (o) {
               return '<button type="button" class="sz-opt" data-k="' + q.k + '" data-v="' + esc(o) + '" aria-pressed="false">' + esc(o) + "</button>";
@@ -312,8 +312,8 @@
     if (lessonId !== "01-1" || B.viewAs || B.rawGet("sz-tips")) return;
     var tips = [
       { sel: "#ls-steps", t: "Урок поділений на 4 кроки. Смужка показує, де ти зараз. Можна повертатися до будь-якого кроку." },
-      { sel: ".wb-fab", t: "Виділи будь-який текст в уроці, щоб підсвітити його або додати коментар. Тут — усі твої нотатки до уроку." },
-      { sel: ".sz-acct", t: "Тут твій акаунт. Відповіді й прогрес зберігаються автоматично. Наприкінці кожного уроку — коротка оцінка: вона дуже допомагає покращувати курс." }
+      { sel: ".wb-fab", t: "Виділи будь-який текст в уроці, щоб підсвітити його або додати коментар. Тут - усі твої нотатки до уроку." },
+      { sel: ".sz-acct", t: "Тут твій акаунт. Відповіді й прогрес зберігаються автоматично. Наприкінці кожного уроку - коротка оцінка: вона дуже допомагає покращувати курс." }
     ];
     var i = 0, pop = null;
     function show() {
@@ -528,8 +528,8 @@
   }
 
   /* ---------- підвал: окремий скрипт, щоб працював і на сторінках без app.js ---------- */
-  if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=2"; document.body.appendChild(fs); }
-  if (!/^\/admin\//.test(location.pathname)) { var cs = document.createElement("script"); cs.src = "/assets/sz/chat.js?v=1"; document.body.appendChild(cs); }
+  if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=3"; document.body.appendChild(fs); }
+  if (!/^\/admin\//.test(location.pathname)) { var cs = document.createElement("script"); cs.src = "/assets/sz/chat.js?v=2"; document.body.appendChild(cs); }
 
   initViewAs();
   initSelfCheck();

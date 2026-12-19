@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Збирає урок у новому кроковому форматі.
-Шаблон V2/<id>.html: перший рядок — JSON-мета в коментарі, далі екрани.
-<take sel="#essence" i="1-3"></take> — діти секції оригіналу з індексами 1..3 (h2 має індекс 0).
-<take sel="#history > ol.timeline" add="a|b"></take> — сам елемент; add — data-add для li.
+Шаблон V2/<id>.html: перший рядок - JSON-мета в коментарі, далі екрани.
+<take sel="#essence" i="1-3"></take> - діти секції оригіналу з індексами 1..3 (h2 має індекс 0).
+<take sel="#history > ol.timeline" add="a|b"></take> - сам елемент; add - data-add для li.
 """
 import sys, re, json, pathlib
 from bs4 import BeautifulSoup
@@ -49,20 +49,20 @@ def build(lid):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Урок {meta['code']} · {meta['title']}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/style.css?v={VER}">
 <link rel="stylesheet" href="../assets/v2.css?v={VER}">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
   <div class="ls-bar">
     <div class="l"><a class="ls-close" href="../program.html#week-{meta['week']}" aria-label="До програми"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
-    <span class="ls-title">Урок {meta['code']} · <b>{meta['title']}</b></span></div>
+    <span class="ls-title">Урок {meta['code']}: <b>{meta['title']}</b></span></div>
     <span class="ls-count" id="ls-count"></span>
   </div>
   <div class="ls-steps" id="ls-steps"></div>
@@ -80,7 +80,7 @@ def build(lid):
 <script>{script}
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 </body>
 </html>
 """

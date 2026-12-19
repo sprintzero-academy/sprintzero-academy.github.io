@@ -1,6 +1,6 @@
 /* Інтерактивні інструменти уроків: перевірка числових відповідей, калькулятор юніт-економіки, когортна таблиця. */
 const Tools = (() => {
-  const fmt = (n, d = 0) => (isFinite(n) ? n.toLocaleString("uk-UA", { maximumFractionDigits: d, minimumFractionDigits: d }) : "—");
+  const fmt = (n, d = 0) => (isFinite(n) ? n.toLocaleString("uk-UA", { maximumFractionDigits: d, minimumFractionDigits: d }) : "-");
   const num = (v) => parseFloat(String(v).replace(/\s/g, "").replace(",", "."));
 
   /* ---------- Перевірка числових відповідей ---------- */
@@ -51,7 +51,7 @@ const Tools = (() => {
       out("life", isFinite(life) ? `${fmt(life, 1)} міс` : "∞");
       out("ltv", isFinite(ltv) ? `${fmt(ltv)} грн` : "∞");
       out("cac", `${fmt(cac)} грн`);
-      out("ratio", isFinite(ratio) ? `${fmt(ratio, 1)} : 1` : "—");
+      out("ratio", isFinite(ratio) ? `${fmt(ratio, 1)} : 1` : "-");
       out("payback", isFinite(payback) ? `${fmt(payback, 1)} міс` : "не окупається");
 
       const verdict = el.querySelector(".calc-verdict");
@@ -149,7 +149,7 @@ const Tools = (() => {
   }
 
   /* ---------- Калькулятор A/B-тесту (z-тест для двох часток) ---------- */
-  function erfc(x) { // наближення Абрамовіца–Стіган
+  function erfc(x) { // наближення Абрамовіца-Стіган
     const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
     const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
     return x >= 0 ? r : 2 - r;
@@ -166,12 +166,12 @@ const Tools = (() => {
       const pv = erfc(Math.abs(z) / Math.SQRT2);
       out("pa", `${fmt(pa * 100, 2)}%`); out("pb", `${fmt(pb * 100, 2)}%`);
       out("diff", `${pb - pa >= 0 ? "+" : ""}${fmt((pb - pa) * 100, 2)} п.п.`);
-      out("rel", isFinite(pa) && pa > 0 ? `${pb - pa >= 0 ? "+" : ""}${fmt(((pb - pa) / pa) * 100, 1)}%` : "—");
-      out("pv", !isFinite(pv) ? "—" : pv < 0.001 ? "< 0,001" : fmt(pv, 3));
+      out("rel", isFinite(pa) && pa > 0 ? `${pb - pa >= 0 ? "+" : ""}${fmt(((pb - pa) / pa) * 100, 1)}%` : "-");
+      out("pv", !isFinite(pv) ? "-" : pv < 0.001 ? "< 0,001" : fmt(pv, 3));
       const v = el.querySelector(".calc-verdict");
       if (!isFinite(pv)) { v.className = "calc-verdict mid"; v.textContent = "Введи кількість учасників і подій у кожній групі."; return; }
       if (pv < 0.05) { v.className = "calc-verdict good"; v.textContent = "Різниця статистично значуща: p-значення менше 0,05. Якби зміна нічого не давала, таку або більшу різницю ми бачили б рідше, ніж у 5% тестів."; }
-      else { v.className = "calc-verdict bad"; v.textContent = "Різниця не значуща: таку різницю легко отримати навіть тоді, коли зміна нічого не дає. Потрібно більше даних — або ефекту справді немає."; }
+      else { v.className = "calc-verdict bad"; v.textContent = "Різниця не значуща: таку різницю легко отримати навіть тоді, коли зміна нічого не дає. Потрібно більше даних - або ефекту справді немає."; }
     }
     el.querySelectorAll("input").forEach((i) => i.addEventListener("input", calc));
     el.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
@@ -199,7 +199,7 @@ const Tools = (() => {
       const ranked = scores.filter(isFinite).sort((a, b) => b - a);
       rows.forEach((tr, k) => {
         const s = scores[k], o = tr.querySelector("[data-score]");
-        o.textContent = isFinite(s) ? fmt(s, s < 10 ? 1 : 0) : "—";
+        o.textContent = isFinite(s) ? fmt(s, s < 10 ? 1 : 0) : "-";
         tr.classList.toggle("top", isFinite(s) && ranked.indexOf(s) < 3);
       });
     }

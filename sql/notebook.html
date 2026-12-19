@@ -8,15 +8,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Блокнот · SQL з нуля</title>
 <meta name="description" content="SQL з нуля: практичний курс Sprint Zero. Пишеш запити прямо в браузері до бази сервісу «Слот», кожна задача перевіряється автоматично.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=23">
-<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/lab/lab.css?v=12">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=25">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=23">
+<link rel="stylesheet" href="/assets/lab/lab.css?v=13">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
 <body class="v2" data-root="">
 <header class="hd"><div class="in">
@@ -27,7 +27,7 @@
 <div class="page-head" style="margin-bottom:0">
   <span class="label">Блокнот</span>
   <h1>Усе, що ти вже вивчив</h1>
-  <p class="muted">Команди, функції й оператори з відкритих уроків — з прикладами на базі «Слота» і пастками. Блокнот поповнюється з кожним новим уроком. Тримай його відкритим у сусідній вкладці, поки розв'язуєш задачі.</p>
+  <p class="muted">Команди, функції й оператори з відкритих уроків - з прикладами на базі «Слота» і пастками. Блокнот поповнюється з кожним новим уроком. Тримай його відкритим у сусідній вкладці, поки розв'язуєш задачі.</p>
 </div>
 <div class="nb-bar">
   <input type="search" id="nb-q" placeholder="Пошук: GROUP BY, NULL, частка, дата…" aria-label="Пошук у блокноті" autocomplete="off">
@@ -43,7 +43,7 @@
 </div></main>
 <footer class="ft"><div class="in"><span>SQL з нуля · Sprint Zero</span><span>Прогрес зберігається тільки в цьому браузері</span></div></footer>
 <script src="assets/course.js?v=12"></script>
-<script src="/assets/lab/lab.js?v=12"></script>
+<script src="/assets/lab/lab.js?v=13"></script>
 <script src="assets/notebook.js?v=@V@"></script>
 <script>
 (function () {
@@ -76,7 +76,7 @@
   }).join("");
   document.getElementById("nb-tables").innerHTML = Object.keys(C.schema).map(function (t) {
     var info = C.schema[t];
-    return '<div class="tbl-mini nb-tbl" data-hay="' + esc((t + " " + Object.keys(info).join(" ") + " " + Object.values(info).join(" ")).toLowerCase()) + '"><b>' + t + '</b><p class="muted" style="padding:8px 12px 0;margin:0;font-size:14px">' + esc(info._) + '</p><ul>' + Object.keys(info).filter(function (k) { return k !== "_"; }).map(function (k) { return "<li>" + k + " <small>— " + esc(info[k]) + "</small></li>"; }).join("") + "</ul></div>";
+    return '<div class="tbl-mini nb-tbl" data-hay="' + esc((t + " " + Object.keys(info).join(" ") + " " + Object.values(info).join(" ")).toLowerCase()) + '"><b>' + t + '</b><p class="muted" style="padding:8px 12px 0;margin:0;font-size:14px">' + esc(info._) + '</p><ul>' + Object.keys(info).filter(function (k) { return k !== "_"; }).map(function (k) { return "<li>" + k + " <small>- " + esc(info[k]) + "</small></li>"; }).join("") + "</ul></div>";
   }).join("");
   var q = document.getElementById("nb-q");
   q.addEventListener("input", function () {
@@ -91,6 +91,6 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 </body>
 </html>

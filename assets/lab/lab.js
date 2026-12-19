@@ -1,6 +1,6 @@
 /* Sprint Zero Lab: рушій практичних курсів (SQL, BI).
-   Структура курсу — у window.LAB_COURSE (файл course.js курсу).
-   Дані учня — у localStorage з префіксом курсу (sqlz-, biz-), boot.js/app.js синхронізують їх з акаунтом. */
+   Структура курсу - у window.LAB_COURSE (файл course.js курсу).
+   Дані учня - у localStorage з префіксом курсу (sqlz-, biz-), boot.js/app.js синхронізують їх з акаунтом. */
 const LAB = (() => {
   const C = window.LAB_COURSE;
   const P = C.key + "-";
@@ -95,11 +95,11 @@ const LAB = (() => {
       box.innerHTML = steps.map((name, i) => {
         const n = i + 1, list = inStep(n), pos = list.indexOf(cur);
         const pct = k > n ? 100 : k === n ? ((pos + 1) / list.length) * 100 : 0;
-        return `<button type="button" class="st ${k > n ? "done" : k === n ? "on" : ""}" data-jump="${n}"><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="nm">${n} · ${name}${k > n ? " ✓" : ""}</span></button>`;
+        return `<button type="button" class="st ${k > n ? "done" : k === n ? "on" : ""}" data-jump="${n}"><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="nm">${n}. ${name}${k > n ? " ✓" : ""}</span></button>`;
       }).join("");
       const cnt = document.getElementById("ls-count");
       if (k === 0) cnt.textContent = "Старт уроку";
-      else { const list = inStep(k); cnt.textContent = `Крок ${k} · екран ${list.indexOf(cur) + 1} з ${list.length}`; }
+      else { const list = inStep(k); cnt.textContent = `Крок ${k}, екран ${list.indexOf(cur) + 1} з ${list.length}`; }
     }
     function renderFoot() {
       const foot = document.getElementById("ls-foot");
@@ -149,7 +149,7 @@ const LAB = (() => {
       const want = location.hash.slice(1) || localStorage.getItem(K.pos(lessonId));
       const j = screens.findIndex((s) => s.id === want);
       show(j >= 0 ? j : 0);
-      /* браузер сам прокручує до елемента з #id — повертаємо екран на початок, щоб заголовок не ховався під шапкою */
+      /* браузер сам прокручує до елемента з #id - повертаємо екран на початок, щоб заголовок не ховався під шапкою */
       try { history.scrollRestoration = "manual"; } catch (e) {}
       requestAnimationFrame(() => window.scrollTo(0, 0));
       window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
@@ -254,7 +254,7 @@ const LAB = (() => {
     function table(r, max = 100) {
       if (!r.columns.length) return '<p class="sql-meta">Запит виконано, але він нічого не повернув.</p>';
       const rows = r.values.slice(0, max);
-      /* числовий стовпець (усі значення — числа або NULL): і заголовок, і значення праворуч */
+      /* числовий стовпець (усі значення - числа або NULL): і заголовок, і значення праворуч */
       const numCol = r.columns.map((_, k) => rows.length > 0 && rows.every((row) => row[k] === null || typeof row[k] === "number") && rows.some((row) => row[k] !== null));
       return `<div class="sql-tablewrap"><table class="sql-table"><thead><tr>${r.columns.map((c, k) => `<th class="${numCol[k] ? "num" : ""}" title="${esc(c)}">${esc(c)}</th>`).join("")}</tr></thead>
         <tbody>${rows.map((row) => `<tr>${row.map((v, k) => `<td class="${numCol[k] ? "num" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
@@ -351,7 +351,7 @@ const LAB = (() => {
       if (lost.length && got.values.length !== exp.values.length) return say(`Дякую! Але тут ${got.values.length > exp.values.length ? "забагато" : "не всі"} рядки: здається, не враховано ${lost[0]}.`, `В умові задачі є вимога до стовпця ${lost[0]}${C.schema ? "" : ""}, а в запиті цього стовпця немає.`);
       /* 5. частки й округлення */
       if (/100\.0|1\.0/.test(solSql) && !/\d\.\d/.test(stuSql) && got.values.some((r) => r.some((v) => v === 0)) ) return say("Дякую, але тут якісь нулі, так не буває.", "Схоже на цілочисельне ділення: ціле / ціле = ціле. Помнож на 100.0 (або 1.0).");
-      if (/\bROUND\s*\(/i.test(solSql) && !/\bROUND\s*\(/i.test(stuSql)) return say("Дякую! Округли, будь ласка, так читати легше.", "Додай ROUND(…, n) — скільки знаків після коми, сказано в умові.");
+      if (/\bROUND\s*\(/i.test(solSql) && !/\bROUND\s*\(/i.test(stuSql)) return say("Дякую! Округли, будь ласка, так читати легше.", "Додай ROUND(…, n) - скільки знаків після коми, сказано в умові.");
       if (got.values.length === 0) return say("Тут порожньо, а я точно знаю, що такі є.", "Запит нічого не знайшов. Перевір значення в умовах WHERE: як вони записані в базі (DISTINCT допоможе).");
       if (got.values.length !== exp.values.length) return say(got.values.length > exp.values.length ? "Дякую, але тут забагато рядків." : "Дякую, але тут не всі.", `Рядків: ${got.values.length}, а очікувалось ${exp.values.length}. Перевір умови WHERE${exp.values.length < got.values.length ? " і LIMIT" : ""}.`);
       return say("Дякую, але цифри не сходяться з тим, що я бачу.", "Кількість рядків і стовпців збігається, а значення ні. Перевір, які стовпці в SELECT, порядок стовпців і формули.");
@@ -433,14 +433,14 @@ const LAB = (() => {
     }
     function explainErr(m) {
       let x;
-      if ((x = /no such column: (.+)/.exec(m))) return `стовпця «${x[1]}» немає. Перевір назву (схема бази — кнопка «Схема» вгорі) і лапки: текст пишемо в одинарних лапках '…'.`;
+      if ((x = /no such column: (.+)/.exec(m))) return `стовпця «${x[1]}» немає. Перевір назву (схема бази - кнопка «Схема» вгорі) і лапки: текст пишемо в одинарних лапках '…'.`;
       if ((x = /no such table: (.+)/.exec(m))) return `таблиці «${x[1]}» немає. Таблиці бази: salons, masters, services, clients, bookings, payments.`;
       if (/syntax error/.test(m)) return `синтаксична помилка (${m}). Часті причини: пропущена кома між стовпцями, зайва кома перед FROM, незакриті лапки або дужки.`;
       if (/misuse of aggregate/.test(m)) return `агрегатну функцію використано там, де її не можна (${m}). Умову на агрегат пиши в HAVING, а не в WHERE.`;
       if (/ambiguous column name: (.+)/.test(m)) return `стовпець є в кількох таблицях (${m}). Вкажи таблицю: salons.city замість city.`;
       return m;
     }
-    /* Довідка: жовтий язичок справа → бічна панель «Схема бази | Блокнот» з пошуком. На телефоні — знизу. */
+    /* Довідка: жовтий язичок справа → бічна панель «Схема бази | Блокнот» з пошуком. На телефоні - знизу. */
     const Help = (() => {
       let panel, tab, cur = "schema", built = { schema: false, notes: false };
       const UIK = "sz-lab-help";
@@ -465,7 +465,7 @@ const LAB = (() => {
         document.body.appendChild(panel);
         tab = document.createElement("button");
         tab.type = "button"; tab.className = "lab-help-tab"; tab.setAttribute("aria-controls", "lab-help"); tab.setAttribute("aria-expanded", "false");
-        tab.innerHTML = "<span>Схема · Блокнот</span>";
+        tab.innerHTML = "<span>Схема і блокнот</span>";
         document.body.appendChild(tab);
         tab.addEventListener("click", () => (panel.hidden ? open() : close()));
         panel.querySelector(".lab-help-x").addEventListener("click", close);
@@ -505,7 +505,7 @@ const LAB = (() => {
             const cols = run(d, `PRAGMA table_info(${t})`).values;
             const n = run(d, `SELECT COUNT(*) FROM ${t}`).values[0][0];
             const info = (C.schema && C.schema[t]) || {};
-            return `<details class="lab-help-t" ${t === "salons" || t === "bookings" ? "open" : ""} data-hay="${esc((t + " " + (info._ || "")).toLowerCase())}"><summary><b>${t}</b><span class="sql-meta">${n.toLocaleString("uk-UA")} рядків</span></summary>${info._ ? `<p>${esc(info._)}</p>` : ""}<ul>${cols.map((c) => `<li data-hay="${esc((t + " " + c[1] + " " + (info[c[1]] || "")).toLowerCase())}"><code>${c[1]}</code>${info[c[1]] ? ` <span>— ${esc(info[c[1]])}</span>` : ""}</li>`).join("")}</ul></details>`;
+            return `<details class="lab-help-t" ${t === "salons" || t === "bookings" ? "open" : ""} data-hay="${esc((t + " " + (info._ || "")).toLowerCase())}"><summary><b>${t}</b><span class="sql-meta">${n.toLocaleString("uk-UA")} рядків</span></summary>${info._ ? `<p>${esc(info._)}</p>` : ""}<ul>${cols.map((c) => `<li data-hay="${esc((t + " " + c[1] + " " + (info[c[1]] || "")).toLowerCase())}"><code>${c[1]}</code>${info[c[1]] ? ` <span>- ${esc(info[c[1]])}</span>` : ""}</li>`).join("")}</ul></details>`;
           }).join("");
           filter();
         }).catch(() => { box.innerHTML = '<p class="sql-err">Не вдалося завантажити базу.</p>'; });

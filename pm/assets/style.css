@@ -1,4 +1,4 @@
-/* Layout: робочий зошит продакта — спокійний папір, чорнило, жовтий стікер як єдиний акцент */
+/* Layout: робочий зошит продакта - спокійний папір, чорнило, жовтий стікер як єдиний акцент */
 :root {
   --bg: #F2F3EF;
   --surface: #FFFFFF;
@@ -273,7 +273,7 @@ main { padding-block: 40px 72px; }
 .quote::before { content: "«"; position: absolute; left: 18px; top: 6px; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--draft-line); }
 .quote p { font-style: italic; font-size: 1.12rem; }
 .quote cite { font-style: normal; font-size: var(--step--1); color: var(--muted); }
-.quote cite::before { content: "— "; }
+.quote cite::before { content: "- "; }
 
 .timeline li { padding-bottom: 40px; gap: 12px; }
 .timeline li > b { font-size: 1.15rem; }
@@ -288,7 +288,7 @@ main { padding-block: 40px 72px; }
 .mistakes .fix { font-size: var(--step--1); color: var(--done); }
 .terms > div { padding: 16px 0; }
 
-/* «Що бачимо сьогодні» — жовтий стікер */
+/* «Що бачимо сьогодні» - жовтий стікер */
 .today { background: var(--note); color: var(--note-ink); border-radius: 3px; padding: 16px 20px 18px; display: grid; gap: 6px; transform: rotate(-0.6deg); box-shadow: 0 10px 18px -12px rgba(0,0,0,0.45); max-width: 58ch; }
 .today .label { display: block; color: var(--note-ink); opacity: 0.75; }
 .today p { color: var(--note-ink); }
@@ -626,3 +626,8 @@ th.sz-num, td.sz-num { text-align: right !important; font-variant-numeric: tabul
 
 /* перехід за #екран: заголовок не ховається під шапкою уроку */
 .lesson-body > section.screen { scroll-margin-top: 200px; }
+
+/* Мітки «теорія / 60 хв» звичайним текстом, без плашок */
+.tag, .tag.practice, .tag.draft { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted, inherit); font-family: inherit; font-size: 0.9rem; letter-spacing: 0; }
+.tag:not(:last-child)::after { content: ","; }
+.label, .table-wrap th, .role dt, .ring-label, .quad-legend .q span, .mx-axis-y span, .mx-axis-x { text-transform: none; letter-spacing: 0; }

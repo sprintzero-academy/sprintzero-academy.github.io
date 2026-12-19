@@ -1,4 +1,4 @@
-/* Кроковий формат уроку: один екран — одна думка, 4 кроки, прогрес і навігація. */
+/* Кроковий формат уроку: один екран - одна думка, 4 кроки, прогрес і навігація. */
 const Stepper = (() => {
   let screens = [], steps = [], idx = 0, lessonId = "", article;
   const KEY = (id) => `pmz-pos-${id}`;
@@ -22,11 +22,11 @@ const Stepper = (() => {
       const pos = list.indexOf(cur);
       const pct = k > n ? 100 : k === n ? ((pos + 1) / list.length) * 100 : 0;
       const state = k > n ? "done" : k === n ? "on" : "";
-      return `<button type="button" class="st ${state}" data-jump="${n}"><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="nm">${n} · ${name}${k > n ? " ✓" : ""}</span></button>`;
+      return `<button type="button" class="st ${state}" data-jump="${n}"><span class="track"><span class="fill" style="width:${pct}%"></span></span><span class="nm">${n}. ${name}${k > n ? " ✓" : ""}</span></button>`;
     }).join("");
     const cnt = document.getElementById("ls-count");
     if (k === 0) cnt.textContent = "Старт уроку";
-    else { const list = inStep(k); cnt.textContent = `Крок ${k} · екран ${list.indexOf(cur) + 1} з ${list.length}`; }
+    else { const list = inStep(k); cnt.textContent = `Крок ${k}, екран ${list.indexOf(cur) + 1} з ${list.length}`; }
   }
 
   function renderFoot() {
@@ -93,7 +93,7 @@ const Stepper = (() => {
     });
   }
 
-  /* Стрічка часу: показує одну епоху, над нею — перемикач років */
+  /* Стрічка часу: показує одну епоху, над нею - перемикач років */
   function initEras(rootEl) {
     rootEl.querySelectorAll(".eras").forEach((wrap) => {
       const items = [...wrap.querySelectorAll("ol.timeline > li")];
@@ -161,7 +161,7 @@ const Stepper = (() => {
     const want = location.hash.slice(1) || store.get(KEY(lessonId));
     const j = screens.findIndex((s) => s.id === want);
     show(j >= 0 ? j : 0);
-    /* браузер сам прокручує до елемента з #id — повертаємо екран на початок */
+    /* браузер сам прокручує до елемента з #id - повертаємо екран на початок */
     try { history.scrollRestoration = "manual"; } catch (e) {}
     requestAnimationFrame(() => window.scrollTo(0, 0));
     window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });

@@ -9,13 +9,13 @@
 <meta name="robots" content="noindex">
 <title>Панель автора · Sprint Zero</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/sz/site.css?v=8">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sz/site.css?v=9">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 <style>
 .a-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #262626; }
 .a-tabs button { font: 600 15px Inter, sans-serif; color: var(--s-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 14px; cursor: pointer; min-height: 44px; }
@@ -79,7 +79,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 </div></header>
 <main class="s-in s-main" id="app"><p class="s-muted">Завантажую…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 <script src="/pm/assets/course.js?v=20"></script>
 <script>
 (function () {
@@ -87,8 +87,8 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   var LESSONS = (window.PMZ && PMZ.lessons) || [];
   var LT = {}; LESSONS.forEach(function (l) { LT[l.id] = l.code + " " + l.title; });
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function dt(s) { if (!s) return "—"; var d = new Date(s); return d.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit", year: "2-digit" }) + " " + d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); }
-  function ago(s) { if (!s) return "—"; var m = (Date.now() - new Date(s)) / 60000; if (m < 60) return Math.round(m) + " хв тому"; if (m < 1440) return Math.round(m / 60) + " год тому"; return Math.round(m / 1440) + " дн тому"; }
+  function dt(s) { if (!s) return "-"; var d = new Date(s); return d.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit", year: "2-digit" }) + " " + d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); }
+  function ago(s) { if (!s) return "-"; var m = (Date.now() - new Date(s)) / 60000; if (m < 60) return Math.round(m) + " хв тому"; if (m < 1440) return Math.round(m / 60) + " год тому"; return Math.round(m / 1440) + " дн тому"; }
   function get(path) { return fetch(SZ.rest + path, { headers: SZ.headers() }).then(function (r) { if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }); }
   function send(method, path, body) { return fetch(SZ.rest + path, { method: method, headers: SZ.headers({ Prefer: "return=representation" }), body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
@@ -126,7 +126,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   var TABS = [["students", "Студенти"], ["messages", "Повідомлення"], ["funnel", "Воронка"], ["feedback", "Відгуки"], ["certs", "Сертифікати"], ["settings", "Налаштування"]];
   var cur = "students";
   function shell() {
-    var byName = function (u) { var s = data.students.find(function (x) { return x.id === u; }); return s ? (s.full_name || s.email) : "—"; };
+    var byName = function (u) { var s = data.students.find(function (x) { return x.id === u; }); return s ? (s.full_name || s.email) : "-"; };
     data.byName = byName;
     var active7 = data.students.filter(function (s) { return s.last_event_at && Date.now() - new Date(s.last_event_at) < 7 * 864e5; }).length;
     var avg = data.feedback.filter(function (f) { return f.scope !== "final" && f.rating; });
@@ -135,7 +135,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       "<div><b>" + active7 + "</b><span>активні за 7 днів</span></div>" +
       "<div><b>" + data.students.filter(function (s) { return s.lessons_done >= 3; }).length + "</b><span>пройшли перший тиждень</span></div>" +
       "<div><b>" + data.certs.filter(function (c) { return !c.revoked_at; }).length + "</b><span>сертифікатів видано</span></div>" +
-      "<div><b>" + (avg.length ? (avg.reduce(function (a, f) { return a + f.rating; }, 0) / avg.length).toFixed(1) : "—") + "</b><span>середня оцінка уроків (" + avg.length + ")</span></div>" +
+      "<div><b>" + (avg.length ? (avg.reduce(function (a, f) { return a + f.rating; }, 0) / avg.length).toFixed(1) : "-") + "</b><span>середня оцінка уроків (" + avg.length + ")</span></div>" +
       '</div><div class="a-tabs" role="tablist">' + TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="' + (t[0] === cur) + '">' + t[1] + (t[0] === "messages" && chat.unread ? ' <span class="m-dot">' + chat.unread + "</span>" : "") + "</button>"; }).join("") + '</div><div id="tab"></div>';
     app.querySelectorAll("[data-t]").forEach(function (b) { b.addEventListener("click", function () { cur = b.dataset.t; shell(); }); });
     ({ students: tStudents, messages: tMessages, funnel: tFunnel, feedback: tFeedback, certs: tCerts, settings: tSettings })[cur](document.getElementById("tab"));
@@ -151,7 +151,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       box.querySelector("#cnt").textContent = list.length + " з " + data.students.length;
       box.querySelector("#rows").innerHTML = list.length ? list.map(function (s) {
         var ob = s.onboarding || {};
-        return '<tr class="click" data-u="' + s.id + '"><td><b>' + esc(s.full_name || "—") + '</b><br><span class="s-muted">' + esc(s.email) + "</span></td><td>" + dt(s.created_at) + "</td><td>" + ago(s.last_event_at || s.last_seen_at) + '</td><td class="num">' + s.lessons_done + ' / 36</td><td><div class="a-bar"><i style="width:' + (s.lessons_done / 36 * 100) + '%"></i></div></td><td>' + (ob.role ? '<span class="a-chip">' + esc(ob.role) + '</span><span class="a-chip">' + esc(ob.goal) + '</span><span class="a-chip">' + esc(ob.hours) + "</span>" : '<span class="s-muted">—</span>') + "</td><td>" + esc((s.utm && (s.utm.utm_source || s.utm.ref)) || "—") + "</td><td>" + (s.marketing_consent ? "так" : "ні") + "</td><td>" + esc(s.cert_number || "—") + "</td></tr>";
+        return '<tr class="click" data-u="' + s.id + '"><td><b>' + esc(s.full_name || "-") + '</b><br><span class="s-muted">' + esc(s.email) + "</span></td><td>" + dt(s.created_at) + "</td><td>" + ago(s.last_event_at || s.last_seen_at) + '</td><td class="num">' + s.lessons_done + ' / 36</td><td><div class="a-bar"><i style="width:' + (s.lessons_done / 36 * 100) + '%"></i></div></td><td>' + (ob.role ? '<span class="a-chip">' + esc(ob.role) + '</span><span class="a-chip">' + esc(ob.goal) + '</span><span class="a-chip">' + esc(ob.hours) + "</span>" : '<span class="s-muted">-</span>') + "</td><td>" + esc((s.utm && (s.utm.utm_source || s.utm.ref)) || "-") + "</td><td>" + (s.marketing_consent ? "так" : "ні") + "</td><td>" + esc(s.cert_number || "-") + "</td></tr>";
       }).join("") : '<tr><td colspan="9" class="a-empty">Поки що немає студентів</td></tr>';
       box.querySelectorAll("tr[data-u]").forEach(function (tr) { tr.addEventListener("click", function () { openStudent(tr.dataset.u); }); });
     }
@@ -172,8 +172,8 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       var lids = Object.keys(wb.fields || {}).concat(Object.keys(wb.notes || {})).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
       box.innerHTML = '<div class="a-panel"><div class="a-row" style="justify-content:space-between"><h2>' + esc(s.full_name || s.email) + '</h2><div class="a-row"><button class="s-btn y" type="button" id="va">Дивитися як студент</button><button class="a-mini" type="button" id="cl">Закрити</button></div></div>' +
         '<dl class="a-ans"><dt>Email</dt><dd>' + esc(s.email) + "</dd><dt>Реєстрація</dt><dd>" + dt(s.created_at) + "</dd><dt>Остання активність</dt><dd>" + dt(s.last_event_at || s.last_seen_at) + "</dd>" +
-        "<dt>Анкета</dt><dd>" + (ob.role ? esc(ob.role) + " · " + esc(ob.goal) + " · " + esc(ob.hours) : "—") + "</dd><dt>Джерело</dt><dd>" + esc(JSON.stringify(s.utm || {})) + "</dd>" +
-        "<dt>Пройдені уроки</dt><dd>" + (Object.keys(done).sort().map(function (l) { return '<span class="a-chip y">' + esc(l.replace("-", ".").replace(/^0/, "")) + "</span>"; }).join("") || "—") + "</dd></dl>" +
+        "<dt>Анкета</dt><dd>" + (ob.role ? esc(ob.role) + " · " + esc(ob.goal) + " · " + esc(ob.hours) : "-") + "</dd><dt>Джерело</dt><dd>" + esc(JSON.stringify(s.utm || {})) + "</dd>" +
+        "<dt>Пройдені уроки</dt><dd>" + (Object.keys(done).sort().map(function (l) { return '<span class="a-chip y">' + esc(l.replace("-", ".").replace(/^0/, "")) + "</span>"; }).join("") || "-") + "</dd></dl>" +
         (fb.length ? "<h3>Відгуки</h3>" + fb.map(function (f) { return '<p style="margin:0"><span class="a-chip">' + esc(f.scope + " " + f.ref) + "</span> <b>" + f.rating + "</b> " + esc(f.comment || "") + "</p>"; }).join("") : "") +
         "<h3>Відповіді і нотатки</h3>" + (lids.length ? lids.map(function (lid) {
           var f = (wb.fields || {})[lid] || {}, keys = Object.keys(f).filter(function (k) { return !f[k].hidden; }).sort(function (a, b) { return (f[a].order || 0) - (f[b].order || 0); });
@@ -181,7 +181,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
           return "<details><summary><b>" + esc(LT[lid] || lid) + '</b> <span class="s-muted">· полів: ' + keys.length + (hl.length ? " · виділень: " + hl.length : "") + "</span></summary><dl class=\"a-ans\" style=\"margin:10px 0 16px\">" +
             keys.map(function (k) { return "<dt>" + esc(f[k].label || k) + "</dt><dd>" + esc(f[k].v) + "</dd>"; }).join("") +
             (wb.notes && wb.notes[lid] ? "<dt>Нотатки</dt><dd>" + esc(wb.notes[lid]) + "</dd>" : "") +
-            hl.map(function (h) { return "<dt>Виділення</dt><dd>«" + esc(h.quote) + "»" + (h.comment ? " — " + esc(h.comment) : "") + "</dd>"; }).join("") + "</dl></details>";
+            hl.map(function (h) { return "<dt>Виділення</dt><dd>«" + esc(h.quote) + "»" + (h.comment ? " - " + esc(h.comment) : "") + "</dd>"; }).join("") + "</dl></details>";
         }).join("") : '<p class="s-muted">Поки що немає відповідей</p>') + "</div>";
       box.querySelector("#cl").addEventListener("click", function () { box.innerHTML = ""; });
       box.querySelector("#va").addEventListener("click", function () {
@@ -210,7 +210,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       LESSONS.map(function (l) {
         var n = Object.keys(data.progress).filter(function (u) { return data.progress[u][l.id]; }).length;
         var fr = data.feedback.filter(function (f) { return (f.scope === "lesson" && f.ref === l.id) || (f.scope === "week" && /-3$/.test(l.id) && f.ref === String(l.week.n)); });
-        var avg = fr.length ? (fr.reduce(function (a, f) { return a + f.rating; }, 0) / fr.length).toFixed(1) + " (" + fr.length + ")" : "—";
+        var avg = fr.length ? (fr.reduce(function (a, f) { return a + f.rating; }, 0) / fr.length).toFixed(1) + " (" + fr.length + ")" : "-";
         return "<tr><td>" + esc(l.code + " " + l.title) + '</td><td class="num">' + n + '</td><td class="num">' + avg + '</td><td style="width:40%"><div class="a-bar"><i style="width:' + (n / users * 100) + '%"></i></div></td></tr>';
       }).join("") + "</tbody></table></div>";
   }
@@ -219,7 +219,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     var f = data.feedback;
     box.innerHTML = '<div class="a-tbl-wrap"><table class="a-tbl"><thead><tr><th>Дата</th><th>Студент</th><th>Що</th><th class="num">Оцінка</th><th>Коментар</th></tr></thead><tbody>' +
       (f.length ? f.map(function (x) {
-        var what = x.scope === "lesson" ? "Урок " + (LT[x.ref] || x.ref) : x.scope === "week" ? "Тиждень " + x.ref : "Фінал: порекомендує курс (0–10)";
+        var what = x.scope === "lesson" ? "Урок " + (LT[x.ref] || x.ref) : x.scope === "week" ? "Тиждень " + x.ref : "Фінал: порекомендує курс (0-10)";
         return "<tr><td>" + dt(x.created_at) + "</td><td>" + esc(data.byName(x.user_id)) + "</td><td>" + esc(what) + '</td><td class="num"><b>' + x.rating + "</b></td><td>" + esc(x.comment || "") + "</td></tr>";
       }).join("") : '<tr><td colspan="5" class="a-empty">Відгуків поки немає</td></tr>') + "</tbody></table></div>";
   }

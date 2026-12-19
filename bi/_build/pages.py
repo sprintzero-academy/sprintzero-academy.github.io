@@ -13,15 +13,15 @@ HEAD = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>@TITLE@</title>
 <meta name="description" content="BI-аналітик з нуля: практичний курс Sprint Zero. Від питання бізнесу до дашборду в Looker Studio і основ Power BI.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/pm/assets/style.css?v=23">
-<link rel="stylesheet" href="/pm/assets/v2.css?v=20">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/pm/assets/style.css?v=25">
+<link rel="stylesheet" href="/pm/assets/v2.css?v=23">
 <link rel="stylesheet" href="/assets/lab/lab.css?v=@V@">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 </head>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">
@@ -34,7 +34,7 @@ FOOT = '''<footer class="ft"><div class="in"><span>BI-аналітик з нул
 <script src="/assets/lab/lab.js?v=@V@"></script>
 @SCRIPT@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 </body>
 </html>
 '''
@@ -53,9 +53,9 @@ INDEX_MAIN = '''
 <main class="home">
   <section class="home-hero">
     <div>
-      <span class="eyebrow">Курс BI-аналітики · 4 тижні · 12 уроків</span>
+      <span class="eyebrow">Курс BI-аналітики, 4 тижні, 12 уроків</span>
       <h1>BI-аналітик з&nbsp;нуля</h1>
-      <p class="lead">Від питання бізнесу до дашборду, якому вірять. Метрики, модель даних, візуалізація і сторітелінг на даних сервісу «Слот». Основний інструмент — Looker Studio (безкоштовний, працює в браузері на будь-якому комп'ютері), плюс основи Power BI для вакансій, де просять саме його.</p>
+      <p class="lead">Від питання бізнесу до дашборду, якому вірять. Метрики, модель даних, візуалізація і сторітелінг на даних сервісу «Слот». Основний інструмент - Looker Studio (безкоштовний, працює в браузері на будь-якому комп'ютері), плюс основи Power BI для вакансій, де просять саме його.</p>
       <div class="actions"><a class="btn" href="program.html">Програма курсу</a><a class="btn ghost" href="/sql/">Спершу пройти SQL</a></div>
       <p class="lab-beta">Курс у розробці. Перед ним варто пройти «SQL з нуля»: дані для дашбордів готуються саме запитами.</p>
     </div>
@@ -96,7 +96,7 @@ SANDBOX_MAIN = '''<main><div class="wrap" style="display:flex;flex-direction:col
 <div class="page-head" style="margin-bottom:0">
   <span class="label">Пісочниця</span>
   <h1>Вільні запити до бази «Слота»</h1>
-  <p class="muted">Пиши будь-які запити на читання. Текст зберігається автоматично. Назви таблиць і стовпців — у схемі.</p>
+  <p class="muted">Пиши будь-які запити на читання. Текст зберігається автоматично. Назви таблиць і стовпців - у схемі.</p>
   <div><button type="button" class="btn ghost sm" data-schema>Схема бази</button></div>
 </div>
 <div class="sql-box" data-task="free">

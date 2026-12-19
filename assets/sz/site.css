@@ -1,7 +1,7 @@
 /* Sprint Zero: стиль сторінок платформи (головна, сертифікат, документи, адмінка). */
 :root { --s-bg: #0C0C0C; --s-surface: #161616; --s-line: #2A2A2A; --s-ink: #F4F1EA; --s-muted: #A8A49C; --s-y: #FFD43B; --s-ok: #7CE0A3; --s-bad: #FF8A80; }
 * { box-sizing: border-box; }
-body.site { margin: 0; background: var(--s-bg); color: var(--s-ink); font: 16px/1.55 Inter, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+body.site { margin: 0; background: var(--s-bg); color: var(--s-ink); font: 16px/1.55 Manrope, system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
 .site a { color: var(--s-y); }
 .site a:hover { color: #FFE27A; }
 .s-in { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
@@ -30,7 +30,7 @@ body.site { margin: 0; background: var(--s-bg); color: var(--s-ink); font: 16px/
 .s-side h1 { margin: 6px 0 2px; font: 600 28px/1.2 Unbounded, sans-serif; }
 .s-side p { margin: 6px 0 0; color: #D9D5CC; }
 .s-btns { display: flex; flex-direction: column; gap: 10px; }
-.s-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid #3A3A3A; background: #1E1E1E; color: var(--s-ink) !important; font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.s-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 8px; border: 1px solid #3A3A3A; background: #1E1E1E; color: var(--s-ink) !important; font: 600 15px Manrope, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 .s-btn:hover { border-color: #5A5A5A; }
 .s-btn.y { background: var(--s-y); border-color: var(--s-y); color: #121212 !important; }
 .s-btn.y:hover { background: #FFE27A; }
@@ -155,3 +155,6 @@ body.site::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
 .h-sub { margin: 4px 0 0 !important; font-size: 15px !important; color: var(--s-ink) !important; font-weight: 600; }
 .c-list { display: flex; flex-direction: column; gap: 16px; }
 
+
+/* Підписи над заголовками звичайним текстом */
+.s-kicker { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; }

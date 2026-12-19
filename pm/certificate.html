@@ -7,15 +7,15 @@
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сертифікат · Продакт з нуля</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=23">
-<link rel="stylesheet" href="assets/v2.css?v=20">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/v2.css?v=23">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
 <link rel="stylesheet" href="/assets/sz/cert.css?v=1">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=1" defer></script>
+<script src="/assets/sz/tables.js?v=2" defer></script>
 <style>
 .cert-wrap { display: flex; flex-direction: column; gap: 24px; max-width: 960px; }
 .cert-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -48,7 +48,7 @@
 <footer class="site-footer"><div class="wrap"><span>Продакт з нуля · Sprint Zero</span><span></span></div></footer>
 <script src="assets/course.js?v=21"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=9"></script>
+<script src="/assets/sz/app.js?v=10"></script>
 <script src="/assets/sz/cert.js?v=1"></script>
 <script>
 (function () {
@@ -91,7 +91,7 @@
     var items = [
       { ok: st.lessons_ok, t: "Пройдено всі уроки", s: st.lessons_done + " з " + st.lessons_total + " позначено як пройдені" },
       { ok: st.practice_ok, t: "Виконано практику кожного тижня", s: st.practice_ok ? "Усі 12 практичних уроків заповнені" : "Ще не заповнено: " + miss.map(function (m) { return '<a href="lessons/' + m.lesson + '.html">' + WEEK(m.lesson) + "</a> (" + m.have + " з " + m.need + " полів)"; }).join(", ") },
-      { ok: st.quiz_ok, t: "Підсумковий тест — від 70% правильних", s: st.quiz ? "Твій результат: " + esc(st.quiz) : 'Тест в уроці <a href="lessons/12-3.html">12.3</a> ще не пройдено' }
+      { ok: st.quiz_ok, t: "Підсумковий тест - від 70% правильних", s: st.quiz ? "Твій результат: " + esc(st.quiz) : 'Тест в уроці <a href="lessons/12-3.html">12.3</a> ще не пройдено' }
     ];
     app.innerHTML = '<ul class="cert-steps">' + items.map(function (i) { return '<li class="' + (i.ok ? "ok" : "") + '"><span class="ic">' + (i.ok ? "✓" : "·") + "</span><span><b>" + i.t + "</b><small>" + i.s + "</small></span></li>"; }).join("") + "</ul>" +
       (st.eligible ? form() : '<div class="cert-note">Коли всі три пункти будуть виконані, тут з\'явиться форма для сертифіката.</div>');
@@ -99,7 +99,7 @@
   }
 
   function form() {
-    return '<h2 style="margin:8px 0 0">Усе виконано. Залишився один крок</h2><p class="muted" style="margin:0">Вкажи ім\'я так, як воно має бути в сертифікаті. Латиницею — для LinkedIn та англомовних роботодавців.</p>' +
+    return '<h2 style="margin:8px 0 0">Усе виконано. Залишився один крок</h2><p class="muted" style="margin:0">Вкажи ім\'я так, як воно має бути в сертифікаті. Латиницею - для LinkedIn та англомовних роботодавців.</p>' +
       '<div class="cert-form"><label>Ім\'я та прізвище українською<input type="text" id="nu" maxlength="80" autocomplete="name"></label>' +
       '<label>Ім\'я та прізвище латиницею<input type="text" id="nl" maxlength="80"></label>' +
       '<label class="full sz-check" style="font-weight:400;flex-direction:row"><input type="checkbox" id="ok"> <span>Я перевірив(-ла) написання. Після видачі ім\'я можна змінити тільки через підтримку.</span></label></div>' +

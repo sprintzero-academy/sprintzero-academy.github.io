@@ -187,7 +187,7 @@ begin
   );
 end $$;
 
--- видача сертифіката: номер і дата — тільки на сервері
+-- видача сертифіката: номер і дата - тільки на сервері
 create or replace function public.issue_certificate(p_course text, p_name_uk text, p_name_lat text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare

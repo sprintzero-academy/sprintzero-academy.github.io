@@ -44,7 +44,7 @@ def gen(lid):
             elif sid == "task": k = 3
             else: k = 1
         plan.append((sid, k))
-    # теорія без Слота/помилок: крок 2 порожній — тоді «Слот» відсутній, лишаємо як є
+    # теорія без Слота/помилок: крок 2 порожній - тоді «Слот» відсутній, лишаємо як є
     case_home = None
     if "case" in ids and not practice:
         case_home = "mistakes" if "mistakes" in ids else ("slot" if "slot" in ids else None)
@@ -78,7 +78,7 @@ def gen(lid):
     out.append(f'''<section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
   <div class="start-hero">
     <div>
-      <span class="eyebrow">Тиждень {week} · {H.escape(week_title)} · Урок {code}</span>
+      <span class="eyebrow">Тиждень {week}, {H.escape(week_title)}, Урок {code}</span>
       <h1>{title}</h1>
       <p class="lead">{H.escape(desc)}</p>
       <div class="chips">{chips}</div>
@@ -134,7 +134,7 @@ def gen(lid):
     right = ""
     if "more" in ids:
         mk = kids(soup.select_one("#more"))
-        right += '<span class="label">Що почитати далі · за бажанням</span>' + "".join(f'<take sel="#more" i="{i}"></take>' for i in range(1, len(mk)))
+        right += '<span class="label">Що почитати далі, за бажанням</span>' + "".join(f'<take sel="#more" i="{i}"></take>' for i in range(1, len(mk)))
     if practice and "case" in ids and len(kids(soup.select_one("#case"))) > 1:
         right += '<take sel="#case" i="1"></take>'
     head_txt = f"Тиждень {week} завершено" if practice else f"Урок {code} пройдено"

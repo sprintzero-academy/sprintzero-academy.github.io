@@ -10,7 +10,7 @@ body.v2 {
   --dark: #17171C; --dark-ink: #FFFFFF; --btn: #17171C; --btn-ink: #FFFFFF;
   --ink-2: #3D3D45; --line-2: #D6D2C6; --line-3: #C9C4B6;
   --note-soft: var(--note); --info-soft: var(--fact-bg); --info-ink: var(--fact);
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
   background: var(--bg); color: var(--ink); font-family: var(--font-body);
 }
@@ -130,7 +130,7 @@ body.v2 {
 .v2 details.more > summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: flex; align-items: center; gap: 10px; }
 .v2 details.more > summary::-webkit-details-marker { display: none; }
 .v2 details.more > summary::before { content: "+"; width: 22px; height: 22px; border-radius: 6px; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
-.v2 details.more[open] > summary::before { content: "–"; }
+.v2 details.more[open] > summary::before { content: "-"; }
 .v2 details.more > div { padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
 
 /* терміни карточками */
@@ -365,3 +365,10 @@ body.v2:has(.ls-foot) .wb-fab { bottom: calc(env(safe-area-inset-bottom, 0px) + 
 .v2 .btn.ghost { border-radius: 14px; }
 .v2 #done-btn.is-done { background-image: none; background-color: var(--done); color: #fff; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .v2 .btn { transition: none; } .v2 .btn:not(.ghost):hover { transform: none; } }
+
+/* Без «плашок» і підписів капсом: мітки звичайним текстом */
+.v2 .label, .v2 .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+.v2 .terms > div::before { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.v2 .chips { display: block; color: var(--muted); font-size: 14px; }
+.v2 .chip, .v2 .chip.blue, .v2 .chip.green, .v2 .chip.orange { display: inline; padding: 0; border: 0; border-radius: 0; background: none; font-size: inherit; color: inherit; }
+.v2 .chip:not(:last-child)::after { content: ", "; }

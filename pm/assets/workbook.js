@@ -379,7 +379,7 @@ const WB = (() => {
     db = empty();
   }
 
-  /* Поля, якими керує скрипт уроку (наприклад, матриця). hidden — не показувати в зошиті. */
+  /* Поля, якими керує скрипт уроку (наприклад, матриця). hidden - не показувати в зошиті. */
   function getField(lid, id) { const f = (db.fields[lid] || {})[id]; return f ? f.v : ""; }
   function setField(lid, id, v, label, order, hidden) {
     const s = db.fields[lid] || (db.fields[lid] = {});

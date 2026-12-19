@@ -69,7 +69,7 @@ const Matrix = (() => {
       const zt = (z) => opts.zones[z] || "";
       const item = (p, kind) => {
         const a = answers[p.id];
-        const where = kind === "best" ? "" : `<small>Ти поставив у «${zt(place[p.id])}». У розборі — «${zt(a.best)}».</small>`;
+        const where = kind === "best" ? "" : `<small>Ти поставив у «${zt(place[p.id])}». У розборі - «${zt(a.best)}».</small>`;
         const note = kind === "miss" && a.miss ? a.miss : a.why;
         return `<li class="res-${kind}"><b>${WB.esc(p.name)}</b>${where}<span>${note}</span></li>`;
       };

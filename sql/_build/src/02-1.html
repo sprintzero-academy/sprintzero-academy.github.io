@@ -1,15 +1,15 @@
 <!--{"code":"2.1","title":"COUNT, SUM, AVG і GROUP BY","week":2,
 "quiz":[
-{"q":"У таблиці clients 6736 рядків, у 1882 з них birth_year — NULL. Що поверне <code>SELECT COUNT(birth_year) FROM clients</code>?","options":["6736","4854","1882","NULL"],"correct":1,"explain":"COUNT(стовпець) рахує тільки рядки, де значення не NULL. COUNT(*) рахує всі рядки. Різниця між ними — швидкий спосіб дізнатися, скільки пропусків у стовпці."},
+{"q":"У таблиці clients 6736 рядків, у 1882 з них birth_year - NULL. Що поверне <code>SELECT COUNT(birth_year) FROM clients</code>?","options":["6736","4854","1882","NULL"],"correct":1,"explain":"COUNT(стовпець) рахує тільки рядки, де значення не NULL. COUNT(*) рахує всі рядки. Різниця між ними - швидкий спосіб дізнатися, скільки пропусків у стовпці."},
 {"q":"Що не так із запитом <code>SELECT city, segment, COUNT(*) FROM salons GROUP BY city</code>?","options":["Нічого, він правильний","segment немає ні в GROUP BY, ні в агрегатній функції: незрозуміло, який сегмент показати для міста","COUNT(*) не можна поєднувати з GROUP BY","GROUP BY має стояти перед FROM"],"correct":1,"explain":"Правило групування: кожен стовпець у SELECT або є в GROUP BY, або загорнутий в агрегатну функцію. PostgreSQL на такий запит видасть помилку. SQLite мовчки покаже сегмент якогось одного салону з групи, і це гірше: цифра виглядає правдоподібно, але нічого не означає."},
 {"q":"Чому <code>SELECT SUM(price) / COUNT(*) FROM bookings</code> може дати не те саме, що <code>AVG(price)</code>?","options":["SUM не працює з цінами","Ділення цілого на ціле в SQLite і PostgreSQL відкидає дробову частину: наприклад, 695,15 перетворюється на 695","COUNT(*) рахує тільки унікальні рядки","Вони завжди однакові"],"correct":1,"explain":"Якщо обидва числа цілі, результат ділення теж цілий. Щоб отримати дріб, одне з чисел має бути дробовим: множать на 100.0 або 1.0. Ця пастка особливо болить, коли рахуєш частку: 2479 / 26247 дає 0."},
-{"q":"Скільки рядків поверне <code>SELECT segment, COUNT(*) FROM salons GROUP BY segment</code>, якщо сегментів три?","options":["1","3","569","Залежить від кількості міст"],"correct":1,"explain":"GROUP BY згортає всі рядки з однаковим значенням в один. Три сегменти — три рядки, у кожному — кількість салонів цього сегмента."},
+{"q":"Скільки рядків поверне <code>SELECT segment, COUNT(*) FROM salons GROUP BY segment</code>, якщо сегментів три?","options":["1","3","569","Залежить від кількості міст"],"correct":1,"explain":"GROUP BY згортає всі рядки з однаковим значенням в один. Три сегменти - три рядки, у кожному - кількість салонів цього сегмента."},
 {"q":"Ти рахуєш, скільки різних клієнтів записувалися в жовтні. Що потрібно?","options":["<code>COUNT(*)</code>","<code>COUNT(client_id)</code>","<code>COUNT(DISTINCT client_id)</code>","<code>SUM(client_id)</code>"],"correct":2,"explain":"COUNT(*) і COUNT(client_id) порахують записи: клієнт, який приходив тричі, дасть три. COUNT(DISTINCT client_id) рахує кожного клієнта один раз."}
 ]}-->
 <section class="screen" id="start" data-step="0" data-name="Старт" data-nofoot="1">
   <div class="start-hero">
     <div>
-      <span class="eyebrow">Тиждень 2 · Агрегати і групування · Урок 2.1</span>
+      <span class="eyebrow">Тиждень 2, Агрегати і групування, Урок 2.1</span>
       <h1>COUNT, SUM, AVG і GROUP BY</h1>
       <p class="lead">Андрію не потрібні списки на 26 тисяч рядків. Йому потрібні числа: скільки салонів, яка виручка, який середній чек, і окремо для кожного сегмента чи міста. Сьогодні вчимося згортати таблиці в метрики.</p>
       <div class="chips"><span class="chip">Теорія + задачі</span><span class="chip">≈ 50 хвилин</span><span class="chip">3 кроки</span></div>
@@ -20,7 +20,7 @@
       <ol>
         <li><span>Агрегатні функції <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> перетворюють багато рядків на одне число.</span></li>
         <li><span><code>GROUP BY</code> рахує те саме число окремо для кожної групи.</span></li>
-        <li><span>Кожен стовпець у SELECT — або в GROUP BY, або всередині агрегатної функції.</span></li>
+        <li><span>Кожен стовпець у SELECT - або в GROUP BY, або всередині агрегатної функції.</span></li>
       </ol>
     </aside>
   </div>
@@ -34,20 +34,20 @@
 
 <section class="screen" id="agg" data-step="1" data-name="Агрегатні функції">
   <div class="head-row">
-    <div><span class="eyebrow">COUNT · SUM · AVG · MIN · MAX</span><h2>Багато рядків — одне число</h2></div>
+    <div><span class="eyebrow">COUNT, SUM, AVG, MIN, MAX</span><h2>Багато рядків - одне число</h2></div>
     <div class="main-idea"><p><b>Головне.</b> Агрегатна функція бере всі рядки, що пройшли WHERE, і повертає один результат.</p></div>
   </div>
-  <p>Наприклад, WHERE залишив п'ять записів з цінами 450, 650, 700, 300 і 1800 грн (двічі записувалася Олена, ще по разу — Андрій, Ірина і Марта). Ось що з ними зробить кожна функція:</p>
+  <p>Наприклад, WHERE залишив п'ять записів з цінами 450, 650, 700, 300 і 1800 грн (двічі записувалася Олена, ще по разу - Андрій, Ірина і Марта). Ось що з ними зробить кожна функція:</p>
   <div class="agg-demo">
     <div class="agg-res">
-      <div class="agg-r"><code>COUNT(*)</code><b>5</b><span><b>Скільки рядків.</b> Рахує записи, що пройшли WHERE, — не дивиться на значення. Один рядок у bookings — один запис клієнта, тому COUNT(*) тут означає «скільки було записів».</span></div>
+      <div class="agg-r"><code>COUNT(*)</code><b>5</b><span><b>Скільки рядків.</b> Рахує записи, що пройшли WHERE, - не дивиться на значення. Один рядок у bookings - один запис клієнта, тому COUNT(*) тут означає «скільки було записів».</span></div>
       <div class="agg-r"><code>SUM(price)</code><b>3900</b><span><b>Сума.</b> Складає значення стовпця: 450 + 650 + 700 + 300 + 1800. Для цін це виручка.</span></div>
       <div class="agg-r"><code>AVG(price)</code><b>780</b><span><b>Середнє.</b> Сума поділена на кількість: 3900 ÷ 5. Для цін це середній чек.</span></div>
       <div class="agg-r"><code>MIN(price)</code><b>300</b><span><b>Найменше</b> значення.</span></div>
       <div class="agg-r"><code>MAX(price)</code><b>1800</b><span><b>Найбільше</b> значення.</span></div>
     </div>
   </div>
-  <div class="fact"><span class="label">Рядки ≠ люди</span><p>У прикладі Олена записувалася двічі, тому записів 5, а клієнтів 4. COUNT(*) рахує рядки. Як порахувати людей, — на наступному екрані.</p></div>
+  <div class="fact"><span class="label">Рядки ≠ люди</span><p>У прикладі Олена записувалася двічі, тому записів 5, а клієнтів 4. COUNT(*) рахує рядки. Як порахувати людей, - на наступному екрані.</p></div>
   <sql>SELECT COUNT(*)            AS visits,
        SUM(price)          AS revenue,
        ROUND(AVG(price))   AS avg_check,   -- округлення до гривні
@@ -60,7 +60,7 @@ WHERE status = 'visited';</sql>
 FROM bookings
 WHERE status = 'visited';</template>
   </div>
-  <p>За січень–жовтень салони «Слота» провели понад 22 тисячі візитів на 15,6 мільйона гривень. Середній чек — близько 695 гривень. Це вже відповідь, яку можна нести Андрію.</p>
+  <p>За січень-жовтень салони «Слота» провели понад 22 тисячі візитів на 15,6 мільйона гривень. Середній чек - близько 695 гривень. Це вже відповідь, яку можна нести Андрію.</p>
   <div class="sql-box" data-task="a1">
     <span class="label">Задача</span>
     <p class="sql-q">Скільки салонів зараз з «Слотом»? Один стовпець з одним числом.</p>
@@ -68,7 +68,7 @@ WHERE status = 'visited';</template>
 FROM salons
 WHERE </template>
     <template class="sql-sol">SELECT COUNT(*) FROM salons WHERE churn_date IS NULL;</template>
-    <template class="sql-hint">Активні — ті, в кого <code>churn_date IS NULL</code>.</template>
+    <template class="sql-hint">Активні - ті, в кого <code>churn_date IS NULL</code>.</template>
   </div>
 </section>
 
@@ -86,10 +86,10 @@ FROM clients;</sql>
     <template class="sql-start">SELECT COUNT(*) AS all_clients, COUNT(birth_year) AS with_year, ROUND(AVG(birth_year)) AS avg_year
 FROM clients;</template>
   </div>
-  <div class="warn"><span class="label">Пастка</span><p>Середній рік народження 1986 порахований лише по 4854 клієнтах з 6736. Якщо ті, хто не вказав рік, переважно молодші, справжнє середнє інше. AVG про це не попередить.</p><span class="fix"><b>Як правильно:</b> поруч із середнім показуй, на скількох рядках воно пораховане. COUNT(*) і COUNT(стовпець) в одному запиті — найпростіший спосіб.</span></div>
+  <div class="warn"><span class="label">Пастка</span><p>Середній рік народження 1986 порахований лише по 4854 клієнтах з 6736. Якщо ті, хто не вказав рік, переважно молодші, справжнє середнє інше. AVG про це не попередить.</p><span class="fix"><b>Як правильно:</b> поруч із середнім показуй, на скількох рядках воно пораховане. COUNT(*) і COUNT(стовпець) в одному запиті - найпростіший спосіб.</span></div>
   <div class="grid-2">
-    <div class="card"><b class="t">COUNT(DISTINCT …)</b><p>Рахує різні значення. <code>COUNT(DISTINCT client_id)</code> — скільки різних людей, а не скільки записів.</p></div>
-    <div class="card"><b class="t">Записи ≠ клієнти</b><p>Одна людина, що стрижеться щомісяця, — це 10 записів за рік. Для метрик «скільки користувачів» майже завжди потрібен DISTINCT.</p></div>
+    <div class="card"><b class="t">COUNT(DISTINCT …)</b><p>Рахує різні значення. <code>COUNT(DISTINCT client_id)</code> - скільки різних людей, а не скільки записів.</p></div>
+    <div class="card"><b class="t">Записи ≠ клієнти</b><p>Одна людина, що стрижеться щомісяця, - це 10 записів за рік. Для метрик «скільки користувачів» майже завжди потрібен DISTINCT.</p></div>
   </div>
   <div class="sql-box" data-task="a2">
     <span class="label">Задача</span>
@@ -120,16 +120,16 @@ WHERE visit_date BETWEEN '2026-10-01' AND '2026-10-31';</template>
     <div class="tbl-mini"><b>Купки за city</b>
       <table class="agg-t"><thead><tr><th>city</th><th>хто в купці</th><th class="r">COUNT(*)</th></tr></thead>
       <tbody><tr><td>Київ</td><td>Barber Bro, Hair Line, Nails Club</td><td class="r hl">3</td></tr><tr class="grp"><td>Львів</td><td>Studio Mood, Lab Time</td><td class="r hl">2</td></tr><tr class="grp"><td>Одеса</td><td>Салон Олени</td><td class="r hl">1</td></tr></tbody></table>
-      <span class="ba-cap">Шість рядків стали трьома: по одному на місто. Стовпця «хто в купці» в результаті не буде — його видно тільки тут, для пояснення.</span>
+      <span class="ba-cap">Шість рядків стали трьома: по одному на місто. Стовпця «хто в купці» в результаті не буде - його видно тільки тут, для пояснення.</span>
     </div>
   </div>
   <span class="label">Як читати запит</span>
-  <anat>SELECT city,              || показати <b>місто</b> — назву купки
+  <anat>SELECT city,              || показати <b>місто</b> - назву купки
        COUNT(*) AS salons  || і <b>скільки рядків</b> у цій купці, стовпець назвемо salons
 FROM salons               || беремо таблицю салонів
 WHERE churn_date IS NULL  || лишаємо тільки <b>активні</b> (це відбувається ДО групування)
 GROUP BY city             || розкладаємо на <b>купки за містом</b>
-ORDER BY salons DESC;     || купки з найбільшою кількістю — зверху</anat>
+ORDER BY salons DESC;     || купки з найбільшою кількістю - зверху</anat>
 </section>
 
 <section class="screen" id="group2" data-step="1" data-name="GROUP BY: по кроках">
@@ -175,7 +175,7 @@ ORDER BY city, segment;</template>
 FROM salons
 </template>
     <template class="sql-sol">SELECT segment, COUNT(*) FROM salons WHERE churn_date IS NOT NULL GROUP BY segment;</template>
-    <template class="sql-hint">Ті, що пішли: <code>churn_date IS NOT NULL</code> — це умова на рядки, тому в WHERE. Потім <code>GROUP BY segment</code>.</template>
+    <template class="sql-hint">Ті, що пішли: <code>churn_date IS NOT NULL</code> - це умова на рядки, тому в WHERE. Потім <code>GROUP BY segment</code>.</template>
   </div>
 </section>
 
@@ -193,7 +193,7 @@ FROM salons
        <span class="kw">COUNT</span>(*) <span class="kw">AS</span> salons,
        <span class="kw">MAX</span>(monthly_price) <span class="kw">AS</span> max_price
 <span class="kw">FROM</span> salons
-<span class="kw">GROUP BY</span> segment;</pre><p>segment є в GROUP BY, решта — агрегати. Кожне число однозначне.</p></div>
+<span class="kw">GROUP BY</span> segment;</pre><p>segment є в GROUP BY, решта - агрегати. Кожне число однозначне.</p></div>
   </div>
   <div class="self-check pick" id="pick-rule" data-yes="Так." data-nope="Не зовсім.">
     <span class="label">Перевір себе</span>
@@ -210,7 +210,7 @@ FROM salons
 <section class="screen" id="intdiv" data-step="1" data-name="Ділення і частки">
   <div class="head-row">
     <div><span class="eyebrow">Цілочисельне ділення</span><h2>Чому частка вийшла нулем</h2></div>
-    <div class="main-idea"><p><b>Головне.</b> Ціле поділити на ціле — вийде ціле, дріб відкидається. Для часток і відсотків множ на <code>100.0</code>.</p></div>
+    <div class="main-idea"><p><b>Головне.</b> Ціле поділити на ціле - вийде ціле, дріб відкидається. Для часток і відсотків множ на <code>100.0</code>.</p></div>
   </div>
   <div class="chat">
     <div class="msg"><span class="ava p-olena">О</span><div><span class="who">Олена · підтримка</span><span class="bubble">Яка в нас частка неявок? Я порахувала, у мене вийшов нуль. Так не буває.</span></div></div>
@@ -220,11 +220,11 @@ FROM salons
     <sql>SELECT 2479 / 26247;            -- 0
 SELECT 2479 * 100.0 / 26247;    -- 9.44…</sql>
     <sql>SELECT ROUND(2479 * 100.0 / 26247, 1);  -- 9.4
--- ROUND(x, n) — округлення до n знаків</sql>
+-- ROUND(x, n) - округлення до n знаків</sql>
   </div>
   <div class="grid-2">
-    <div class="card"><b class="t">× 1.0 — просто дріб</b><p>Значення не змінюється, змінюється тільки тип: число стає дробовим, і ділення рахує з комою. 1524 × 1.0 / 569 = <b>2,68</b> майстра на салон.</p></div>
-    <div class="card"><b class="t">× 100.0 — дріб у відсотках</b><p>Те саме, але ще й множить на 100. Потрібно, коли відповідь — частка у %: 2479 × 100.0 / 26247 = <b>9,4%</b> неявок.</p></div>
+    <div class="card"><b class="t">× 1.0 - просто дріб</b><p>Значення не змінюється, змінюється тільки тип: число стає дробовим, і ділення рахує з комою. 1524 × 1.0 / 569 = <b>2,68</b> майстра на салон.</p></div>
+    <div class="card"><b class="t">× 100.0 - дріб у відсотках</b><p>Те саме, але ще й множить на 100. Потрібно, коли відповідь - частка у %: 2479 × 100.0 / 26247 = <b>9,4%</b> неявок.</p></div>
   </div>
   <div class="sql-box" data-task="a4">
     <span class="label">Задача</span>
@@ -233,53 +233,53 @@ SELECT 2479 * 100.0 / 26247;    -- 9.44…</sql>
     <template class="sql-sol">SELECT ROUND(1524 * 1.0 / 569, 2);</template>
     <template class="sql-hint">Зараз виходить 2, бо ділення цілочисельне. Помнож одне з чисел на <code>1.0</code> і загорни в <code>ROUND(…, 2)</code>. Не на 100.0: нам потрібна кількість майстрів, а не відсоток.</template>
   </div>
-  <div class="fact"><span class="label">Звідки 26 247 і 2479</span><p>Ці числа ти сам отримаєш у наступному уроці одним запитом, без ручного копіювання. Для цього потрібен CASE — «рахуй тільки неявки».</p></div>
+  <div class="fact"><span class="label">Звідки 26 247 і 2479</span><p>Ці числа ти сам отримаєш у наступному уроці одним запитом, без ручного копіювання. Для цього потрібен CASE - «рахуй тільки неявки».</p></div>
 </section>
 
-<section class="screen" id="p1" data-step="2" data-name="Задачі 1–3">
+<section class="screen" id="p1" data-step="2" data-name="Задачі 1-3">
   <h2>Практикуємось</h2>
   <p>Назви стовпців у результаті перевірка не порівнює, лише значення. Але давай їм назви через AS: так результат зрозуміліший і тобі, і людині, яка його отримає.</p>
   <div class="sql-box" data-task="p1">
-    <span class="label">Задача 1 · Олег, техлід</span>
+    <span class="label">Задача 1, Олег, техлід</span>
     <p class="sql-q">«Скільки записів у кожному статусі?» Стовпці: <code>status</code> і кількість.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT status, COUNT(*) FROM bookings GROUP BY status;</template>
     <template class="sql-hint"><code>GROUP BY status</code>.</template>
   </div>
   <div class="sql-box" data-task="p2">
-    <span class="label">Задача 2 · Сергій, інвестор</span>
-    <p class="sql-q">«Скільки активних салонів у кожному сегменті і скільки вони сукупно платять на місяць?» Стовпці: <code>segment</code>, кількість, сума <code>monthly_price</code>. Ця сума — MRR «Слота» по сегментах.</p>
+    <span class="label">Задача 2, Сергій, інвестор</span>
+    <p class="sql-q">«Скільки активних салонів у кожному сегменті і скільки вони сукупно платять на місяць?» Стовпці: <code>segment</code>, кількість, сума <code>monthly_price</code>. Ця сума - MRR «Слота» по сегментах.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT segment, COUNT(*), SUM(monthly_price) FROM salons WHERE churn_date IS NULL GROUP BY segment;</template>
-    <template class="sql-hint">WHERE для активних, потім GROUP BY segment, у SELECT — COUNT(*) і SUM(monthly_price).</template>
+    <template class="sql-hint">WHERE для активних, потім GROUP BY segment, у SELECT - COUNT(*) і SUM(monthly_price).</template>
   </div>
   <div class="sql-box" data-task="p3" data-check="ordered">
-    <span class="label">Задача 3 · Андрій · порядок важливий</span>
+    <span class="label">Задача 3, Андрій, порядок важливий</span>
     <p class="sql-q">«Які послуги приносять салонам найбільше грошей?» Для візитів (<code>status = 'visited'</code>): <code>service_id</code>, кількість візитів, сума <code>price</code> як <code>revenue</code>. Від найбільшої виручки до найменшої.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT service_id, COUNT(*) AS visits, SUM(price) AS revenue FROM bookings WHERE status = 'visited' GROUP BY service_id ORDER BY revenue DESC;</template>
     <template class="sql-hint">ORDER BY може посилатися на назву з AS: <code>ORDER BY revenue DESC</code>.</template>
   </div>
-  <p class="muted">Номер послуги поки що без назви: назви лежать у таблиці services. З'єднувати таблиці навчимося в тижні 3. Поки можеш глянути довідник: послуга 5 — фарбування, 1 — чоловіча стрижка.</p>
+  <p class="muted">Номер послуги поки що без назви: назви лежать у таблиці services. З'єднувати таблиці навчимося в тижні 3. Поки можеш глянути довідник: послуга 5 - фарбування, 1 - чоловіча стрижка.</p>
 </section>
 
-<section class="screen" id="p2" data-step="2" data-name="Задачі 4–5">
+<section class="screen" id="p2" data-step="2" data-name="Задачі 4-5">
   <h2>Ще дві</h2>
   <div class="sql-box" data-task="p4">
-    <span class="label">Задача 4 · Марта, дизайнерка</span>
+    <span class="label">Задача 4, Марта, дизайнерка</span>
     <p class="sql-q">«Для профілю клієнта хочу зрозуміти, наскільки часто люди вказують рік народження». Один рядок: усього клієнтів, скільки вказали рік, скільки не вказали.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT COUNT(*), COUNT(birth_year), COUNT(*) - COUNT(birth_year) FROM clients;</template>
-    <template class="sql-hint">Третій стовпець — різниця двох COUNT. З агрегатами можна робити арифметику.</template>
+    <template class="sql-hint">Третій стовпець - різниця двох COUNT. З агрегатами можна робити арифметику.</template>
   </div>
   <div class="sql-box" data-task="p5" data-check="ordered">
-    <span class="label">Задача 5 · Віктор · порядок важливий</span>
+    <span class="label">Задача 5, Віктор, порядок важливий</span>
     <p class="sql-q">«Який канал запису найпопулярніший і чи відрізняється в них середній чек?» Для візитів: <code>channel</code>, кількість, середня ціна з одним знаком після коми. Від найпопулярнішого каналу.</p>
     <template class="sql-start">SELECT </template>
     <template class="sql-sol">SELECT channel, COUNT(*) AS visits, ROUND(AVG(price), 1) FROM bookings WHERE status = 'visited' GROUP BY channel ORDER BY visits DESC;</template>
     <template class="sql-hint"><code>ROUND(AVG(price), 1)</code>, сортування за кількістю за спаданням.</template>
   </div>
-  <div class="fact"><span class="label">Що ти побачив</span><p>Віджет на сайті дає найбільше записів, а середній чек у всіх каналах майже однаковий: 688–700 гривень. Тобто канал впливає на кількість записів, а не на їхню вартість. Таке спостереження вже можна приносити на планування.</p></div>
+  <div class="fact"><span class="label">Що ти побачив</span><p>Віджет на сайті дає найбільше записів, а середній чек у всіх каналах майже однаковий: 688-700 гривень. Тобто канал впливає на кількість записів, а не на їхню вартість. Таке спостереження вже можна приносити на планування.</p></div>
 </section>
 
 <section class="screen" id="check" data-step="3" data-name="Тест">
@@ -294,12 +294,12 @@ SELECT 2479 * 100.0 / 26247;    -- 9.44…</sql>
       <div class="finish-head"><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><span class="label" style="color:var(--done)">Урок 2.1 · фініш</span><h2 style="font-size:32px">Від списків до метрик</h2></div></div>
       <div class="big-note"><span class="label">Що забрати з уроку</span><ol>
         <li><span>COUNT, SUM, AVG, MIN, MAX згортають рядки в число. Усі, крім COUNT(*), пропускають NULL.</span></li>
-        <li><span>GROUP BY рахує агрегат для кожної групи. У SELECT — тільки стовпці з GROUP BY і агрегати.</span></li>
+        <li><span>GROUP BY рахує агрегат для кожної групи. У SELECT - тільки стовпці з GROUP BY і агрегати.</span></li>
         <li><span>Ціле / ціле = ціле. Для часток множ на 100.0 і округлюй через ROUND.</span></li></ol></div>
       <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
     </div>
     <div>
-      <span class="label">Що почитати далі · за бажанням</span>
+      <span class="label">Що почитати далі, за бажанням</span>
       <ul class="reading">
         <li><b>Mode SQL Tutorial: Aggregate Functions</b><small>Безкоштовний підручник від Mode з прикладами на реальних даних, англійською. mode.com/sql-tutorial</small></li>
         <li><b>Документація PostgreSQL: Aggregate Functions</b><small>Повний список агрегатних функцій: від COUNT до медіани і перцентилів. postgresql.org/docs</small></li>
