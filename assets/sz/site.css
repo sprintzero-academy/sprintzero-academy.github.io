@@ -147,3 +147,11 @@ body.site::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
 .h-isle .s-btn.tg { flex: 0 0 auto; min-width: 230px; border: 0; color: #fff !important; background-image: linear-gradient(110deg, #1A86C2, #2AABEE, #4FBDF2, #1F94D6, #1A86C2); background-size: 220% 220%; animation: soc-flow 5s ease-in-out infinite; font-weight: 700; }
 .h-isle .s-btn.tg svg { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .h-isle::before, .h-isle .s-btn.tg { animation: none; } }
+
+/* Пункти в картках «Як ми навчаємо» */
+.h-points { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #CFCAC0; font-size: 15px; }
+.h-points li { position: relative; padding-left: 20px; }
+.h-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--s-y); box-shadow: 0 0 0 3px rgba(255, 212, 59, .15); }
+.h-sub { margin: 4px 0 0 !important; font-size: 15px !important; color: var(--s-ink) !important; font-weight: 600; }
+.c-list { display: flex; flex-direction: column; gap: 16px; }
+
