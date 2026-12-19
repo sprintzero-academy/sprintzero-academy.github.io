@@ -50,6 +50,7 @@ const Stepper = (() => {
     screens.forEach((s, j) => { s.hidden = j !== idx; });
     renderTop(); renderFoot();
     store.set(KEY(lessonId), screens[idx].id);
+    if (idx === screens.length - 1 && typeof PMZ !== "undefined" && PMZ.markDone) PMZ.markDone(lessonId);
     if (window.SZResume) SZResume.mark("pmz", lessonId, screens[idx]);
     try { history.replaceState(null, "", "#" + screens[idx].id); } catch (e) {}
     if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: opts.smooth ? "smooth" : "auto" });
@@ -171,7 +172,9 @@ const Stepper = (() => {
     });
     window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && screens[idx].id !== id) showId(id); });
 
-    const want = location.hash.slice(1) || store.get(KEY(lessonId));
+    /* пройдений урок при повторному вході відкривається з першого екрана */
+    const passed = typeof PMZ !== "undefined" && PMZ.isDone && PMZ.isDone(lessonId);
+    const want = location.hash.slice(1) || (passed ? "" : store.get(KEY(lessonId)));
     const j = screens.findIndex((s) => s.id === want);
     show(j >= 0 ? j : 0);
     /* браузер сам прокручує до елемента з #id - повертаємо екран на початок */

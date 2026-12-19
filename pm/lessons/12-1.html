@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -195,7 +195,6 @@
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">То що робимо?</span></div></div>
 </div>
 <span class="label">У сцені</span>
-
 </div>
 <div class="pick" data-nope="Зрозуміло, чому хочеться, але є краще." data-yes="Влучно." id="pick-ai">
 <span class="label" style="color:var(--link)">Твій хід: що запропонуєш?</span>
@@ -283,25 +282,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Розібрав ризики AI-функції</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Інструменти AI змінюються щомісяця, тому найкращі матеріали - свіжі. Кілька напрямів для пошуку:</p>
-<ul class="reading">
-<li><b>Документація з написання промптів</b><small>Компанії, що розробляють мовні моделі, публікують безкоштовні посібники з prompt engineering. Шукай за назвою моделі, якою користуєшся.</small></li>
-<li><b>Статті про evals для AI-продуктів</b><small>Як продакти й інженери оцінюють якість AI-функцій. Шукай за запитом «LLM evals for product managers».</small></li>
-<li><b>Чіп Г'єн, «AI Engineering» (2024)</b><small>Детальна книга про побудову продуктів на основі моделей. Технічна, але розділи про оцінювання корисні й продактам.</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Інструменти AI змінюються щомісяця, тому найкращі матеріали - свіжі. Кілька напрямів для пошуку:</p><ul class="reading">
+<li><b>Документація з написання промптів</b><small>Компанії, що розробляють мовні моделі, публікують безкоштовні посібники з prompt engineering. Шукай за назвою моделі, якою користуєшся.</small></li>
+<li><b>Статті про evals для AI-продуктів</b><small>Як продакти й інженери оцінюють якість AI-функцій. Шукай за запитом «LLM evals for product managers».</small></li>
+<li><b>Чіп Г'єн, «AI Engineering» (2024)</b><small>Детальна книга про побудову продуктів на основі моделей. Технічна, але розділи про оцінювання корисні й продактам.</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Quiz.init({el:document.getElementById("quiz"),lesson:"12-1",questions:[{"q": "Для чого AI найкраще підходить у роботі продакта?", "options": ["Ухвалювати рішення замість продакта", "Пришвидшувати чернетки, узагальнення і пошук ідей, які продакт потім перевіряє", "Замінити інтерв'ю з клієнтами", "Писати фінальні цифри для інвесторів без перевірки"], "correct": 1, "explain": "AI - сильний помічник для першої версії і структурування. Відповідальність за рішення і факти лишається на продакті."}, {"q": "AI узагальнив 12 інтерв'ю і видав чотири інсайти. Що робити далі?", "options": ["Одразу додати їх у roadmap", "Перевірити кожен інсайт на цитатах з інтерв'ю", "Попросити AI ще раз і взяти довшу відповідь", "Нічого, AI не помиляється на текстах"], "correct": 1, "explain": "Моделі можуть вигадувати або перебільшувати. Кожен інсайт має спиратися на конкретні слова клієнтів."}, {"q": "Яку інформацію не варто вставляти в публічний AI-сервіс?", "options": ["Загальне питання про RICE", "Персональні дані клієнтів і закриті фінанси компанії без дозволу", "Текст власної чернетки без даних", "Опис відомого фреймворку"], "correct": 1, "explain": "Перевір правила компанії: персональні і комерційні дані потрапляють до стороннього сервісу."}, {"q": "Що робить промпт кращим?", "options": ["Коротке «зроби PRD»", "Контекст, задача, дані, формат і обмеження", "Більше знаків оклику", "Англійська мова, обов'язково"], "correct": 1, "explain": "Модель знає лише те, що ти їй дав. Контекст і чіткий формат дають придатний результат."}, {"q": "Команда «Слота» хоче додати AI-функцію в продукт. З чого почати?", "options": ["З вибору моделі", "З проблеми клієнта, яку функція розв'язує, і як виміряємо успіх", "З пресрелізу про AI", "З того, що є в конкурентів"], "correct": 1, "explain": "AI - це спосіб, а не мета. Правила ті самі: проблема, гіпотеза, метрика, експеримент."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

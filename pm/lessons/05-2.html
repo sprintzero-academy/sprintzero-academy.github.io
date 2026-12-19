@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -297,25 +297,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Розумію, що таке активація</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
-<ul class="reading">
-<li><b>Дейв Макклюр, «Startup Metrics for Pirates»</b><small>Оригінальна презентація 2007 року про AARRR. Коротка, легко знайти пошуком за назвою.</small></li>
-<li><b>Шон Елліс і Морган Браун, «Hacking Growth»</b><small>Про зростання через експерименти на кожному етапі воронки.</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p><ul class="reading">
+<li><b>Дейв Макклюр, «Startup Metrics for Pirates»</b><small>Оригінальна презентація 2007 року про AARRR. Коротка, легко знайти пошуком за назвою.</small></li>
+<li><b>Шон Елліс і Морган Браун, «Hacking Growth»</b><small>Про зростання через експерименти на кожному етапі воронки.</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
 <script src="../assets/tools.js?v=20"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Tools.initChecks();Quiz.init({el:document.getElementById("quiz"),lesson:"05-2",questions:[{"q": "Що означає друга «A» в AARRR?", "options": ["Acquisition - залучення", "Activation - перша справжня цінність для нового клієнта", "Advertising - реклама", "Analytics - аналітика"], "correct": 1, "explain": "Activation - момент, коли новий клієнт уперше отримав цінність. Для «Слота» це перший онлайн-запис без участі майстра."}, {"q": "Сайт відвідали 2 000 людей, зареєструвалися 100. Яка конверсія?", "options": ["2%", "5%", "20%", "50%"], "correct": 1, "explain": "100 ÷ 2 000 = 0,05, тобто 5%."}, {"q": "Чим наскрізна конверсія відрізняється від покрокової?", "options": ["Нічим", "Наскрізна рахується від першого кроку воронки, покрокова - від попереднього", "Наскрізна завжди більша", "Покрокову рахують лише для реклами"], "correct": 1, "explain": "Покрокова показує, де саме губляться люди. Наскрізна - загальну ефективність шляху."}, {"q": "Де зазвичай вигідніше шукати можливості для зростання?", "options": ["Лише в рекламі", "Усередині продукту: на кроках, де губляться люди, які вже прийшли", "У зміні логотипу", "У кількості функцій"], "correct": 1, "explain": "Люди, які вже прийшли, коштують дорого. Покращити крок усередині продукту часто дешевше, ніж залучити більше людей зверху."}, {"q": "Чому для кроку «перший онлайн-запис» важливо вказувати часове вікно?", "options": ["Щоб воронка була коротшою", "Щоб цифри можна було порівнювати між місяцями", "Бо так вимагає закон", "Не важливо"], "correct": 1, "explain": "«Перший запис за 7 днів» і «перший запис будь-коли» - різні метрики. Без фіксованого вікна порівняння неможливе."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

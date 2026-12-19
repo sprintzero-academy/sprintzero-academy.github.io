@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -330,25 +330,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Розумію, коли тест не потрібен</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
-<ul class="reading">
-<li><b>Рон Кохаві, Діана Тан, Я Сюй, «Trustworthy Online Controlled Experiments»</b><small>Головна книга про A/B-тести від людей, які будували системи експериментів у великих компаніях.</small></li>
-<li><b>Еван Міллер, «How Not To Run an A/B Test»</b><small>Коротка стаття про проблему підглядання. Легко знайти пошуком за назвою.</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p><ul class="reading">
+<li><b>Рон Кохаві, Діана Тан, Я Сюй, «Trustworthy Online Controlled Experiments»</b><small>Головна книга про A/B-тести від людей, які будували системи експериментів у великих компаніях.</small></li>
+<li><b>Еван Міллер, «How Not To Run an A/B Test»</b><small>Коротка стаття про проблему підглядання. Легко знайти пошуком за назвою.</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
 <script src="../assets/tools.js?v=20"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Tools.initChecks();Tools.initAB(document.getElementById("ab-calc"));Quiz.init({el:document.getElementById("quiz"),lesson:"07-2",questions:[{"q": "Чому A/B-тесту можна вірити більше, ніж порівнянню «до і після»?", "options": ["Бо він довший", "Бо групи сформовані випадково в той самий період і відрізняються лише зміною", "Бо його роблять аналітики", "Бо в ньому більше метрик"], "correct": 1, "explain": "Випадковий розподіл прибирає вплив сезону, складу клієнтів і зовнішніх подій."}, {"q": "p-значення 0,40 означає…", "options": ["Ефект 40%", "Таку різницю легко отримати випадково - висновку немає", "Тест успішний", "Треба зупинити продукт"], "correct": 1, "explain": "Чим більше p-значення, тим легше пояснити різницю випадковістю. Поширений поріг значущості - 0,05."}, {"q": "Що станеться, якщо зупиняти тест, щойно p-значення опуститься нижче 0,05?", "options": ["Нічого поганого", "Через випадкові коливання можна «довести» ефект, якого немає", "Тест стане точнішим", "Тест займе більше часу"], "correct": 1, "explain": "Це проблема підглядання. Розмір і тривалість визначають до старту і чекають на них."}, {"q": "Ефект значущий, але неявки впали лише з 10% до 9,9%. Що це означає?", "options": ["Великий успіх", "Ефект, швидше за все, справжній, але занадто малий, щоб мати значення для бізнесу", "Тест хибний", "Треба повторити"], "correct": 1, "explain": "Значущість каже «не випадково», але не «важливо». Завжди оцінюй розмір ефекту."}, {"q": "Коли A/B-тест найменш доречний?", "options": ["Коли користувачів сотні тисяч", "Коли в продукті 40 клієнтів", "Коли тестуємо текст кнопки", "Коли є контрольна група"], "correct": 1, "explain": "На малій кількості людей значущого результату не отримати. Краще інтерв'ю, консьєрж, поетапний запуск."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

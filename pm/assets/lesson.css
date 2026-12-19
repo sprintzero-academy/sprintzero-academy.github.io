@@ -350,3 +350,4 @@ html:root body.ln { --hl: rgba(255,212,59,.28); --hl-comment: rgba(255,212,59,.1
 .ln .wb-list li[data-go]:hover { border-color: rgba(255,212,59,.5); }
 .ln .wb-panel .btn, .ln .wb-sheet .btn { min-height: 40px; }
 .ln:has(.ls-foot:not([hidden])) .wb-toolbar, .ln:has(.ls-foot:not([hidden])) .wb-sheet { bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }
+.ln #done-btn { display: none !important; }

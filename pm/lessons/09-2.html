@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -265,25 +265,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Розібрав чотири ситуації</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
-<ul class="reading">
-<li><b>Scrum Guide</b><small>Офіційний короткий опис Scrum від його авторів. Безкоштовний, є переклади різними мовами.</small></li>
-<li><b>Раян Сінгер, «Shape Up»</b><small>Книга про підхід Basecamp. Безкоштовно на сайті компанії.</small></li>
-<li><b>Девід Андерсон, «Kanban»</b><small>Книга про Kanban у розробці програмного забезпечення.</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p><ul class="reading">
+<li><b>Scrum Guide</b><small>Офіційний короткий опис Scrum від його авторів. Безкоштовний, є переклади різними мовами.</small></li>
+<li><b>Раян Сінгер, «Shape Up»</b><small>Книга про підхід Basecamp. Безкоштовно на сайті компанії.</small></li>
+<li><b>Девід Андерсон, «Kanban»</b><small>Книга про Kanban у розробці програмного забезпечення.</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Quiz.init({el:document.getElementById("quiz"),lesson:"09-2",questions:[{"q": "Що відбувається на ретроспективі?", "options": ["Показ результату стейкхолдерам", "Команда обговорює, що покращити в процесі роботи", "Оцінка задач", "Звіт продакту"], "correct": 1, "explain": "Ретроспектива - про процес. Показ результату - на огляді спринту."}, {"q": "Навіщо WIP-ліміти в Kanban?", "options": ["Щоб розробники менше працювали", "Щоб задачі швидше доходили до кінця, а не накопичувалися незавершеними", "Щоб рахувати story points", "Для звітності"], "correct": 1, "explain": "Багато задач одночасно - повільний рух кожної і втрати на перемиканні."}, {"q": "Андрій вимагає збільшити velocity. Що станеться найімовірніше?", "options": ["Команда почне працювати швидше", "Оцінки задач почнуть рости, а реальна швидкість - ні", "Продукт стане кращим", "Нічого"], "correct": 1, "explain": "Velocity - інструмент планування. Коли вона стає метою, її легко «покращити» завищенням оцінок."}, {"q": "Посеред спринту приходить термінова задача. Що найправильніше?", "options": ["Завжди відмовляти", "Завжди брати", "З'ясувати терміновість і, якщо треба, чесно обміняти на щось зі спринту", "Віддати найменш зайнятому розробнику таємно"], "correct": 2, "explain": "Обмін «це замість того» робить ціну термінових запитів видимою для всіх."}, {"q": "Коли задача справді «готова» з погляду продакта?", "options": ["Коли код написано", "Коли функція дійшла до користувачів, а підтримка і продажі про неї знають", "Коли розробник пересунув картку", "Коли пройшов тиждень"], "correct": 1, "explain": "Результат - не код, а зміна для користувачів. Продакт доводить функцію до кінця."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

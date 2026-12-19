@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -322,25 +322,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Виконав практичне завдання</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
-<ul class="reading">
-<li><b>Елістер Крол і Бенджамін Йосковіц, «Lean Analytics»</b><small>Розділи про утримання і когортний аналіз для різних типів продуктів.</small></li>
-<li><b>Документація Amplitude і Mixpanel про retention</b><small>Інструменти продуктової аналітики добре пояснюють, як будувати когорти на реальних даних. Шукай за запитом «retention analysis».</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p><ul class="reading">
+<li><b>Елістер Крол і Бенджамін Йосковіц, «Lean Analytics»</b><small>Розділи про утримання і когортний аналіз для різних типів продуктів.</small></li>
+<li><b>Документація Amplitude і Mixpanel про retention</b><small>Інструменти продуктової аналітики добре пояснюють, як будувати когорти на реальних даних. Шукай за запитом «retention analysis».</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
 <script src="../assets/tools.js?v=20"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Tools.initChecks();Tools.initCohort(document.getElementById("cohort-tool"));Quiz.init({el:document.getElementById("quiz"),lesson:"06-2",questions:[{"q": "Що таке когорта?", "options": ["Усі клієнти продукту", "Група клієнтів, які почали користуватися продуктом в один період", "Клієнти одного сегменту", "Клієнти, які пішли"], "correct": 1, "explain": "Когорту визначає момент приходу, наприклад березень. Так можна порівнювати клієнтів «одного віку»."}, {"q": "Що показує читання когортної таблиці по стовпцю?", "options": ["Життя однієї когорти", "Чи кращі нові когорти за старі на тому самому «віці»", "Події в конкретний календарний місяць", "Загальну кількість клієнтів"], "correct": 1, "explain": "Стовпець - це один і той самий вік когорт. Якщо нові когорти мають вище утримання, покращення продукту працюють."}, {"q": "По діагоналі в усіх когорт помітне падіння. Що це найімовірніше означає?", "options": ["Нові когорти гірші", "У конкретний календарний місяць щось сталося з продуктом або ринком", "Таблиця побудована неправильно", "Це сезонність лише однієї когорти"], "correct": 1, "explain": "Діагональ відповідає одному календарному місяцю. Як червневий збій оплати в «Слоті»."}, {"q": "Крива утримання після падіння виходить на плато. Про що це говорить?", "options": ["Продукт втрачає всіх клієнтів", "Частина людей знайшла в продукті постійну користь: це ознака product-market fit", "Треба терміново змінювати продукт", "Відтік зростає"], "correct": 1, "explain": "Плато означає, що ті, хто залишився, залишаються надовго. Крива, яка падає до нуля, - ознака, що PMF ще немає."}, {"q": "Щомісяця приходить 100 нових клієнтів, відтік 10% на місяць. Скільки максимум клієнтів буде в продукту?", "options": ["100", "1 000", "10 000", "Без обмежень"], "correct": 1, "explain": "Максимум = нові клієнти ÷ відтік = 100 ÷ 0,1 = 1 000. На цьому рівні скільки приходить, стільки й іде: це «діряве відро»."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

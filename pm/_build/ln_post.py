@@ -12,7 +12,7 @@ import re, sys, glob, pathlib
 from bs4 import BeautifulSoup
 
 PM = pathlib.Path(__file__).resolve().parent.parent
-LESSON_CSS = "lesson.css?v=8"
+LESSON_CSS = "lesson.css?v=9"
 
 
 def under_text(raw, soup, h, code, week):
@@ -139,6 +139,20 @@ def process(path):
         if nxt is not None and nxt.name == "a" and "product.html" in (nxt.get("href") or ""):
             nxt.decompose()
         c.decompose()
+    # фініш: «Що почитати» внизу, над відгуком (відгук app.js додає в кінець блоку з #done-btn)
+    rd = soup.select_one("section.screen:last-of-type .reading")
+    if rd is not None:
+        box = rd.parent
+        grp = [rd]
+        e = rd.find_previous_sibling()
+        while e is not None and not (e.get("class") and "label" in e["class"]):
+            if e.name != "p":
+                break
+            grp.insert(0, e); e = e.find_previous_sibling()
+        if e is not None and e.get("class") and "label" in e["class"] and "почитати" in e.get_text():
+            grp.insert(0, e)
+        for x in grp:
+            box.append(x.extract())
     # «Андрій · CEO» -> «Андрій, CEO»
     for w in soup.select(".who"):
         if "·" in w.get_text():

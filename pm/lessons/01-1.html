@@ -11,7 +11,7 @@
 <meta content="cover" name="claude:viewport-fit-sides"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Unbounded:wght@500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="../assets/style.css?v=25" rel="stylesheet"/>
-<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=8" rel="stylesheet"/>
+<link href="../assets/v2.css?v=24" rel="stylesheet"/><link href="../assets/lesson.css?v=9" rel="stylesheet"/>
 <link href="/assets/sz/sz.css?v=8" rel="stylesheet"/>
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
@@ -353,9 +353,6 @@
 <div class="msg"><span class="ava p-oleh">О</span><div><span class="who">Олег, техлід</span><span class="bubble">Ми за квартал випустили 12 функцій. Але ніхто не може пояснити, чому одна задача важливіша за іншу.</span></div></div>
 <div class="msg"><span class="ava p-andrii">А</span><div><span class="who">Андрій, CEO</span><span class="bubble">Ось тобі все це. З чого почнеш перший місяць?</span></div></div>
 </div>
-
-
-
 </div>
 <div class="pick" data-nope="Зрозуміло, чому хочеться, але є краще." data-yes="Влучно." id="pick-first">
 <span class="label" style="color:var(--link)">Твій хід: з чого почнеш перший місяць?</span>
@@ -478,25 +475,25 @@
 <li><label><input id="c3" type="checkbox"/><span>Записав питання, які залишилися</span></label></li>
 </ul>
 <button class="btn" id="done-btn" type="button">Позначити як пройдений</button>
-<span class="label">Що почитати далі, за бажанням</span>
-<p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p>
-<ul class="reading">
-<li><b>Марті Каган, «Inspired»</b><small>Головна книжка про роль продакта в технологічних компаніях. Почни з розділів про роль і команду.</small></li>
-<li><b>Мелісса Перрі, «Escaping the Build Trap»</b><small>Чому компанії застрягають у випуску функцій замість результатів. Добре доповнює тему output і outcome.</small></li>
-<li><b>Бен Горовіц, «Good Product Manager/Bad Product Manager»</b><small>Та сама пам'ятка 1990-х. Коротка, читається за 10 хвилин. Безкоштовно на сайті a16z.com.</small></li>
-</ul>
+
+
+
 <a class="btn ghost" href="../zoshyt.html">Відкрити «Мій зошит»</a>
 <div class="pager" id="pager"></div>
 <button class="btn ghost sm" data-prev="" style="align-self:flex-start" type="button">Назад до тесту</button>
-</div>
+<span class="label">Що почитати далі, за бажанням</span><p>Усе необхідне для курсу є в уроках. Ці матеріали - для тих, хто хоче піти глибше.</p><ul class="reading">
+<li><b>Марті Каган, «Inspired»</b><small>Головна книжка про роль продакта в технологічних компаніях. Почни з розділів про роль і команду.</small></li>
+<li><b>Мелісса Перрі, «Escaping the Build Trap»</b><small>Чому компанії застрягають у випуску функцій замість результатів. Добре доповнює тему output і outcome.</small></li>
+<li><b>Бен Горовіц, «Good Product Manager/Bad Product Manager»</b><small>Та сама пам'ятка 1990-х. Коротка, читається за 10 хвилин. Безкоштовно на сайті a16z.com.</small></li>
+</ul></div>
 </section>
 </article>
 </main>
 <nav aria-label="Навігація уроком" class="ls-foot" id="ls-foot"></nav>
-<script src="../assets/course.js?v=22"></script>
+<script src="../assets/course.js?v=23"></script>
 <script src="../assets/quiz.js?v=23"></script>
 <script src="../assets/workbook.js?v=22"></script>
-<script src="../assets/stepper.js?v=23"></script>
+<script src="../assets/stepper.js?v=25"></script>
 <script>PMZ.initLesson();WB.initLesson();Quiz.init({el:document.getElementById("quiz"),lesson:"01-1",questions:[{"q": "Команда за квартал випустила 12 нових функцій. Що це?", "options": ["Outcome", "Output", "Product-market fit", "Цінність для користувача"], "correct": 1, "explain": "Це output - те, що зроблено. Outcome - що змінилося завдяки цьому: наприклад, менше клієнтів іде. Продакта оцінюють саме за outcome."}, {"q": "Які три перевірки має пройти «правильна» ідея?", "options": ["Швидко, дешево, красиво", "Потрібна користувачам, вигідна бізнесу, її можна зробити технічно", "Подобається CEO, команді і інвесторам", "Є в конкурентів, просять продажі, легко зробити"], "correct": 1, "explain": "Три кола: користувач, бізнес, технології. Ідея, яка проходить лише одну-дві перевірки, веде продукт у глухий кут."}, {"q": "Чому продакта неточно називати «CEO продукту»?", "options": ["Бо продакт відповідає лише за дизайн", "Бо в продакта зазвичай немає формальної влади: наймати, звільняти, розпоряджатися бюджетом", "Бо CEO не займається продуктом", "Бо продакт працює лише з розробниками"], "correct": 1, "explain": "Продакт відповідає за результат, але досягає його через людей, якими не керує. Його інструменти - аргументи, дані і довіра."}, {"q": "Що з цього продакт зазвичай вирішує сам?", "options": ["Як писати код", "Яку проблему команда розв'язує зараз", "Зарплати розробників", "Як виглядає кожен екран інтерфейсу"], "correct": 1, "explain": "Продакт вирішує «що» і «навіщо». Про «як» - код, дизайн - він домовляється з експертами, а найм і зарплати не в його зоні."}, {"q": "Яку рису професії додав Agile і роль Product Owner у Scrum?", "options": ["Відповідальність за бренд у цілому", "Короткі цикли і постійне рішення, що робити наступним", "Спостереження за користувачами вдома", "Найм випускників без досвіду"], "correct": 1, "explain": "Agile замінив багаторічні плани короткими ітераціями, а Product Owner постійно вирішує пріоритети. Бренд - це P&G, спостереження - Intuit, найм випускників - Google."}]});
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

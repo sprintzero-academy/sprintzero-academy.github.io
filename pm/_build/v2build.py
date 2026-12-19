@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 
 S = pathlib.Path(__file__).parent
 REPO = S.parent
-VER = "23"
+VER = "25"
 
 def build(lid):
     orig_html = (S / "orig" / f"{lid}.html").read_text()

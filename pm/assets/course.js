@@ -167,5 +167,7 @@ const PMZ = (() => {
     }
   }
 
-  return { lessons, renderSummary, renderProgram, renderPortfolio, initReset, initLesson };
+  /* урок вважається пройденим, коли учень дійшов до підсумку */
+  function markDone(id) { if (id && !state.done[id]) { state.done[id] = new Date().toISOString().slice(0, 10); save(state); } }
+  return { lessons, renderSummary, renderProgram, renderPortfolio, initReset, initLesson, markDone, isDone };
 })();
