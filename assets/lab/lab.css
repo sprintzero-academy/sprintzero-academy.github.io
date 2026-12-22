@@ -137,7 +137,7 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 .lab-help-n pre.sql-code { margin-top: 8px; font-size: 12px; padding: 10px 12px; white-space: pre-wrap; }
 .lab-help-trap { background: var(--warn-bg); color: var(--warn-ink) !important; border-radius: 8px; padding: 8px 10px; }
 .lab-help-more { margin-top: 14px; font-size: 14px; }
-@media (min-width: 1240px) { body.lab-help-open .ls-main, body.lab-help-open .wrap { margin-right: 424px; margin-left: max(24px, calc((100% - 424px - 1184px) / 2)); width: auto; max-width: 1184px; } }
+/* панель «Схема і блокнот» лягає поверх уроку, сторінка не зсувається (рішення 22.12.2026) */
 /* телефон: панель знизу */
 .lab-help.sheet { left: 0; right: 0; width: auto; top: auto !important; height: 82vh; border-left: 0; border-top: 1px solid var(--line-2, var(--line)); border-radius: 20px 20px 0 0; box-shadow: 0 -20px 40px rgba(0,0,0,.3); }
 @media (max-width: 759px) {
@@ -196,3 +196,4 @@ body.lab-help-open .lab-help-tab { right: 400px; }
 .v2 .fn-head h2 { font-family: var(--font-body); font-size: clamp(18px, 2vw, 22px); font-weight: 600; line-height: 1.35; color: var(--ink-2, var(--muted)); margin: 0; }
 .v2 .fn-head > div:first-child { display: flex; flex-direction: column; }
 .lab-help-g h4 { text-transform: none; letter-spacing: 0; font-size: 13px; }
+body.lab-help-open .szc-fab { display: none !important; }
