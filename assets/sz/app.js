@@ -211,35 +211,167 @@
     return { el: wrap, close: close };
   }
 
-  function authHtml(intro) {
-    return '<span class="sz-eyebrow">' + (intro && intro.eyebrow || "Sprint Zero") + '</span><h2>' + (intro && intro.title || "Збережи свій прогрес") + "</h2>" +
-      '<p class="sz-muted">' + (intro && intro.text || "Увійди через Google, і твої відповіді, нотатки та прогрес збережуться в акаунті. Продовжиш з будь-якого пристрою, а наприкінці отримаєш сертифікат.") + "</p>" +
-      '<label class="sz-check"><input type="checkbox" data-terms> <span>Я погоджуюсь з <a href="/terms.html" target="_blank">умовами</a> і <a href="/privacy.html" target="_blank">політикою конфіденційності</a></span></label>' +
-      '<label class="sz-check"><input type="checkbox" data-mkt> <span>Хочу отримувати новини Sprint Zero і нові курси (можна відписатися будь-коли)</span></label>' +
-      '<button type="button" class="sz-google" data-google disabled>' + ICON.google + "<span>Увійти через Google</span></button>" +
-      '<p class="sz-small sz-err" data-err hidden></p>';
+  /* Вхід і реєстрація: email + пароль. Згода з умовами - текстом під кнопкою реєстрації. */
+  var EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var IC = {
+    key: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M18 5l2 2"/></svg>',
+    mail: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>'
+  };
+  function fld(name, label, type, opts) {
+    opts = opts || {};
+    var pw = type === "password";
+    return '<div class="sz-f"><div class="sz-lb"><label for="sz-' + name + '">' + label + "</label>" + (opts.right || "") + "</div>" +
+      '<div class="sz-inp"><input id="sz-' + name + '" name="' + name + '" type="' + type + '" autocomplete="' + (opts.ac || "off") + '"' + (opts.value ? ' value="' + esc(opts.value) + '"' : "") + ">" +
+      (pw ? '<button type="button" class="sz-eye" aria-label="Показати пароль">' + EYE + "</button>" : "") + "</div>" +
+      '<div class="sz-ferr" data-e="' + name + '" hidden></div>' + (opts.hint ? '<div class="sz-hint">' + opts.hint + "</div>" : "") + "</div>";
   }
-  function bindAuth(root) {
-    var terms = $("[data-terms]", root), btn = $("[data-google]", root), err = $("[data-err]", root);
-    terms.addEventListener("change", function () { btn.disabled = !terms.checked; });
-    btn.addEventListener("click", function () {
-      if (!SB) { err.hidden = false; err.textContent = "Не вдалося завантажити вхід. Перевір інтернет і онови сторінку."; return; }
-      jset("sz-consent", { terms: true, marketing: $("[data-mkt]", root).checked, at: new Date().toISOString() });
-      track("login_click"); flushEvents(true);
-      var back = location.origin + location.pathname + location.search.replace(/([?&])(code|error[^=]*)=[^&]*/g, "");
-      SB.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back } }).then(function (r) {
-        if (r.error) { err.hidden = false; err.textContent = "Не вдалося почати вхід: " + r.error.message; }
+  var NEWS = "Надсилати новини Sprint Zero і нові курси. Можна відписатися будь-коли";
+  var LEGAL = '<p class="sz-legal">Створюючи акаунт, ти погоджуєшся з <a href="/terms.html" target="_blank">умовами</a> і <a href="/privacy.html" target="_blank">політикою конфіденційності</a></p>';
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  function errText(e) {
+    var m = (e && e.message || "") + "";
+    if (/invalid login credentials/i.test(m)) return "Невірний email або пароль. Перевір розкладку і спробуй ще раз.";
+    if (/rate limit|too many|seconds/i.test(m)) return "Забагато спроб. Зачекай хвилину і спробуй ще раз.";
+    if (/network|fetch/i.test(m)) return "Немає зв'язку з сервером. Перевір інтернет.";
+    return "Щось пішло не так: " + m;
+  }
+
+  /* opts: mode "in" | "up" | "forgot"; title/text - свій заголовок для реєстрації в онбордингу; cta; onDone; close */
+  function authView(root, opts) {
+    var mode = opts.mode || "in", email = opts.email || "";
+    function busy(btn, on, label) { btn.disabled = on; btn.classList.toggle("sz-busy", on); btn.innerHTML = on ? '<span class="sz-spin"></span>' : label; }
+    function modeLinks(scope) { $$("[data-mode]", scope).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var em = $("#sz-email", root); if (em) email = em.value.trim(); mode = a.dataset.mode; render(); }); }); }
+    function setErr(name, t) { var e = $('[data-e="' + name + '"]', root); if (!e) return; e.hidden = !t; e.innerHTML = t || ""; modeLinks(e); var i = $("#sz-" + name, root); if (i) i.parentNode.classList.toggle("sz-bad", !!t); }
+    function msg(t) { var m = $("[data-msg]", root); m.hidden = !t; m.textContent = t || ""; }
+    function bindCommon() {
+      $$(".sz-eye", root).forEach(function (b) { b.addEventListener("click", function () { var i = b.previousElementSibling; i.type = i.type === "password" ? "text" : "password"; }); });
+      modeLinks(root);
+      $$("input", root).forEach(function (i) { i.addEventListener("input", function () { setErr(i.name, ""); }); });
+      var f = $("input", root); if (f) setTimeout(function () { (email && $("#sz-password", root) && mode === "in" ? $("#sz-password", root) : f).focus(); }, 30);
+    }
+    function done(ev) {
+      track(ev); flushEvents(true);
+      if (opts.close) opts.close();
+      if (opts.onDone) opts.onDone();
+    }
+    function render() {
+      var pr = root.previousElementSibling; if (pr && pr.classList.contains("sz-prog")) pr.hidden = mode !== "up";
+      if (!SB) { root.innerHTML = '<h2>Вхід недоступний</h2><p class="sz-muted">Не вдалося завантажити вхід. Перевір інтернет і онови сторінку.</p>'; return; }
+      if (mode === "in") {
+        root.innerHTML = '<h2>З поверненням</h2><p class="sz-muted">Увійди, щоб продовжити з того місця, де зупинився.</p>' +
+          '<div class="sz-msg" data-msg hidden></div><form class="sz-form" novalidate>' +
+          fld("email", "Email", "email", { ac: "email", value: email }) +
+          fld("password", "Пароль", "password", { ac: "current-password", right: '<a href="#" data-mode="forgot">Забув пароль?</a>' }) +
+          '<button type="submit" class="sz-btn">Увійти</button></form><div class="sz-sep"></div>' +
+          '<p class="sz-sw">Ще немає акаунта? <a href="#" data-mode="up">Зареєструватися</a></p>';
+        bindCommon();
+        $("form", root).addEventListener("submit", function (e) {
+          e.preventDefault(); msg("");
+          var em = $("#sz-email", root).value.trim(), pw = $("#sz-password", root).value, btn = $(".sz-btn", root);
+          if (!validEmail(em)) return setErr("email", "Перевір email: схоже, в ньому помилка");
+          if (!pw) return setErr("password", "Введи пароль");
+          busy(btn, true); track("login_click");
+          SB.auth.signInWithPassword({ email: em, password: pw }).then(function (r) {
+            if (r.error) { busy(btn, false, "Увійти"); msg(errText(r.error)); $("#sz-password", root).parentNode.classList.add("sz-bad"); return; }
+            done("login");
+          });
+        });
+      } else if (mode === "up") {
+        root.innerHTML = '<h2>' + (opts.title || "Створи акаунт") + '</h2><p class="sz-muted">' + (opts.text || "Курс безкоштовний. Прогрес і відповіді збережуться, і ти продовжиш з будь-якого пристрою.") + "</p>" +
+          '<div class="sz-msg" data-msg hidden></div><form class="sz-form" novalidate>' +
+          fld("name", "Ім'я і прізвище", "text", { ac: "name", hint: "Так буде написано у твоєму сертифікаті" }) +
+          fld("email", "Email", "email", { ac: "email", value: email }) +
+          fld("password", "Пароль", "password", { ac: "new-password", hint: "Щонайменше 8 символів" }) +
+          '<label class="sz-check"><input type="checkbox" data-mkt><span>' + NEWS + "</span></label>" +
+          '<button type="submit" class="sz-btn">' + (opts.cta || "Створити акаунт") + "</button>" + LEGAL + "</form><div class=\"sz-sep\"></div>" +
+          '<p class="sz-sw">Вже є акаунт? <a href="#" data-mode="in">Увійти</a></p>';
+        bindCommon();
+        $("form", root).addEventListener("submit", function (e) {
+          e.preventDefault(); msg("");
+          var nm = $("#sz-name", root).value.trim().replace(/\s+/g, " "), em = $("#sz-email", root).value.trim(), pw = $("#sz-password", root).value, btn = $(".sz-btn", root), bad = false;
+          if (nm.length < 2) { setErr("name", "Вкажи ім'я і прізвище"); bad = true; }
+          if (!validEmail(em)) { setErr("email", "Перевір email: схоже, в ньому помилка"); bad = true; }
+          if (pw.length < 8) { setErr("password", "Замало символів: потрібно щонайменше 8"); bad = true; }
+          if (bad) return;
+          var label = opts.cta || "Створити акаунт";
+          busy(btn, true); track("signup_click");
+          jset("sz-consent", { terms: true, marketing: $("[data-mkt]", root).checked, at: new Date().toISOString() });
+          SB.auth.signUp({ email: em, password: pw, options: { data: { full_name: nm } } }).then(function (r) {
+            var u = r.data && r.data.user;
+            if (r.error && /already|registered|exists/i.test(r.error.message)) { busy(btn, false, label); email = em; return setErr("email", 'Цей email вже зареєстрований. <a href="#" data-mode="in">Увійти</a>'); }
+            if (r.error) { busy(btn, false, label); return msg(errText(r.error)); }
+            if (u && u.identities && !u.identities.length) { busy(btn, false, label); email = em; return setErr("email", 'Цей email вже зареєстрований. <a href="#" data-mode="in">Увійти</a>'); }
+            if (!r.data.session) { busy(btn, false, label); return msg("Акаунт створено, але не вдалося увійти. Спробуй увійти ще раз."); }
+            done("signup_done");
+          });
+        });
+      } else if (mode === "forgot") {
+        root.innerHTML = '<div class="sz-icon">' + IC.key + '</div><h2>Відновлення пароля</h2><p class="sz-muted">Вкажи email, з яким реєструвався. Надішлемо посилання, щоб задати новий пароль.</p>' +
+          '<div class="sz-msg" data-msg hidden></div><form class="sz-form" novalidate>' + fld("email", "Email", "email", { ac: "email", value: email }) +
+          '<button type="submit" class="sz-btn">Надіслати посилання</button></form><p class="sz-sw"><a href="#" data-mode="in">Повернутися до входу</a></p>';
+        bindCommon();
+        $("form", root).addEventListener("submit", function (e) {
+          e.preventDefault(); msg("");
+          var em = $("#sz-email", root).value.trim(), btn = $(".sz-btn", root);
+          if (!validEmail(em)) return setErr("email", "Перевір email: схоже, в ньому помилка");
+          busy(btn, true); email = em;
+          sendReset(em).then(function (r) {
+            if (r.error) { busy(btn, false, "Надіслати посилання"); return msg(errText(r.error)); }
+            track("reset_sent"); mode = "sent"; render();
+          });
+        });
+      } else if (mode === "sent") {
+        root.innerHTML = '<div class="sz-icon">' + IC.mail + '</div><h2>Перевір пошту</h2><p class="sz-muted">Ми надіслали посилання на <b>' + esc(email) + "</b>. Лист приходить за кілька хвилин. Якщо його немає, зазирни в «Спам».</p>" +
+          '<button type="button" class="sz-btn" data-mode="in">Повернутися до входу</button><p class="sz-sw" data-again></p>';
+        bindCommon();
+        var left = 60, again = $("[data-again]", root);
+        (function tick() {
+          if (!root.isConnected || mode !== "sent") return;
+          if (left > 0) { again.textContent = "Не прийшов лист? Надіслати ще раз можна через 0:" + ("0" + left).slice(-2); left--; setTimeout(tick, 1000); }
+          else { again.innerHTML = 'Не прийшов лист? <a href="#">Надіслати ще раз</a>'; $("a", again).addEventListener("click", function (e) { e.preventDefault(); sendReset(email); left = 60; tick(); }); }
+        })();
+      }
+    }
+    render();
+  }
+  function sendReset(em) { return SB.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }); }
+
+  function openAuth(o) {
+    o = o || {};
+    if (typeof o === "string") o = { mode: o };
+    var m = modal('<div class="sz-auth"></div>');
+    authView($(".sz-auth", m.el), { mode: o.mode || (B.rawGet("sz-was-user") ? "in" : "up"), onDone: o.onDone, close: m.close });
+    track("auth_open"); return m;
+  }
+  /* Новий пароль після переходу з листа */
+  function openNewPassword() {
+    var m = modal('<div class="sz-auth"><h2>Новий пароль</h2><p class="sz-muted">Для акаунта <b>' + esc(SZ.user && SZ.user.email || "") + '</b>. Після збереження ти одразу увійдеш.</p>' +
+      '<div class="sz-msg" data-msg hidden></div><form class="sz-form" novalidate>' + fld("password", "Новий пароль", "password", { ac: "new-password", hint: "Щонайменше 8 символів" }) +
+      fld("password2", "Ще раз", "password", { ac: "new-password" }) + '<button type="submit" class="sz-btn">Зберегти і увійти</button></form></div>');
+    var root = $(".sz-auth", m.el);
+    $$(".sz-eye", root).forEach(function (b) { b.addEventListener("click", function () { var i = b.previousElementSibling; i.type = i.type === "password" ? "text" : "password"; }); });
+    function setErr(n, t) { var e = $('[data-e="' + n + '"]', root); e.hidden = !t; e.textContent = t || ""; $("#sz-" + n, root).parentNode.classList.toggle("sz-bad", !!t); }
+    $("form", root).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var a = $("#sz-password", root).value, b = $("#sz-password2", root).value, btn = $(".sz-btn", root);
+      setErr("password", ""); setErr("password2", "");
+      if (a.length < 8) return setErr("password", "Замало символів: потрібно щонайменше 8");
+      if (a !== b) return setErr("password2", "Паролі не збігаються");
+      btn.disabled = true; btn.innerHTML = '<span class="sz-spin"></span>';
+      SB.auth.updateUser({ password: a }).then(function (r) {
+        if (r.error) { btn.disabled = false; btn.textContent = "Зберегти і увійти"; var mm = $("[data-msg]", root); mm.hidden = false; mm.textContent = errText(r.error); return; }
+        track("password_reset_done"); m.close();
       });
     });
   }
-  function openAuth(intro) { var m = modal(authHtml(intro)); bindAuth(m.el); track("auth_open"); return m; }
   SZ.openAuth = openAuth;
 
   /* ---------- онбординг ---------- */
   var Q = [
-    { k: "role", q: "Хто ти зараз?", o: ["Студент(ка)", "Переходжу з іншої професії", "Початківець у продакті", "Працюю поруч із продуктом: дизайн, розробка, маркетинг", "Просто цікаво"] },
-    { k: "goal", q: "Яка твоя головна ціль?", o: ["Знайти першу роботу продактом", "Рости в поточній ролі", "Розібратися, чим займається продакт", "Запустити власний продукт"] },
-    { k: "hours", q: "Скільки годин на тиждень готовий(-а) приділяти?", o: ["До 2 годин", "2-4 години", "4-6 годин", "Більше 6 годин"] }
+    /* [значення в базі, текст на кнопці]: значення лишаються старими, щоб не ламати статистику в адмінці */
+    { k: "role", q: "Хто ти зараз?", o: [["Студент(ка)", "Навчаюсь"], ["Переходжу з іншої професії", "Переходжу з іншої професії"], ["Початківець у продакті", "Початківець у продакті"], ["Працюю поруч із продуктом: дизайн, розробка, маркетинг", "Працюю поруч із продуктом: дизайн, розробка, маркетинг"], ["Просто цікаво", "Просто цікаво"]] },
+    { k: "goal", q: "Яка твоя головна ціль?", o: [["Знайти першу роботу продактом", "Знайти першу роботу продактом"], ["Рости в поточній ролі", "Рости в поточній ролі"], ["Розібратися, чим займається продакт", "Розібратися, чим займається продакт"], ["Запустити власний продукт", "Запустити власний продукт"]] },
+    { k: "hours", q: "Скільки годин на тиждень є на курс?", seg: true, o: [["До 2 годин", "До 2"], ["2-4 години", "2-4"], ["4-6 годин", "4-6"], ["Більше 6 годин", "6+"]] }
   ];
   function progressCount() { var p = jget("pmz-progress-v1", {}); return Object.keys((p && p.done) || {}).length; }
   function needOnboarding() { return course === "pm" && !B.viewAs && !B.rawGet("sz-onboarding") && !(SZ.profile && SZ.profile.onboarding && Object.keys(SZ.profile.onboarding).length) && progressCount() === 0; }
@@ -250,22 +382,23 @@
     var box = $("[data-ob]", m.el);
     track("onboarding_start");
     function render() {
+      var prog = '<div class="sz-prog" aria-hidden="true">' + [0, 1, 2].map(function (i) { return "<i" + (i <= step ? ' class="on"' : "") + "></i>"; }).join("") + "</div>";
       if (step === 0) {
-        box.innerHTML = '<span class="sz-eyebrow">Ласкаво просимо до Sprint Zero</span><h2>Продакт з нуля: що на тебе чекає</h2>' +
-          '<ul class="sz-list"><li><b>12 тижнів, 36 уроків.</b> Щотижня два уроки теорії і практика.</li>' +
-          '<li><b>3-4 години на тиждень.</b> Проходиш у своєму темпі, прогрес зберігається.</li>' +
-          '<li><b>Наскрізний продукт «Слот».</b> Весь курс ти - продакт сервісу онлайн-запису для барбершопів.</li>' +
-          '<li><b>На виході:</b> портфоліо з 12 робочих артефактів, продуктова стратегія і сертифікат.</li></ul>' +
-          '<div class="sz-actions"><button type="button" class="btn" data-go>Далі: 3 короткі питання</button></div>';
+        box.innerHTML = prog + '<h2>Продакт з нуля: що на тебе чекає</h2>' +
+          '<ol class="sz-nums"><li><span>01</span><div><b>12 тижнів, 36 уроків.</b> Щотижня два уроки теорії і практика.</div></li>' +
+          '<li><span>02</span><div><b>3-4 години на тиждень.</b> Проходиш у своєму темпі.</div></li>' +
+          '<li><span>03</span><div><b>Продукт «Слот».</b> Весь курс ти продакт сервісу запису в барбершопи.</div></li>' +
+          '<li><span>04</span><div><b>На виході</b> портфоліо з 12 артефактів і сертифікат.</div></li></ol>' +
+          '<button type="button" class="sz-btn" data-go>Далі</button>';
         $("[data-go]", box).addEventListener("click", function () { step = 1; render(); });
       } else if (step === 1) {
-        box.innerHTML = '<span class="sz-eyebrow">Крок 2 з 3: знайомство</span><h2>Розкажи трохи про себе</h2><p class="sz-muted">Це допоможе зробити курс кращим. Відповіді бачить тільки автор курсу.</p>' +
+        box.innerHTML = prog + '<h2>Розкажи трохи про себе</h2><p class="sz-muted">Відповіді бачить тільки автор курсу.</p>' +
           Q.map(function (q) {
-            return '<fieldset class="sz-q"><legend>' + q.q + '</legend><div class="sz-opts">' + q.o.map(function (o) {
-              return '<button type="button" class="sz-opt" data-k="' + q.k + '" data-v="' + esc(o) + '" aria-pressed="false">' + esc(o) + "</button>";
+            return '<fieldset class="sz-q' + (q.seg ? " sz-seg" : "") + '"><legend>' + q.q + '</legend><div class="sz-opts">' + q.o.map(function (o) {
+              return '<button type="button" class="sz-opt" data-k="' + q.k + '" data-v="' + esc(o[0]) + '" aria-pressed="false"><i></i>' + esc(o[1]) + "</button>";
             }).join("") + "</div></fieldset>";
           }).join("") +
-          '<div class="sz-actions"><button type="button" class="btn" data-go disabled>Далі</button><button type="button" class="sz-link" data-skip>Пропустити</button></div>';
+          '<div class="sz-row"><button type="button" class="sz-btn" data-go disabled>Далі</button><button type="button" class="sz-plain" data-skip>Пропустити</button></div>';
         var go = $("[data-go]", box);
         $$(".sz-opt", box).forEach(function (b) {
           b.addEventListener("click", function () {
@@ -285,10 +418,8 @@
         $("[data-skip]", box).addEventListener("click", function () { finish(true); });
       } else {
         if (SZ.user) { m.close(); if (then) then(); return; }
-        box.innerHTML = authHtml({ eyebrow: "Крок 3 з 3", title: "Створи акаунт, щоб нічого не загубити", text: "Курс безкоштовний. Акаунт потрібен, щоб твої відповіді і прогрес зберігалися і були доступні з будь-якого пристрою." }) +
-          '<button type="button" class="sz-link" data-later>Продовжити без входу (дані збережуться лише в цьому браузері)</button>';
-        bindAuth(box);
-        $("[data-later]", box).addEventListener("click", function () { track("auth_later"); m.close(); if (then) then(); });
+        box.innerHTML = prog + '<div class="sz-auth"></div>';
+        authView($(".sz-auth", box), { mode: "up", title: "Останній крок: акаунт", text: "Щоб прогрес і відповіді не загубились, а наприкінці ти отримав сертифікат.", cta: "Створити акаунт і почати", close: m.close, onDone: then });
       }
     }
     render();
@@ -347,7 +478,7 @@
         if (cta && B.rawGet("sz-was-user")) {
           var login = el('<button type="button" class="s-btn y" style="min-height:40px">Увійти</button>');
           cta.replaceWith(login);
-          login.addEventListener("click", function () { openAuth({ title: "З поверненням!", text: "Увійди через Google, щоб продовжити навчання з того місця, де зупинився." }); });
+          login.addEventListener("click", function () { openAuth("in"); });
         }
         return;
       }
@@ -369,7 +500,7 @@
       statusEl = $("[data-status]", box);
     } else {
       box.innerHTML = tgLink + '<button type="button" class="sz-login">Увійти</button>';
-      $(".sz-login", box).addEventListener("click", function () { openAuth(); });
+      $(".sz-login", box).addEventListener("click", function () { openAuth("in"); });
     }
     if (host.classList.contains("ls-bar")) host.insertBefore(box, $("#ls-count", host) || null); else host.appendChild(box);
     var ft = $(".ft .in span:last-child") || $(".site-footer .wrap span:last-child");
@@ -529,7 +660,7 @@
 
   /* ---------- підвал: окремий скрипт, щоб працював і на сторінках без app.js ---------- */
   if (!window.SZFooterDone) { var fs = document.createElement("script"); fs.src = "/assets/sz/footer.js?v=3"; document.body.appendChild(fs); }
-  if (!/^\/admin\//.test(location.pathname)) { var cs = document.createElement("script"); cs.src = "/assets/sz/chat.js?v=3"; document.body.appendChild(cs); }
+  if (!/^\/admin\//.test(location.pathname)) { var cs = document.createElement("script"); cs.src = "/assets/sz/chat.js?v=4"; document.body.appendChild(cs); }
 
   initViewAs();
   initSelfCheck();
@@ -547,5 +678,6 @@
   SB.auth.onAuthStateChange(function (ev, s) {
     if (ev === "TOKEN_REFRESHED") SZ.session = s;
     if (ev === "SIGNED_IN" && !SZ.user && s) start(s);
+    if (ev === "PASSWORD_RECOVERY") SZ.ready.then(function () { if (SZ.user) openNewPassword(); });
   });
 })();

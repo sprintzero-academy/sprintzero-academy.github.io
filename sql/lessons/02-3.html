@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/pm/assets/style.css?v=25">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=24">
 <link rel="stylesheet" href="/assets/lab/lab.css?v=18">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=8">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=9">
 <script src="/assets/sz/config.js?v=2"></script>
 <script src="/assets/sz/boot.js?v=2"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
@@ -244,6 +244,6 @@ WHERE visit_date >= </template>
 <script src="/assets/lab/lab.js?v=17"></script>
 <script>LAB.initLesson({ quiz: [{"q": "Як у SQLite отримати з дати '2026-10-05' місяць у форматі '2026-10'?", "options": ["<code>MONTH(visit_date)</code>", "<code>strftime('%Y-%m', visit_date)</code>", "<code>visit_date / 30</code>", "<code>DATE_TRUNC(visit_date)</code>"], "correct": 1, "explain": "strftime форматує дату за шаблоном: %Y - рік, %m - місяць. У PostgreSQL для того самого є DATE_TRUNC('month', visit_date), у BigQuery - DATE_TRUNC(visit_date, MONTH)."}, {"q": "Чому дати в базі «Слота» записані як '2026-10-05', а не '05.10.2026'?", "options": ["Так красивіше", "У форматі «рік-місяць-день» дати порівнюються і сортуються правильно навіть як текст", "Інакше SQL не працює", "Це вимога закону"], "correct": 1, "explain": "Текст порівнюється посимвольно зліва направо. Коли рік стоїть першим, а місяць і день мають по дві цифри, порядок тексту збігається з порядком дат. '01.10.2026' &lt; '15.09.2026' як текст - істина, хоча жовтень пізніше за вересень."}, {"q": "Ти рахуєш записи по місяцях: <code>SELECT strftime('%Y-%m', visit_date) AS month, COUNT(*) FROM bookings</code>. Чого не вистачає?", "options": ["WHERE", "GROUP BY month", "HAVING", "LIMIT"], "correct": 1, "explain": "Без GROUP BY COUNT(*) порахує всі записи одним числом. GROUP BY month розкладе їх на купки за місяцем."}, {"q": "Що поверне <code>julianday('2026-10-31') - julianday('2026-10-01')</code>?", "options": ["'2026-10-30'", "30", "1", "Помилку"], "correct": 1, "explain": "julianday перетворює дату на номер дня. Різниця двох таких номерів - кількість днів між датами. У PostgreSQL дати можна просто відняти: '2026-10-31'::date - '2026-10-01'::date."}, {"q": "Ти написав <code>WHERE visit_date &gt;= '2026-12-01'</code>, а хотів записи з 1 січня. Чому запит нічого не знайшов?", "options": ["Неправильна назва стовпця", "Дата '2026-12-01' - це 1 грудня: місяць стоїть посередині. А дані в базі закінчуються 31 жовтня", "Треба писати без лапок", "BETWEEN обов'язковий"], "correct": 1, "explain": "У форматі «рік-місяць-день» місяць - друга частина. '2026-01-01' - 1 січня, '2026-12-01' - 1 грудня. Найчастіша помилка з датами - переплутати місяць і день."}] });</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=12"></script>
+<script src="/assets/sz/app.js?v=13"></script>
 </body>
 </html>

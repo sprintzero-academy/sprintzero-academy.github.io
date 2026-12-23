@@ -131,7 +131,7 @@
     this.list.querySelectorAll("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { st.contactKind = b.dataset.kind; paintAll(); }); });
     var sv = this.list.querySelector("[data-save]"); if (sv) sv.addEventListener("click", function () { saveContact(self.list.querySelector("[data-contact]").value); });
     var sk = this.list.querySelector("[data-skip]"); if (sk) sk.addEventListener("click", function () { lsSet(LS_SKIP, "1"); paintAll(); });
-    var lg = this.list.querySelector("[data-login]"); if (lg) lg.addEventListener("click", function () { if (SZ.openAuth) SZ.openAuth({ title: "Увійти", text: "Увійди через Google, щоб переписка зберігалася в акаунті." }); });
+    var lg = this.list.querySelector("[data-login]"); if (lg) lg.addEventListener("click", function () { if (SZ.openAuth) SZ.openAuth("in"); });
     this.list.scrollTop = this.list.scrollHeight;
   };
   function paintAll() { views.forEach(function (v) { v.paint(); }); paintFab(); }
