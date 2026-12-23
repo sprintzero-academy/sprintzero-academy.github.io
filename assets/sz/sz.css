@@ -152,3 +152,6 @@ body:has(.sz-modal) .szc-fab, body:has(.sz-modal) .wb-fab, body:has(.sz-modal) .
   .sz-card [data-ob], .sz-auth, .sz-form { gap: 18px; }
   .sz-seg .sz-opts { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* урок без входу: зміст прихований під вікном входу */
+html.sz-lock body > *:not(.sz-modal) { filter: blur(10px); opacity: .5; pointer-events: none; user-select: none; }

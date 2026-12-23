@@ -6,7 +6,7 @@
   function isNum(t) { return NUM.test(t) && t.length <= 48; }
   function cellText(td) { return (td.textContent || "").replace(/ /g, " ").trim(); }
   function align(table) {
-    if (table.classList.contains("sql-table") || table.querySelector("[colspan],[rowspan]")) return;
+    if (table.classList.contains("sql-table") || table.classList.contains("mat-table") || table.hasAttribute("data-noalign") || table.querySelector("[colspan],[rowspan]")) return;
     var all = [].slice.call(table.querySelectorAll("tr"));
     var head = table.querySelector("thead tr");
     /* без thead: заголовок - перший рядок, якщо він з th (або в першому стовпці порожньо) */

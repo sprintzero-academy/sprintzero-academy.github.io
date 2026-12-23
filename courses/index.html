@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/sz/site.css?v=9">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=9">
-<script src="/assets/sz/config.js?v=2"></script>
-<script src="/assets/sz/boot.js?v=2"></script>
+<link rel="stylesheet" href="/assets/sz/sz.css?v=10">
+<script src="/assets/sz/config.js?v=3"></script>
+<script src="/assets/sz/boot.js?v=3"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
+<script src="/assets/sz/tables.js?v=3" defer></script>
 <style>
 .h-hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding: 40px 0 16px; }
 .h-hero > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 18px; }
@@ -208,7 +208,7 @@
     var st = R.state(prefix, lessons, function (id) { return !!done[id]; }, open);
     if (!st.here || !st.anyProgress) return null;
     var last = jget(prefix + "-last-v1");
-    return { href: base + R.hrefOf(st, "lessons/"), code: st.here.code, t: last && last.t || 0 };
+    return { href: base + R.hrefOf(st, "lessons/"), home: base, code: st.here.code, t: last && last.t || 0 };
   }
   var pm = typeof PMZ !== "undefined" ? course("pmz", PMZ.lessons, null, "/pm/") : null;
   var sql = null;
@@ -218,14 +218,14 @@
     sql = course("sqlz", L, function (l) { return l.status === "ready"; }, "/sql/");
   }
   var set = function (id, href, text) { var a = document.getElementById(id); if (a) { a.href = href; a.textContent = text; } };
-  if (pm) set("pm-go", pm.href, "Продовжити: урок " + pm.code);
-  if (sql) set("sql-go", sql.href, "Продовжити: урок " + sql.code);
+  if (pm) set("pm-go", "/pm/", "Продовжити: урок " + pm.code);
+  if (sql) set("sql-go", "/sql/", "Продовжити: урок " + sql.code);
   var top = [pm && { c: pm, n: "«Продакт з нуля»" }, sql && { c: sql, n: "SQL" }].filter(Boolean).sort(function (a, b) { return b.c.t - a.c.t; })[0];
-  if (top) set("h-go", top.c.href, "Продовжити " + top.n + ": урок " + top.c.code);
+  if (top) set("h-go", top.c.home, "Продовжити " + top.n + ": урок " + top.c.code);
 })();
 </script>
 <script src="/assets/sz/reveal.js?v=1"></script>
-<script src="/assets/sz/app.js?v=13"></script>
+<script src="/assets/sz/app.js?v=14"></script>
 <script>
 /* курси «Скоро»: автору (is_admin) показуємо кнопку входу */
 (function () { if (!window.SZ || !SZ.ready) return; SZ.ready.then(function (sz) { if (sz && sz.profile && sz.profile.is_admin) document.querySelectorAll("[data-admin]").forEach(function (x) { x.hidden = false; }); }); })();

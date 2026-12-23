@@ -17,11 +17,11 @@ HEAD = '''<!doctype html>
 <link rel="stylesheet" href="/pm/assets/style.css?v=25">
 <link rel="stylesheet" href="/pm/assets/v2.css?v=24">
 <link rel="stylesheet" href="/assets/lab/lab.css?v=@V@">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=9">
-<script src="/assets/sz/config.js?v=2"></script>
-<script src="/assets/sz/boot.js?v=2"></script>
+<link rel="stylesheet" href="/assets/sz/sz.css?v=10">
+<script src="/assets/sz/config.js?v=3"></script>
+<script src="/assets/sz/boot.js?v=3"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
+<script src="/assets/sz/tables.js?v=3" defer></script>
 </head>
 <body class="v2" data-root=""@LESSON@>
 <header class="hd"><div class="in">
@@ -34,7 +34,7 @@ FOOT = '''<footer class="ft"><div class="in"><span>BI-аналітик з нул
 <script src="/assets/lab/lab.js?v=@V@"></script>
 @SCRIPT@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=13"></script>
+<script src="/assets/sz/app.js?v=14"></script>
 </body>
 </html>
 '''

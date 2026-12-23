@@ -52,11 +52,11 @@ def build(lid):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../assets/style.css?v={VER}">
 <link rel="stylesheet" href="../assets/v2.css?v={VER}">
-<link rel="stylesheet" href="/assets/sz/sz.css?v=9">
-<script src="/assets/sz/config.js?v=2"></script>
-<script src="/assets/sz/boot.js?v=2"></script>
+<link rel="stylesheet" href="/assets/sz/sz.css?v=10">
+<script src="/assets/sz/config.js?v=3"></script>
+<script src="/assets/sz/boot.js?v=3"></script>
 <script src="/assets/sz/resume.js?v=4"></script>
-<script src="/assets/sz/tables.js?v=2" defer></script>
+<script src="/assets/sz/tables.js?v=3" defer></script>
 </head>
 <body class="v2" data-root="../" data-lesson="{lid}">
 <header class="ls-top"><div class="in">
@@ -80,7 +80,7 @@ def build(lid):
 <script>{script}
 Stepper.init();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/assets/sz/app.js?v=13"></script>
+<script src="/assets/sz/app.js?v=14"></script>
 </body>
 </html>
 """

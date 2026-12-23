@@ -339,7 +339,7 @@
   function openAuth(o) {
     o = o || {};
     if (typeof o === "string") o = { mode: o };
-    var m = modal('<div class="sz-auth"></div>');
+    var m = modal('<div class="sz-auth"></div>', { onClose: o.onClose });
     authView($(".sz-auth", m.el), { mode: o.mode || (B.rawGet("sz-was-user") ? "in" : "up"), onDone: o.onDone, close: m.close });
     track("auth_open"); return m;
   }
@@ -376,9 +376,9 @@
   function progressCount() { var p = jget("pmz-progress-v1", {}); return Object.keys((p && p.done) || {}).length; }
   function needOnboarding() { return course === "pm" && !B.viewAs && !B.rawGet("sz-onboarding") && !(SZ.profile && SZ.profile.onboarding && Object.keys(SZ.profile.onboarding).length) && progressCount() === 0; }
 
-  function runOnboarding(then) {
+  function runOnboarding(then, onClose) {
     var answers = {}, step = 0;
-    var m = modal('<div data-ob></div>', { onClose: function () { track("onboarding_close", { props: { step: step } }); } });
+    var m = modal('<div data-ob></div>', { onClose: function () { track("onboarding_close", { props: { step: step } }); if (onClose) onClose(); } });
     var box = $("[data-ob]", m.el);
     track("onboarding_start");
     function render() {
@@ -425,17 +425,33 @@
     render();
   }
 
+  /* Вхід обов'язковий тільки для уроків: сторінки про курс відкриті всім */
+  function unlock() { document.documentElement.classList.remove("sz-lock"); }
+  function courseHome() { return (C.courses && C.courses[course] && C.courses[course].path) || "/"; }
+  function needLogin() { return !!(SB && !SZ.user && !B.viewAs); }
+  /* після закриття вікна: якщо так і не увійшли, повертаємо на головну курсу */
+  function homeIfGuest() { setTimeout(function () { SB.auth.getSession().then(function (r) { if (!(r.data && r.data.session)) location.href = courseHome(); }); }, 50); }
+  function gateLesson(go) {
+    if (course === "pm" && needOnboarding()) runOnboarding(go, homeIfGuest);
+    else openAuth({ onDone: go, onClose: homeIfGuest });
+  }
   function initOnboardingHooks() {
-    if (course !== "pm" || B.viewAs) return;
-    if (lessonId && needOnboarding()) { runOnboarding(function () { maybeTips(); }); return; }
-    if (!lessonId) {
-      document.addEventListener("click", function (e) {
-        var a = e.target.closest && e.target.closest('a[href*="lessons/"]');
-        if (!a || !needOnboarding()) return;
-        e.preventDefault();
-        runOnboarding(function () { location.href = a.href; });
-      }, true);
+    if (!course || B.viewAs) { unlock(); return; }
+    if (lessonId) {
+      if (needLogin()) { gateLesson(function () { unlock(); if (course === "pm") maybeTips(); }); return; }
+      unlock();
+      if (course === "pm" && needOnboarding()) runOnboarding(function () { maybeTips(); });
+      return;
     }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="lessons/"]');
+      if (!a) return;
+      var ob = course === "pm" && needOnboarding();
+      if (!needLogin() && !ob) return;
+      e.preventDefault();
+      var go = function () { location.href = a.href; };
+      if (ob) runOnboarding(go); else openAuth({ onDone: go });
+    }, true);
   }
 
   /* ---------- підказки по інтерфейсу (перший урок) ---------- */
@@ -669,7 +685,7 @@
   track("page_view", { props: { path: location.pathname, ref: document.referrer ? document.referrer.slice(0, 120) : null } });
   setInterval(function () { if (B.events.length) flushEvents(); }, 5000);
 
-  if (!SB) { renderAccount(); initOnboardingHooks(); readyResolve(SZ); return; }
+  if (!SB) { unlock(); renderAccount(); initOnboardingHooks(); readyResolve(SZ); return; }
   SB.auth.getSession().then(function (r) {
     var s = r.data && r.data.session;
     if (location.search.indexOf("code=") >= 0) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} if (s) track("login", { props: {} }); }

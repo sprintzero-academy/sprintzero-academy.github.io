@@ -27,6 +27,15 @@
     if (Object.keys(utm).length && !lget("sz-utm")) { utm.landing = location.pathname; utm.at = new Date().toISOString(); lset("sz-utm", JSON.stringify(utm)); }
   } catch (e) {}
 
+  /* урок без входу: ховаємо зміст, поки app.js не перевірить акаунт (вхід обов'язковий тільки для уроків) */
+  try {
+    if (/^\/(pm|sql|bi)\/lessons\//.test(location.pathname) && !sget("sz-viewas")) {
+      var hasSession = false;
+      for (var i = 0; i < LS.length; i++) { var kk = LS.key(i); if (/^sb-.*-auth-token$/.test(kk) && lget(kk)) { hasSession = true; break; } }
+      if (!hasSession) document.documentElement.classList.add("sz-lock");
+    }
+  } catch (e) {}
+
   /* режим перегляду адміном */
   var va = null;
   try { va = JSON.parse(sget("sz-viewas") || "null"); } catch (e) {}
