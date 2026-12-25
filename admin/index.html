@@ -199,6 +199,16 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
       data.progress = {}; r[1].forEach(function (row) { try { data.progress[row.user_id] = (JSON.parse(row.value).done) || {}; } catch (e) {} });
       data.feedback = r[2]; data.certs = r[3]; data.events = r[4];
       data.settings = {}; r[5].forEach(function (s) { data.settings[s.key] = s.value; }); data.loadedAt = Date.now();
+      /* 1) автор не потрапляє в статистику: прибираємо його акаунт і всі браузери, де він входив.
+         2) один відвідувач = один акаунт: браузери, з яких входили в той самий акаунт, склеюємо. */
+      var me = SZ.user.id, anonUser = {}, myAnon = {};
+      data.events.forEach(function (e) { if (e.anon_id && e.user_id) { anonUser[e.anon_id] = e.user_id; if (e.user_id === me) myAnon[e.anon_id] = 1; } });
+      data.anonUser = anonUser;
+      data.allStudents = data.students;
+      data.students = data.students.filter(function (s) { return s.id !== me; });
+      data.events = data.events.filter(function (e) { return e.user_id !== me && !(e.anon_id && myAnon[e.anon_id]); });
+      data.feedback = data.feedback.filter(function (f) { return f.user_id !== me; });
+      data.me = me;
       chatLoad().then(shell, shell);
     }).catch(function (e) { app.innerHTML = '<div class="a-panel"><h2>Помилка</h2><p class="s-muted">' + esc(e.message) + "</p></div>"; });
   }
@@ -232,10 +242,12 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   /* події (completions) з прогресу: { uid, lesson, t } */
   function completions() {
     var out = [];
-    Object.keys(data.progress).forEach(function (uid) { var d = data.progress[uid]; Object.keys(d).forEach(function (l) { var t = Date.parse(d[l]); if (!isNaN(t)) out.push({ uid: uid, lesson: l, t: t }); }); });
+    Object.keys(data.progress).forEach(function (uid) { if (uid === data.me) return; var d = data.progress[uid]; Object.keys(d).forEach(function (l) { var t = Date.parse(d[l]); if (!isNaN(t)) out.push({ uid: uid, lesson: l, t: t }); }); });
     return out;
   }
-  function uniqEv(name, a, b, filt) { var set = {}; data.events.forEach(function (e) { if (e.name === name && inR(e.created_at, a, b) && (!filt || filt(e))) set[e.anon_id || e.user_id] = 1; }); return Object.keys(set).length; }
+  /* ключ відвідувача: акаунт, якщо браузер колись входив, інакше анонімний браузер */
+  function vkey(e) { var u = e.user_id || (e.anon_id && data.anonUser[e.anon_id]); return u ? "u:" + u : "a:" + e.anon_id; }
+  function uniqEv(name, a, b, filt) { var set = {}; data.events.forEach(function (e) { if (e.name === name && inR(e.created_at, a, b) && (!filt || filt(e))) set[vkey(e)] = 1; }); return Object.keys(set).length; }
   function activeUsers(a, b) { var set = {}; data.events.forEach(function (e) { if (e.user_id && inR(e.created_at, a, b)) set[e.user_id] = 1; }); return Object.keys(set).length; }
   /* ряди по днях (або тижнях, якщо днів забагато) */
   function buckets(r) {
@@ -371,7 +383,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   var TABS = [["overview", "Огляд"], ["students", "Студенти"], ["lessons", "Уроки"], ["feedback", "Відгуки"], ["messages", "Повідомлення"], ["certs", "Сертифікати"], ["settings", "Налаштування"]];
   var cur = "overview";
   var SUB = {
-    overview: function () { return "Курс «Продакт з нуля». Дані оновлено " + new Date(data.loadedAt).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); },
+    overview: function () { return "Курс «Продакт з нуля», без твоїх візитів. Дані оновлено " + new Date(data.loadedAt).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" }); },
     students: function () { return fmtN(data.students.length) + " зареєстровано, " + data.students.filter(function (s) { return status(s)[2] === "active"; }).length + " активні за 7 днів"; },
     lessons: function () { return "Хто скільки пройшов і як оцінює кожен урок"; },
     feedback: function () { return fmtN(data.feedback.length) + " відгуків і оцінок"; },
@@ -380,7 +392,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     settings: function () { return "Налаштування курсу"; }
   };
   function shell() {
-    var byName = function (u) { var s = data.students.find(function (x) { return x.id === u; }); return s ? (s.full_name || s.email) : "-"; };
+    var byName = function (u) { var s = data.allStudents.find(function (x) { return x.id === u; }); return s ? (s.full_name || s.email) : "-"; };
     data.byName = byName;
     var showPer = cur === "overview" || cur === "lessons";
     var t = TABS.find(function (x) { return x[0] === cur; });
@@ -444,7 +456,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     /* джерела */
     var srcMap = {};
     function S(k) { return srcMap[k] || (srcMap[k] = { k: k, vis: {}, reg: 0, w1: 0 }); }
-    data.events.forEach(function (e) { if (e.name === "page_view" && inR(e.created_at, r.from, r.to)) S((e.props && e.props.src) || "Без мітки").vis[e.anon_id || e.user_id] = 1; });
+    data.events.forEach(function (e) { if (e.name === "page_view" && inR(e.created_at, r.from, r.to)) S((e.props && e.props.src) || "Без мітки").vis[vkey(e)] = 1; });
     regs.forEach(function (s) { var x = S(src(s)); x.reg++; var d = lessonsDone(s.id); if (d["01-1"] && d["01-2"] && d["01-3"]) x.w1++; });
     var srcs = Object.keys(srcMap).map(function (k) { var x = srcMap[k]; x.v = Object.keys(x.vis).length; return x; }).sort(function (a, b) { return b.reg - a.reg || b.v - a.v; });
     var maxReg = Math.max.apply(null, srcs.map(function (x) { return x.reg; }).concat([1]));
@@ -479,7 +491,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   var sf = { q: "", st: "all", sort: "act" };
   function tStudents(box) {
     var FL = [["all", "Усі"], ["active", "Активні"], ["stopped", "Зупинились"], ["none", "Без прогресу"], ["done", "Пройшли курс"]];
-    var cnt = { all: data.students.length }; data.students.forEach(function (s) { var k = status(s)[2]; cnt[k] = (cnt[k] || 0) + 1; });
+    var cnt = { all: data.allStudents.length }; data.allStudents.forEach(function (s) { var k = status(s)[2]; cnt[k] = (cnt[k] || 0) + 1; });
     box.innerHTML = '<div class="a-flt"><label class="a-srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="q" placeholder="Пошук за ім\'ям або email" aria-label="Пошук студентів" value="' + esc(sf.q) + '"></label>' +
       FL.map(function (x) { return '<button type="button" class="a-chipf" data-st="' + x[0] + '" aria-pressed="' + (sf.st === x[0]) + '">' + x[1] + " <small>" + (cnt[x[0]] || 0) + "</small></button>"; }).join("") +
       '<select class="a-sel" id="sort" aria-label="Сортування"><option value="act">Сортування: остання активність</option><option value="reg">Сортування: дата реєстрації</option><option value="prog">Сортування: прогрес</option></select>' +
@@ -488,7 +500,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
     var q = box.querySelector("#q"), so = box.querySelector("#sort"); so.value = sf.sort;
     function list() {
       var t = sf.q.trim().toLowerCase();
-      return data.students.filter(function (s) { return (!t || (s.full_name || "").toLowerCase().indexOf(t) >= 0 || (s.email || "").toLowerCase().indexOf(t) >= 0) && (sf.st === "all" || status(s)[2] === sf.st); })
+      return data.allStudents.filter(function (s) { return (!t || (s.full_name || "").toLowerCase().indexOf(t) >= 0 || (s.email || "").toLowerCase().indexOf(t) >= 0) && (sf.st === "all" || status(s)[2] === sf.st); })
         .sort(function (a, b) { return sf.sort === "reg" ? new Date(b.created_at) - new Date(a.created_at) : sf.sort === "prog" ? doneCount(b.id) - doneCount(a.id) : new Date(lastAct(b)) - new Date(lastAct(a)); });
     }
     function paint() {
@@ -512,7 +524,7 @@ table.a-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   }
 
   function openStudent(uid) {
-    var s = data.students.find(function (x) { return x.id === uid; }); if (!s) return;
+    var s = data.allStudents.find(function (x) { return x.id === uid; }); if (!s) return;
     var old = document.querySelector(".a-drawer-wrap"); if (old) old.remove();
     var wrap = document.createElement("div"); wrap.className = "a-drawer-wrap";
     wrap.innerHTML = '<div class="a-shade"></div><aside class="a-drawer" role="dialog" aria-modal="true" aria-label="Картка студента"><button type="button" class="sz-x" aria-label="Закрити">×</button><p class="s-muted">Завантажую дані студента…</p></aside>';
