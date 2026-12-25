@@ -30,9 +30,8 @@
   /* урок без входу: ховаємо зміст, поки app.js не перевірить акаунт (вхід обов'язковий тільки для уроків) */
   try {
     if (/^\/(pm|sql|bi)\/lessons\//.test(location.pathname) && !sget("sz-viewas")) {
-      var hasSession = false;
-      for (var i = 0; i < LS.length; i++) { var kk = LS.key(i); if (/^sb-.*-auth-token$/.test(kk) && lget(kk)) { hasSession = true; break; } }
-      if (!hasSession) document.documentElement.classList.add("sz-lock");
+      /* сесія Supabase лежить під ключем "sz-auth" (storageKey в app.js) */
+      if (!lget("sz-auth")) document.documentElement.classList.add("sz-lock");
     }
   } catch (e) {}
 

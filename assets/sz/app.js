@@ -163,7 +163,7 @@
     del.forEach(function (k) {
       jobs.push(fetch(REST + "user_state?user_id=eq." + uid + "&key=eq." + encodeURIComponent(k), { method: "DELETE", keepalive: !!keepalive, headers: headers() }));
     });
-    return Promise.all(jobs).then(function () { setStatus("Збережено в акаунті"); })
+    return Promise.all(jobs).then(function () { setStatus("Прогрес збережено в акаунті"); })
       .catch(function () { keys.forEach(function (k) { B.dirty[k] = true; }); setStatus("Не збережено, спробую ще"); pushTimer = setTimeout(pushNow, 8000); });
   }
   B.listeners.push(function () { if (SZ.user) schedulePush(); });
@@ -344,10 +344,11 @@
     track("auth_open"); return m;
   }
   /* Новий пароль після переходу з листа */
-  function openNewPassword() {
-    var m = modal('<div class="sz-auth"><h2>Новий пароль</h2><p class="sz-muted">Для акаунта <b>' + esc(SZ.user && SZ.user.email || "") + '</b>. Після збереження ти одразу увійдеш.</p>' +
+  function openNewPassword(change) {
+    var cta = change ? "Зберегти пароль" : "Зберегти і увійти";
+    var m = modal('<div class="sz-auth"><h2>' + (change ? "Змінити пароль" : "Новий пароль") + '</h2><p class="sz-muted">Для акаунта <b>' + esc(SZ.user && SZ.user.email || "") + "</b>." + (change ? "" : " Після збереження ти одразу увійдеш.") + "</p>" +
       '<div class="sz-msg" data-msg hidden></div><form class="sz-form" novalidate>' + fld("password", "Новий пароль", "password", { ac: "new-password", hint: "Щонайменше 8 символів" }) +
-      fld("password2", "Ще раз", "password", { ac: "new-password" }) + '<button type="submit" class="sz-btn">Зберегти і увійти</button></form></div>');
+      fld("password2", "Ще раз", "password", { ac: "new-password" }) + '<button type="submit" class="sz-btn">' + cta + "</button></form></div>");
     var root = $(".sz-auth", m.el);
     $$(".sz-eye", root).forEach(function (b) { b.addEventListener("click", function () { var i = b.previousElementSibling; i.type = i.type === "password" ? "text" : "password"; }); });
     function setErr(n, t) { var e = $('[data-e="' + n + '"]', root); e.hidden = !t; e.textContent = t || ""; $("#sz-" + n, root).parentNode.classList.toggle("sz-bad", !!t); }
@@ -359,7 +360,7 @@
       if (a !== b) return setErr("password2", "Паролі не збігаються");
       btn.disabled = true; btn.innerHTML = '<span class="sz-spin"></span>';
       SB.auth.updateUser({ password: a }).then(function (r) {
-        if (r.error) { btn.disabled = false; btn.textContent = "Зберегти і увійти"; var mm = $("[data-msg]", root); mm.hidden = false; mm.textContent = errText(r.error); return; }
+        if (r.error) { btn.disabled = false; btn.textContent = cta; var mm = $("[data-msg]", root); mm.hidden = false; mm.textContent = errText(r.error); return; }
         track("password_reset_done"); m.close();
       });
     });
@@ -500,22 +501,53 @@
       }
     }
     var box = el('<div class="sz-acct"></div>');
-    var tgLink = ""; /* Telegram у шапках курсів прибрали: він є в підвалі і на сайті */
     if (SZ.user) {
       var name = (SZ.profile && SZ.profile.full_name) || SZ.user.email || "Акаунт";
-      box.innerHTML = tgLink + '<button type="button" class="sz-avatar" aria-haspopup="menu" aria-expanded="false" title="' + esc(name) + '">' + esc(name.trim().charAt(0).toUpperCase()) + "</button>" +
-        '<div class="sz-menu" role="menu" hidden><div class="sz-menu-head"><b>' + esc(name) + "</b><span>" + esc(SZ.user.email || "") + '</span><span class="sz-sync" data-status>' + ICON.cloud + " Збережено в акаунті</span></div>" +
-        '<a role="menuitem" href="/pm/zoshyt.html">Мій зошит</a><a role="menuitem" href="/pm/certificate.html">Сертифікат</a>' +
-        (SZ.profile && SZ.profile.is_admin ? '<a role="menuitem" href="/admin/">Панель автора <small class="sz-only">бачиш тільки ти</small></a>' : "") +
-        '<button type="button" role="menuitem" data-logout>Вийти</button></div>';
-      var btn = $(".sz-avatar", box), menu = $(".sz-menu", box);
-      btn.addEventListener("click", function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
-      $(".sz-tg", box) && $(".sz-tg", box).addEventListener("click", function () { track("tg_channel_click"); });
+      var ini = esc(name.trim().charAt(0).toUpperCase());
+      var I = function (d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>"; };
+      var MI = {
+        book: I('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>'),
+        cert: I('<circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/>'),
+        tg: I('<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>'),
+        key: I('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'),
+        adm: I('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+        out: I('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/>')
+      };
+      /* прогрес курсів з localStorage: показуємо курси, які людина почала (PM - завжди) */
+      var courses = [{ k: "pmz", n: "Продакт з нуля", href: "/pm/", total: 36, always: true }, { k: "sqlz", n: "SQL з нуля", href: "/sql/" }, { k: "biz", n: "BI-аналітик з нуля", href: "/bi/" }]
+        .map(function (c) { var d = (jget(c.k + "-progress-v1") || {}).done || {}; c.done = Object.keys(d).filter(function (x) { return d[x]; }).length; return c; })
+        .filter(function (c) { return c.always || c.done > 0; });
+      var cHtml = courses.map(function (c) {
+        var pct = c.total ? Math.round(100 * c.done / c.total) : 0;
+        return '<a role="menuitem" class="sz-mc" href="' + c.href + '"><span class="t">' + c.n + "<small>" + (c.total ? c.done + " з " + c.total : c.done + " пройдено") + "</small></span>" +
+          (c.total ? '<span class="sz-bar"><i style="width:' + pct + '%"></i></span>' : "") + "</a>";
+      }).join("");
+      box.innerHTML = '<button type="button" class="sz-avatar" aria-haspopup="menu" aria-expanded="false" title="' + esc(name) + '">' + ini + "</button>" +
+        '<div class="sz-menu" role="menu" hidden>' +
+        '<div class="sz-mh"><span class="sz-avatar sz-av-lg" aria-hidden="true">' + ini + "</span><div><b>" + esc(name) + "</b><span>" + esc(SZ.user.email || "") + "</span></div></div>" +
+        '<div class="sz-ms">Мої курси</div>' + cHtml + '<div class="sz-msep"></div>' +
+        '<a role="menuitem" class="sz-mi" href="/pm/zoshyt.html">' + MI.book + "Мій зошит</a>" +
+        '<a role="menuitem" class="sz-mi" href="/certificates/">' + MI.cert + 'Сертифікати<span class="n" data-certs></span></a>' +
+        (C.telegramGroup ? '<a role="menuitem" class="sz-mi" href="' + esc(C.telegramGroup) + '" target="_blank" rel="noopener" data-tg>' + MI.tg + "Група в Telegram</a>" : "") +
+        '<button type="button" role="menuitem" class="sz-mi" data-pass>' + MI.key + "Змінити пароль</button>" +
+        (SZ.profile && SZ.profile.is_admin ? '<a role="menuitem" class="sz-mi" href="/admin/">' + MI.adm + '<span>Панель автора<small class="sz-only">Бачиш тільки ти</small></span></a>' : "") +
+        '<div class="sz-msep"></div><div class="sz-sync"><i></i><span data-status>Прогрес збережено в акаунті</span></div>' +
+        '<button type="button" role="menuitem" class="sz-mi sz-out" data-logout>' + MI.out + "Вийти</button></div>";
+      var btn = $(".sz-avatar", box), menu = $(".sz-menu", box), certsAsked = false;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden));
+        if (!menu.hidden && !certsAsked) {
+          certsAsked = true;
+          fetch(REST + "certificates?select=id&user_id=eq." + SZ.user.id, { headers: headers() }).then(function (r) { return r.json(); }).then(function (l) { if (Array.isArray(l) && l.length) $("[data-certs]", box).textContent = l.length; }).catch(function () {});
+        }
+      });
+      $("[data-tg]", box) && $("[data-tg]", box).addEventListener("click", function () { track("tg_group_click"); });
+      $("[data-pass]", box).addEventListener("click", function () { menu.hidden = true; openNewPassword(true); });
       document.addEventListener("click", function (e) { if (!box.contains(e.target)) { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
       $("[data-logout]", box).addEventListener("click", logout);
       statusEl = $("[data-status]", box);
     } else {
-      box.innerHTML = tgLink + '<button type="button" class="sz-login">Увійти</button>';
+      box.innerHTML = '<button type="button" class="sz-login">Увійти</button>';
       $(".sz-login", box).addEventListener("click", function () { openAuth("in"); });
     }
     if (host.classList.contains("ls-bar")) host.insertBefore(box, $("#ls-count", host) || null); else host.appendChild(box);
@@ -650,7 +682,7 @@
         if (dr && dr.scope === b.scope) { ta.value = dr.comment || ""; var rb = $('[data-r="' + dr.rating + '"]', box); if (rb) rb.click(); sessionStorage.removeItem("sz-fb-draft"); }
       } catch (e) {}
     });
-    if (course === "pm" && lessonId === "12-3") host.appendChild(el('<a class="btn" href="/pm/certificate.html">Отримати сертифікат</a>'));
+    if (course === "pm" && lessonId === "12-3") host.appendChild(el('<a class="btn" href="/certificates/">Отримати сертифікат</a>'));
   }
 
   /* ---------- режим перегляду адміном ---------- */

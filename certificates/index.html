@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мої сертифікати · Sprint Zero</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sz/site.css?v=9">
+<link rel="stylesheet" href="/assets/sz/sz.css?v=11">
+<link rel="stylesheet" href="/assets/sz/cert.css?v=2">
+<script src="/assets/sz/config.js?v=3"></script>
+<script src="/assets/sz/boot.js?v=4"></script>
+<style>
+.mc-head { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
+.mc-head h1 { margin: 0; font: 700 clamp(34px, 5vw, 56px)/1.08 Unbounded, sans-serif; }
+.mc-head p { margin: 0; font-size: 18px; color: var(--s-muted); max-width: 640px; }
+.mc-card { border: 1px solid #24231F; border-radius: 22px; background: #121110; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: center; }
+.mc-card.one { grid-template-columns: minmax(0, 1fr); }
+.mc-card h2 { margin: 0; font: 600 28px/1.2 Unbounded, sans-serif; }
+.mc-sub { margin: 10px 0 0; font-size: 16px; color: var(--s-muted); }
+.mc-meta { margin-top: 22px; border-top: 1px solid #24231F; }
+.mc-meta div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid #24231F; font-size: 15px; }
+.mc-meta span { color: #8E8A82; }
+.mc-meta b { font-weight: 600; overflow-wrap: anywhere; }
+.mc-mono { font-family: ui-monospace, Menlo, monospace; }
+.mc-acts { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; max-width: 420px; }
+.mc-acts .sz-btn { text-decoration: none; }
+.mc-ghost { height: 50px; border-radius: 14px; border: 1px solid #2A2925; display: flex; align-items: center; justify-content: center; gap: 10px; color: #D9D5CC !important; font: 600 15px Manrope, system-ui, sans-serif; text-decoration: none; background: none; cursor: pointer; }
+.mc-ghost:hover { border-color: #3A3833; color: #F4F1EA !important; }
+.mc-thumb { border-radius: 12px; overflow: hidden; border: 1px solid #2A2925; display: block; text-decoration: none !important; color: inherit !important; }
+.mc-thumb * { text-decoration: none !important; }
+.mc-pct { margin-top: 22px; display: flex; justify-content: space-between; font-size: 15px; color: var(--s-muted); }
+.mc-pct b { color: #F4F1EA; }
+.mc-bar { height: 8px; border-radius: 4px; background: #2A2925; overflow: hidden; margin-top: 10px; }
+.mc-bar i { display: block; height: 100%; background: linear-gradient(90deg, #FFE68F, #FFB800); }
+.mc-steps { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid #24231F; }
+.mc-steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid #24231F; }
+.mc-steps i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #3A3833; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.mc-steps li.ok i { background: #FFD43B; border-color: #FFD43B; }
+.mc-steps b { display: block; font-weight: 600; font-size: 15px; }
+.mc-steps small { display: block; color: #8E8A82; font-size: 14px; margin-top: 2px; }
+.mc-steps a { color: #FFD43B; }
+.mc-form { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; max-width: 640px; }
+.mc-form h3 { margin: 0; font: 600 22px/1.3 Unbounded, sans-serif; }
+.mc-form p { margin: -8px 0 0; color: var(--s-muted); }
+.mc-prev { margin-top: 6px; border-radius: 12px; overflow: hidden; border: 1px solid #2A2925; }
+.mc-msg { color: #F2766B; font-size: 14px; }
+@media (max-width: 900px) {
+  .mc-card { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 24px; }
+  .mc-thumb { order: -1; }
+  .mc-meta div { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body class="site">
+<header class="s-head"><div class="s-in">
+  <a class="s-logo" href="/"><span class="s-mark" aria-hidden="true"><i></i></span><span>SPRINT ZERO</span></a>
+  <nav class="s-nav" aria-label="Головне меню"><a href="/courses/">Курси</a><a href="/about.html">Про компанію</a><a href="/#community">Соцмережі</a><a href="/#support">Підтримати</a></nav>
+  <div class="s-right"><a class="s-btn y" href="/pm/">Почати безкоштовно</a></div>
+</div></header>
+<main class="s-in s-main">
+  <div class="mc-head"><h1>Мої сертифікати</h1><p>Сертифікат видається, коли пройдено весь курс. Ним можна поділитися: за посиланням будь-хто перевірить, що він справжній.</p></div>
+  <div id="app"><p class="s-muted">Завантажую…</p></div>
+</main>
+<footer class="s-foot"><div class="s-in"><span>© Sprint Zero Academy</span><span><a href="/about.html">Про компанію</a> · <a href="/privacy.html">Конфіденційність</a> · <a href="/terms.html">Умови</a></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/sz/app.js?v=15"></script>
+<script src="/assets/sz/cert.js?v=2"></script>
+<script>
+(function () {
+  var app = document.getElementById("app");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1A1400" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var IC = {
+    dl: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    li: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.4v1.6c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.4 4.5 5.6V20h-3.6v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/></svg>',
+    link: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+  };
+  var TR = { "а":"a","б":"b","в":"v","г":"h","ґ":"g","д":"d","е":"e","є":"ie","ж":"zh","з":"z","и":"y","і":"i","ї":"i","й":"i","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"kh","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ь":"","ю":"iu","я":"ia","'":"","’":"","ʼ":"" };
+  var START = { "є":"ye","ї":"yi","й":"y","ю":"yu","я":"ya" };
+  function translit(s) {
+    return s.replace(/зг/gi, function (m) { return m[0] === "З" ? "Zgh" : "zgh"; }).split(/(\s+|-)/).map(function (w) {
+      return w.split("").map(function (ch, i) {
+        var lo = ch.toLowerCase(), t = (i === 0 && START[lo]) || TR[lo];
+        if (t === undefined) return ch;
+        return ch !== lo && t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+      }).join("");
+    }).join("");
+  }
+  function remember(slug) { try { var l = JSON.parse(localStorage.getItem("sz-my-certs") || "[]"); if (l.indexOf(slug) < 0) { l.push(slug); localStorage.setItem("sz-my-certs", JSON.stringify(l)); } } catch (e) {} }
+
+  SZ.ready.then(function () {
+    if (!SZ.user) {
+      app.innerHTML = '<div class="mc-card one"><div><h2>Увійди в акаунт</h2><p class="mc-sub">Сертифікат прив\'язаний до акаунта. Увійди, щоб побачити свій прогрес і сертифікати.</p><div class="mc-acts"><button type="button" class="sz-btn" id="in">Увійти</button></div></div></div>';
+      document.getElementById("in").addEventListener("click", function () { SZ.openAuth({ onDone: function () { location.reload(); } }); });
+      return;
+    }
+    return SZ.push().then(function () {
+      return Promise.all([
+        fetch(SZ.rest + "certificates?select=*&course=eq.pm&user_id=eq." + SZ.user.id, { headers: SZ.headers() }).then(function (r) { return r.json(); }),
+        fetch(SZ.rest + "rpc/cert_status", { method: "POST", headers: SZ.headers(), body: JSON.stringify({ p_course: "pm" }) }).then(function (r) { return r.json(); })
+      ]);
+    }).then(function (res) {
+      var cert = res[0] && res[0][0];
+      if (cert) return showCert(cert);
+      renderStatus(res[1] || {});
+    }).catch(function () { app.innerHTML = '<div class="mc-card one"><div><h2>Не вдалося завантажити</h2><p class="mc-sub">Перевір інтернет і онови сторінку.</p></div></div>'; });
+  });
+
+  function showCert(c) {
+    remember(c.slug);
+    var url = location.origin + "/cert/?id=" + c.slug;
+    app.innerHTML = '<div class="mc-card"><div><h2>Продакт з нуля</h2><p class="mc-sub">Курс пройдено ' + SZCert.date(c.issued_at) + "</p>" +
+      '<div class="mc-meta"><div><span>Номер</span><b class="mc-mono">' + esc(c.number) + "</b></div><div><span>Ім'я в сертифікаті</span><b>" + esc(c.name_uk) + "</b></div></div>" +
+      '<div class="mc-acts"><a class="sz-btn" href="' + esc(url) + '#pdf">' + IC.dl + "Завантажити PDF</a>" +
+      '<a class="mc-ghost" target="_blank" rel="noopener" href="' + esc(SZCert.linkedIn(c)) + '">' + IC.li + "Додати в LinkedIn</a>" +
+      '<button type="button" class="mc-ghost" id="copy">' + IC.link + "Скопіювати посилання</button></div></div>" +
+      '<a class="mc-thumb" href="' + esc(url) + '" aria-label="Відкрити сертифікат"><div class="szc-box" id="thumb"></div></a></div>';
+    SZCert.mount(document.getElementById("thumb"), c);
+    var cp = document.getElementById("copy");
+    cp.addEventListener("click", function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { cp.lastChild.textContent = "Посилання скопійовано"; }, function () { prompt("Скопіюй посилання:", url); });
+    });
+  }
+
+  function renderStatus(st) {
+    var done = st.lessons_done || 0, total = st.lessons_total || 36, left = Math.max(0, total - done), pct = Math.round(100 * done / total);
+    var miss = st.practice_missing || [];
+    var items = [
+      { ok: st.lessons_ok, t: "Пройти всі уроки", s: done + " з " + total + " пройдено" },
+      { ok: st.practice_ok, t: "Виконати практику кожного тижня", s: st.practice_ok ? "Усі 12 практичних уроків заповнені" : "Ще не заповнено: " + miss.map(function (m) { return '<a href="/pm/lessons/' + m.lesson + '.html">тиждень ' + (+m.lesson.split("-")[0]) + "</a>"; }).join(", ") },
+      { ok: st.quiz_ok, t: "Скласти підсумковий тест від 70%", s: st.quiz ? "Твій результат: " + esc(st.quiz) : 'Тест в уроці <a href="/pm/lessons/12-3.html">12.3</a>' }
+    ];
+    var sub = st.eligible ? "Усе виконано. Залишилось вказати ім'я для сертифіката" : left ? "До сертифіката залишилось уроків: " + left : "Уроки пройдено, залишилось кілька пунктів";
+    app.innerHTML = '<div class="mc-card one"><div><h2>Продакт з нуля</h2><p class="mc-sub">' + sub + "</p>" +
+      '<div class="mc-pct"><span>Пройдено <b>' + done + " з " + total + "</b> уроків</span><span>" + pct + '%</span></div><div class="mc-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<ul class="mc-steps">' + items.map(function (i) { return '<li class="' + (i.ok ? "ok" : "") + '"><i>' + (i.ok ? TICK : "") + "</i><span><b>" + i.t + "</b><small>" + i.s + "</small></span></li>"; }).join("") + "</ul>" +
+      (st.eligible ? form() : '<div class="mc-acts"><a class="sz-btn" href="/pm/">Продовжити курс</a></div>') + "</div></div>";
+    if (st.eligible) bindForm();
+  }
+
+  function form() {
+    return '<div class="mc-form"><h3>Ім\'я в сертифікаті</h3><p>Латиницею - для LinkedIn і англомовних роботодавців.</p>' +
+      '<div class="sz-f"><div class="sz-lb"><label for="nu">Ім\'я і прізвище українською</label></div><div class="sz-inp"><input id="nu" type="text" maxlength="80" autocomplete="name"></div></div>' +
+      '<div class="sz-f"><div class="sz-lb"><label for="nl">Ім\'я і прізвище латиницею</label></div><div class="sz-inp"><input id="nl" type="text" maxlength="80"></div></div>' +
+      '<label class="sz-check"><input type="checkbox" id="ok"><span>Ім\'я написано правильно. Після видачі змінити його можна тільки через підтримку.</span></label>' +
+      '<div class="mc-prev"><div class="szc-box" id="prev"></div></div>' +
+      '<button type="button" class="sz-btn" id="go" disabled>Отримати сертифікат</button><span class="mc-msg" id="msg"></span></div>';
+  }
+  function bindForm() {
+    var nu = document.getElementById("nu"), nl = document.getElementById("nl"), ok = document.getElementById("ok"), go = document.getElementById("go"), msg = document.getElementById("msg");
+    var latTouched = false;
+    nu.value = (SZ.profile && SZ.profile.full_name) || "";
+    function upd() {
+      if (!latTouched) nl.value = /[а-яіїєґ]/i.test(nu.value) ? translit(nu.value) : nu.value;
+      SZCert.mount(document.getElementById("prev"), { name_uk: nu.value || "Ім'я Прізвище", name_lat: nl.value, number: "SZ-PM-····", first_cohort: true });
+      go.disabled = !(ok.checked && nu.value.trim().length >= 2 && nl.value.trim().length >= 2);
+    }
+    nu.addEventListener("input", upd); nl.addEventListener("input", function () { latTouched = true; upd(); }); ok.addEventListener("change", upd);
+    upd();
+    go.addEventListener("click", function () {
+      go.disabled = true; msg.textContent = "";
+      go.innerHTML = '<span class="sz-spin"></span>';
+      fetch(SZ.rest + "rpc/issue_certificate", { method: "POST", headers: SZ.headers(), body: JSON.stringify({ p_course: "pm", p_name_uk: nu.value.trim(), p_name_lat: nl.value.trim() }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+        .then(function (c) { SZ.track("cert_page_issued"); showCert(c); })
+        .catch(function (e) { go.disabled = false; go.textContent = "Отримати сертифікат"; msg.textContent = e && /not_eligible/.test(e.message || "") ? "Ще не всі умови виконані. Онови сторінку." : "Не вдалося видати сертифікат. Спробуй ще раз."; });
+    });
+  }
+})();
+</script>
+<script src="/assets/sz/footer.js?v=4"></script>
+</body>
+</html>

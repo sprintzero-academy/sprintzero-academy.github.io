@@ -6,17 +6,16 @@ window.SZCert = (function () {
   var SKILLS = ["Дослідження користувачів", "Продуктові метрики", "Юніт-економіка", "Експерименти", "PRD", "Roadmap", "Продуктова стратегія"];
   function html(c) {
     var url = location.origin + "/cert/?id=" + (c.slug || "…");
+    var foot = [["Дата видачі", date(c.issued_at)], ["Потік", c.first_cohort ? "Перший" : ""], ["Тривалість", "12 тижнів"]].filter(function (f) { return f[1]; });
     return '<div class="szc" role="img" aria-label="Сертифікат Sprint Zero для ' + esc(c.name_uk) + '">' +
       '<div class="szc-ring" aria-hidden="true"></div><div class="szc-in">' +
       '<div class="szc-top"><div class="szc-logo"><span class="szc-mark" aria-hidden="true"><i></i></span><span><b>SPRINT ZERO</b><small>ACADEMY</small></span></div>' +
-      (c.first_cohort ? '<span class="szc-badge">★ Перший потік</span>' : "") + "</div>" +
-      '<div class="szc-main"><span class="szc-kicker">СЕРТИФІКАТ ПРО ПРОХОДЖЕННЯ КУРСУ</span><span class="szc-pre">Цим підтверджується, що</span>' +
-      "<h1>" + esc(c.name_uk || "Ім'я Прізвище") + "</h1>" +
+      '<span class="szc-doc">Сертифікат № ' + esc(c.number || "SZ-PM-0000") + "</span></div>" +
+      '<div class="szc-main"><h1>' + esc(c.name_uk || "Ім'я Прізвище") + "</h1>" +
       (c.name_lat ? '<span class="szc-lat">' + esc(c.name_lat) + "</span>" : "") +
-      "<p>успішно пройшов(-ла) курс <strong>«Продакт з нуля»</strong>: 12 тижнів практики на наскрізному продукті, 36 уроків, 12 робочих артефактів і фінальна продуктова стратегія.</p></div>" +
+      "<p>Курс <strong>«Продакт з нуля»</strong> пройдено повністю: 12 тижнів практики на одному продукті, 36 уроків, 12 робочих артефактів і фінальна продуктова стратегія.</p></div>" +
       '<div class="szc-skills">' + SKILLS.map(function (s) { return "<span>" + s + "</span>"; }).join("") + "</div>" +
-      '<div class="szc-foot"><div><small>ДАТА ВИДАЧІ</small><b>' + date(c.issued_at) + "</b></div>" +
-      '<div><small>НОМЕР СЕРТИФІКАТА</small><b class="szc-mono">' + esc(c.number || "SZ-PM-0000") + "</b></div>" +
+      '<div class="szc-foot" style="grid-template-columns:repeat(' + foot.length + ',minmax(0,1fr)) 1.4fr">' + foot.map(function (f) { return "<div><small>" + f[0] + "</small><b>" + f[1] + "</b></div>"; }).join("") +
       '<div class="szc-sign"><b>Sprint Zero Academy</b><small>Перевірити: ' + esc(url.replace(/^https?:\/\//, "")) + "</small></div></div>" +
       "</div></div>";
   }

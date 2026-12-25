@@ -42,7 +42,7 @@ var CW = (function () {
       '<div class="big"><b>' + W.n + "</b><span>з " + total + " уроків пройдено</span></div>" +
       '<div class="cw-segs" role="img" aria-label="Пройдено ' + W.n + " з " + total + ' уроків">' + segs(cw) + "</div><hr>" +
       (W.nx ? '<a class="nx" href="' + W.href + '"><span>' + (W.stopped ? "Ти зупинився тут" : W.any ? "Наступний урок" : "Перший урок") + "</span><b>" + W.nx.code + ". " + esc(W.nx.title) + "</b><span>" + kind(W.nx) + ". Артефакт тижня: " + esc(W.nx.week.artifact) + ".</span></a>"
-        : '<div class="nx"><span>Усі 36 уроків позаду</span><b>Забери сертифікат</b><a href="certificate.html">Умови сертифіката</a></div>');
+        : '<div class="nx"><span>Усі 36 уроків позаду</span><b>Забери сертифікат</b><a href="/certificates/">Умови сертифіката</a></div>');
     $("weeks").innerHTML = COURSE.weeks.map(function (w) {
       var s = weekState(w), cur = W.nx && w.n === cw;
       return '<li><a class="' + (s.all ? "all" : cur ? "cur" : "") + '" href="program.html#week-' + w.n + '"><span class="n">' + pad(w.n) + '</span><span class="t"><b>' + esc(w.title) + "</b><span>" + esc(w.artifact) + "</span></span>" + (s.all ? "<em>Пройдено</em>" : cur ? "<em>Зараз</em>" : "") + "</a></li>";

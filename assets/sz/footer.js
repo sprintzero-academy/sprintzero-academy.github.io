@@ -38,7 +38,7 @@
       '<div class="szf-brand"><a class="szf-logo" href="/"><span class="szf-mark" aria-hidden="true"><i></i></span>SPRINT ZERO ACADEMY</a>' +
       '<p>Практичні курси для старту в IT. Вчимося, роблячи: кожен курс - це робота над живим продуктом і портфоліо на виході. Поки що всі курси безкоштовні.</p>' +
       '<p class="szf-note">Компанія «Слот» і персонажі курсів вигадані, будь-які збіги випадкові. Сертифікат Sprint Zero підтверджує проходження курсу і не є документом про освіту державного зразка.</p></div>' +
-      '<nav aria-label="Навчання"><h4>Навчання</h4><a href="/courses/">Усі курси</a><a href="/pm/">Продакт з нуля</a><a href="/pm/certificate.html">Мої сертифікати</a><a href="/pm/zoshyt.html">Мій зошит</a></nav>' +
+      '<nav aria-label="Навчання"><h4>Навчання</h4><a href="/courses/">Усі курси</a><a href="/pm/">Продакт з нуля</a><a href="/certificates/">Мої сертифікати</a><a href="/pm/zoshyt.html">Мій зошит</a></nav>' +
       '<nav aria-label="Проєкт"><h4>Проєкт</h4><a href="/about.html">Про компанію</a><a href="/contact/">Написати нам</a><a href="/roadmap/">План розвитку</a><a href="/#support">Підтримати проєкт</a></nav>' +
       '<nav aria-label="Ми в соцмережах" class="szf-soc"><h4>Ми в соцмережах</h4>' +
       '<a href="' + esc(tg) + '"' + ext + '><span class="szf-ic" style="background:linear-gradient(135deg,#37AEE2,#1E96C8)"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5zM8.6 13.4l9.6-6c.5-.3.9-.1.5.2l-8.1 7.3-.3 3.4-1.7-4.9z"/></svg></span>Telegram</a>' +
