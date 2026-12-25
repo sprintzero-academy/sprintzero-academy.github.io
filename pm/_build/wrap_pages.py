@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape as E
 
 PM = Path(__file__).resolve().parent.parent
-V = {"wrap_css": 1, "wrap_js": 1, "sz_css": 11, "course": 23, "wb": 22, "app": 15, "resume": 4, "boot": 4, "config": 3}
+V = {"wrap_css": 1, "wrap_js": 1, "sz_css": 11, "course": 23, "wb": 22, "app": 16, "resume": 4, "boot": 4, "config": 3}
 
 NAV = [("index", "Головна"), ("about", "Про курс"), ("program", "Програма"), ("product", "Продукт «Слот»"), ("zoshyt", "Мій зошит")]
 

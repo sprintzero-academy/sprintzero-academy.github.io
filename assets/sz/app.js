@@ -714,7 +714,8 @@
   initSelfCheck();
   initReviewGate();
   initFeedback();
-  track("page_view", { props: { path: location.pathname, ref: document.referrer ? document.referrer.slice(0, 120) : null } });
+  var firstUtm = jget("sz-utm") || {};
+  track("page_view", { props: { path: location.pathname, ref: document.referrer ? document.referrer.slice(0, 120) : null, src: firstUtm.utm_source ? (firstUtm.utm_source + (firstUtm.utm_medium ? " / " + firstUtm.utm_medium : "")).slice(0, 60) : null } });
   setInterval(function () { if (B.events.length) flushEvents(); }, 5000);
 
   if (!SB) { unlock(); renderAccount(); initOnboardingHooks(); readyResolve(SZ); return; }
